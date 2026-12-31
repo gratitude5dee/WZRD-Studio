@@ -1,10 +1,11 @@
 /**
  * Portfolio project index for /portfolio.
  *
- * Source of truth: Projects.csv supplied for the WZRD.tech portfolio page —
- * every row where `:draft` is false, in CSV order. `url` is normalized to an
- * absolute URL when a scheme is missing; root-relative paths are preserved.
- * Categories are derived from the row's name/role/description text.
+ * Sources: the leading entries are the reviewed gratitude5dee GitHub projects
+ * added in 2026; the remaining archive rows come from the supplied Projects.csv
+ * where `:draft` is false, in CSV order. `url` is normalized to an absolute URL
+ * when a scheme is missing; root-relative paths are preserved. Categories are
+ * derived from the row's name/role/description text.
  */
 
 export interface PortfolioProject {
