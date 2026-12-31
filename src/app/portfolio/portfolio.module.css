@@ -35,7 +35,7 @@
   justify-content: space-between;
   padding: 1.4rem clamp(1.15rem, 4.5vw, 4rem);
   position: relative;
-  z-index: 1;
+  z-index: 90;
 }
 
 /* Logo pill mirrors the landing header's glass wordmark chip. */
@@ -67,24 +67,102 @@
   width: auto;
 }
 
-/* Chapter bubbles: same palette/rotation as the landing menu, header scale. */
-.chapterNav {
-  flex: 1;
-  min-width: 0;
+/* Chapter menu: same hamburger → staggered bubble expansion as the home page. */
+.menuButton {
+  align-items: center;
+  appearance: none;
+  backdrop-filter: blur(16px) saturate(160%);
+  background: rgba(12, 11, 16, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 50%;
+  box-shadow: 0 0.5rem 1.3rem rgba(2, 5, 10, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  height: clamp(2.8rem, 9vw, 3.15rem);
+  justify-content: center;
+  padding: 0;
+  position: relative;
+  transition: box-shadow 200ms ease, transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  width: clamp(2.8rem, 9vw, 3.15rem);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
 }
 
-.chapterList {
+.menuButton:hover {
+  box-shadow: 0 0.5rem 1.3rem rgba(2, 5, 10, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transform: scale(1.08);
+}
+
+.menuButton:focus-visible {
+  outline: 2px solid #8cc8ff;
+  outline-offset: 4px;
+}
+
+.menuButtonLine {
+  background: #f1ebdd;
+  border-radius: 2px;
+  display: block;
+  height: 2px;
+  transition: transform 300ms ease, opacity 300ms ease;
+  width: 1.35rem;
+}
+
+.menuButtonLine + .menuButtonLine {
+  margin-top: -0.28rem;
+}
+
+.menuButton[data-open="true"] .menuButtonLine:first-of-type {
+  transform: translateY(3.5px) rotate(45deg);
+}
+
+.menuButton[data-open="true"] .menuButtonLine:last-of-type {
+  transform: translateY(-3.5px) rotate(-45deg);
+}
+
+.menuOverlay {
+  align-items: center;
+  backdrop-filter: blur(10px);
+  background: rgba(5, 7, 10, 0.9);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  opacity: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(5.5rem, 17vw, 6rem) clamp(1.15rem, 4.5vw, 1.7rem) 2rem;
+  pointer-events: none;
+  position: fixed;
+  transition: opacity 320ms ease, visibility 320ms ease;
+  visibility: hidden;
+  z-index: 80;
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.menuOverlay[data-open="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.menuNav {
+  max-width: 52rem;
+  width: 100%;
+}
+
+.menuList {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: flex-end;
+  gap: 1rem;
+  justify-content: center;
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-.chapterCell {
+.menuCell {
   display: flex;
+  flex: 1 1 11rem;
 }
 
 /* `.root a` also sets a colour, so keep the pill label above it. */
@@ -95,30 +173,32 @@
   box-shadow: 0 0.9rem 1.8rem rgba(2, 5, 10, 0.35);
   color: #05070a;
   display: flex;
+  flex: 1;
   font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
-  font-size: 0.72rem;
+  font-size: clamp(1.05rem, 2.2vw, 1.55rem);
   justify-content: center;
-  letter-spacing: -0.01em;
-  min-height: 44px;
-  padding: 0.55rem 1.05rem;
+  letter-spacing: -0.02em;
+  min-height: clamp(4.3rem, 13vw, 5.5rem);
+  opacity: var(--bubble-scale);
   text-align: center;
   text-transform: lowercase;
-  transform: rotate(var(--bubble-rot));
+  transform: rotate(var(--bubble-rot)) scale(var(--bubble-scale));
   transition:
-    transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 480ms cubic-bezier(0.34, 1.56, 0.64, 1) var(--bubble-delay),
+    opacity 320ms ease var(--bubble-delay),
     background 200ms ease;
   white-space: nowrap;
 }
 
 .root .bubbleLink:hover {
   background: var(--bubble-hover-bg);
-  transform: rotate(0deg) scale(1.06);
+  transform: rotate(0deg) scale(1.07);
 }
 
 .root .bubbleLink:focus-visible {
   outline: 2px solid #8cc8ff;
   outline-offset: 2px;
-  transform: rotate(0deg);
+  transform: rotate(0deg) scale(1.07);
 }
 
 .main {
@@ -131,17 +211,24 @@
 /* ---------- hero (profile block) ---------- */
 
 .hero {
+  --hero-tile-size: clamp(6.5rem, 15vw, 10.5rem);
+  --hero-tile-gap: clamp(2.5rem, 10vw, 13rem);
   margin: 0 auto;
   max-width: 60rem;
+  position: relative;
   text-align: left;
 }
 
+.heroCopy {
+  min-width: 0;
+}
+
 .heroArt {
-  align-items: flex-start;
   display: flex;
-  gap: clamp(2.5rem, 10vw, 13rem);
-  justify-content: center;
-  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  left: calc(50% + ((var(--hero-tile-size) + var(--hero-tile-gap)) / 2));
+  position: absolute;
+  top: clamp(12rem, 24vw, 18rem);
+  transform: translateX(-50%);
 }
 
 .heroTile {
@@ -154,11 +241,10 @@
   display: block;
   flex: 0 0 auto;
   overflow: hidden;
-  width: clamp(6.5rem, 15vw, 10.5rem);
+  width: var(--hero-tile-size);
 }
 
-.heroTile img,
-.heroMotionTile {
+.heroTile img {
   display: block;
   height: 100%;
   object-fit: cover;
@@ -936,10 +1022,6 @@
 }
 
 @media (max-width: 420px) {
-  .heroArt {
-    gap: 1.6rem;
-  }
-
   .heroTitle {
     font-size: clamp(1.9rem, 9vw, 2.5rem);
   }
@@ -1967,15 +2049,6 @@
 
 /* ---------- micro-interactions ---------- */
 
-.root .bubbleLink {
-  transform: translate(var(--magnet-x, 0px), var(--magnet-y, 0px)) rotate(var(--bubble-rot));
-}
-
-.root .bubbleLink:hover {
-  transform: translate(var(--magnet-x, 0px), var(--magnet-y, 0px)) rotate(0deg) scale(1.06);
-}
-
-.root .bubbleLink,
 .coCreate,
 .trackPlay,
 .playerControl,
@@ -2000,6 +2073,13 @@
 /* ---------- responsive + motion safety ---------- */
 
 @media (max-width: 760px) {
+  .heroArt {
+    justify-content: center;
+    margin-top: 2rem;
+    position: static;
+    transform: none;
+  }
+
   .videoCaption {
     align-items: start;
     flex-direction: column;
@@ -2081,6 +2161,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .menuOverlay,
+  .menuButton,
+  .menuButtonLine,
   .photoImage,
   .albumCover,
   .appTile .iconWrap,
