@@ -540,12 +540,10 @@
   }
 }
 
-/* Dragging lifts the tile above the grid and follows the pointer.
-   pointer-events:none lets elementFromPoint hit-test the tile under it. */
+/* Dragging lifts the tile above the grid and follows the pointer. */
 .appTile[data-dragging="true"] {
   animation: none;
   cursor: grabbing;
-  pointer-events: none;
   position: relative;
   transition: none;
   z-index: 40;
@@ -1954,6 +1952,800 @@
   margin-top: 1rem;
 }
 
+/* ---------- 3D iPhone system apps ---------- */
+
+.iphone3dStage {
+  height: min(53rem, 91svh);
+  margin: 0 auto;
+  max-width: min(32rem, 94vw);
+  min-height: 42rem;
+  position: relative;
+  width: 100%;
+}
+
+.iphone3dStage > div {
+  height: 100% !important;
+  width: 100% !important;
+}
+
+.iphone3dStage canvas {
+  display: block;
+}
+
+.phoneHtml {
+  transform-style: preserve-3d;
+}
+
+.phoneScreenSurface {
+  border-radius: 48px;
+  overflow: hidden;
+  position: relative;
+}
+
+.phoneScreen {
+  background:
+    radial-gradient(circle at 83% 7%, rgba(103, 105, 204, 0.42), transparent 12rem),
+    radial-gradient(circle at 7% 42%, rgba(64, 69, 133, 0.34), transparent 13rem),
+    radial-gradient(circle at 74% 83%, rgba(34, 31, 76, 0.74), transparent 12rem),
+    linear-gradient(158deg, #080814, #111226 48%, #06070f);
+  border: 0;
+  border-radius: 48px;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.phoneScreen::before {
+  background: linear-gradient(115deg, rgba(255, 255, 255, 0.12), transparent 27%, transparent 64%, rgba(255, 255, 255, 0.05));
+  content: "";
+  inset: 0;
+  opacity: 0.34;
+  pointer-events: none;
+  position: absolute;
+  z-index: 30;
+}
+
+.phoneScreen::after {
+  opacity: 0.08;
+  z-index: 29;
+}
+
+.phoneStatusBar {
+  color: rgba(255, 255, 255, 0.9);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 650;
+  padding: 0.9rem 1.55rem 0.4rem;
+}
+
+.phoneSignals {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 0.62rem;
+}
+
+.phoneContentScroll {
+  padding: 0.4rem 0.85rem 0.65rem;
+}
+
+.phoneContentScroll .controls {
+  gap: 0.7rem;
+  margin: 0.35rem 0 1rem;
+}
+
+.phoneContentScroll .searchLabel {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.phoneContentScroll .search {
+  backdrop-filter: blur(18px);
+  background: rgba(255, 255, 255, 0.13);
+  border: 0;
+  border-radius: 999px;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-size: 0.82rem;
+  min-height: 38px;
+  padding: 0.58rem 1rem;
+}
+
+.phoneContentScroll .filterButton {
+  backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.11);
+  border: 0;
+  border-radius: 999px;
+  color: rgba(255, 255, 255, 0.82);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-size: 0.68rem;
+  min-height: 32px;
+  padding: 0.32rem 0.68rem;
+}
+
+.phoneContentScroll .filterButton[data-active="true"] {
+  background: rgba(255, 255, 255, 0.88);
+  color: #111226;
+}
+
+.phoneContentScroll .homeGrid {
+  gap: 0.92rem 0.28rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.appLabel {
+  color: rgba(255, 255, 255, 0.9);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-size: 0.58rem;
+  line-height: 1.05;
+  max-width: 4.6rem;
+  overflow: hidden;
+  text-align: center;
+  text-overflow: ellipsis;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.48);
+  white-space: nowrap;
+}
+
+.phoneContentScroll .editNote {
+  color: rgba(255, 255, 255, 0.48);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-size: 0.58rem;
+  letter-spacing: 0;
+  margin: 0.85rem auto 0;
+  max-width: 19rem;
+  text-align: center;
+  text-transform: none;
+}
+
+.phoneDock {
+  backdrop-filter: blur(24px);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 1.7rem;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  gap: 0.86rem;
+  margin: 0.15rem 0.75rem 0.75rem;
+  min-height: 4.8rem;
+  padding: 0.52rem 0.8rem;
+}
+
+.dockIconButton {
+  position: relative;
+}
+
+.systemDockIcon {
+  align-items: center;
+  border-radius: 22.5%;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  color: #fff;
+  display: flex;
+  height: 3.35rem;
+  justify-content: center;
+  overflow: hidden;
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  width: 3.35rem;
+}
+
+.systemDockIcon[data-app="messages"],
+.systemDockIcon[data-app="phone"] {
+  background: linear-gradient(180deg, #78ec67, #25c43a);
+}
+
+.systemDockIcon[data-app="safari"] {
+  background: linear-gradient(180deg, #ffffff, #dfefff);
+  color: #168bff;
+}
+
+.systemDockIcon[data-app="music"] {
+  background: linear-gradient(180deg, #ffffff, #f2f2f7);
+  color: #fa243c;
+}
+
+.dockIconButton:hover .systemDockIcon {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.dockBadge {
+  align-items: center;
+  background: #ff3b30;
+  border-radius: 999px;
+  color: #fff;
+  display: flex;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  font-size: 0.62rem;
+  font-weight: 700;
+  height: 1.15rem;
+  justify-content: center;
+  min-width: 1.15rem;
+  padding: 0 0.24rem;
+  position: absolute;
+  right: -0.32rem;
+  top: -0.32rem;
+}
+
+.systemAppLayer {
+  background: #000;
+  inset: 0;
+  overflow: hidden;
+  position: absolute;
+  z-index: 20;
+}
+
+.iphoneHomeBar {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  bottom: 0;
+  cursor: pointer;
+  height: 1.5rem;
+  left: 50%;
+  padding: 0;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 9rem;
+  z-index: 60;
+}
+
+.iphoneHomeBar::after {
+  background: rgba(255, 255, 255, 0.86);
+  border-radius: 999px;
+  bottom: 0.45rem;
+  content: "";
+  height: 0.28rem;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
+  width: 7.4rem;
+}
+
+.nativeApp {
+  background: #f2f2f7;
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  height: 100%;
+  overflow: hidden;
+  padding-top: 2.7rem;
+}
+
+.nativeHeader {
+  align-items: center;
+  background: rgba(246, 246, 248, 0.92);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  justify-content: space-between;
+  padding: 0.7rem 0.9rem;
+}
+
+.nativeHeader button {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: #007aff;
+  cursor: pointer;
+  font-size: 0.88rem;
+}
+
+.nativeHeader strong {
+  font-size: 0.92rem;
+}
+
+.nativeHeader span {
+  color: #007aff;
+  font-size: 0.78rem;
+  min-width: 2.4rem;
+  text-align: right;
+}
+
+.messageList {
+  background: #fff;
+  flex: 1;
+  overflow-y: auto;
+}
+
+.messageThread {
+  align-items: center;
+  appearance: none;
+  background: #fff;
+  border: 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+  cursor: pointer;
+  display: flex;
+  gap: 0.7rem;
+  padding: 0.8rem 0.9rem;
+  text-align: left;
+  width: 100%;
+}
+
+.messageAvatar {
+  align-items: center;
+  background: linear-gradient(180deg, #c7c7cc, #8e8e93);
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  font-weight: 700;
+  height: 2.65rem;
+  justify-content: center;
+  width: 2.65rem;
+}
+
+.messagePreview {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.messagePreview strong {
+  font-size: 0.88rem;
+}
+
+.messagePreview small {
+  color: #777;
+  font-size: 0.75rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.messageThread time {
+  color: #8e8e93;
+  font-size: 0.68rem;
+}
+
+.messageComposer {
+  align-items: center;
+  background: #f7f7f8;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  display: flex;
+  gap: 0.7rem;
+  padding: 0.7rem 0.9rem 2rem;
+}
+
+.messageComposer span {
+  background: #fff;
+  border: 1px solid rgba(0, 0, 0, 0.11);
+  border-radius: 999px;
+  color: #8e8e93;
+  flex: 1;
+  padding: 0.45rem 0.8rem;
+}
+
+.messageComposer button {
+  background: #34c759;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  height: 1.9rem;
+  width: 1.9rem;
+}
+
+.phoneFavorites {
+  display: grid;
+  gap: 0.8rem;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 1rem;
+}
+
+.phoneFavorite {
+  align-items: center;
+  background: #fff;
+  border-radius: 1rem;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 0.45rem;
+  text-align: center;
+  text-decoration: none;
+}
+
+.phoneFavorite span {
+  align-items: center;
+  background: linear-gradient(180deg, #c7c7cc, #8e8e93);
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  font-weight: 700;
+  height: 3rem;
+  justify-content: center;
+  width: 3rem;
+}
+
+.phoneFavorite strong {
+  font-size: 0.7rem;
+}
+
+.phoneFavorite small {
+  color: #8e8e93;
+  font-size: 0.55rem;
+}
+
+.keypad {
+  display: grid;
+  gap: 0.48rem;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: auto;
+  padding: 0.8rem 2rem 2.6rem;
+}
+
+.keypad button {
+  aspect-ratio: 1;
+  background: rgba(255, 255, 255, 0.78);
+  border: 0;
+  border-radius: 50%;
+  font-size: 1.25rem;
+}
+
+.safariBar {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 0.8rem;
+  color: #555;
+  display: flex;
+  gap: 0.45rem;
+  margin: 0.8rem;
+  padding: 0.6rem 0.8rem;
+}
+
+.safariStart {
+  background: #fff;
+  border-radius: 1.2rem 1.2rem 0 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem;
+}
+
+.safariStart h3 {
+  font-size: 1.15rem;
+  margin: 0 0 0.9rem;
+}
+
+.safariStart > div {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.safariStart a {
+  color: #111;
+  display: flex;
+  flex-direction: column;
+  font-size: 0.56rem;
+  gap: 0.35rem;
+  min-width: 0;
+  text-align: center;
+  text-decoration: none;
+}
+
+.safariStart img {
+  aspect-ratio: 1;
+  border-radius: 22.5%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.safariStart span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.musicApp {
+  background: #000;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+  height: 100%;
+  overflow: hidden;
+  padding-top: 2.7rem;
+  position: relative;
+}
+
+.musicNav {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+  padding: 0.55rem 0.75rem;
+  position: relative;
+  z-index: 2;
+}
+
+.musicBack {
+  align-items: center;
+  appearance: none;
+  background: none;
+  border: 0;
+  color: #fa586c;
+  cursor: pointer;
+  display: flex;
+  font-size: 0.86rem;
+  padding: 0;
+}
+
+.musicNavTitle {
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.musicNavSpacer {
+  width: 3.7rem;
+}
+
+.musicScroll {
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0 1rem 8.4rem;
+}
+
+.musicTitle {
+  font-size: 1.85rem;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  margin: 0.4rem 0 0.3rem;
+}
+
+.musicSubtitle {
+  color: rgba(255, 255, 255, 0.56);
+  font-size: 0.76rem;
+  font-weight: 650;
+  margin: 0 0 0.65rem;
+}
+
+.musicShelf {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0 -1rem 1.2rem;
+  overflow-x: auto;
+  padding: 0.2rem 1rem 0.6rem;
+  scrollbar-width: none;
+}
+
+.musicShelfCard {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  display: flex;
+  flex: 0 0 8.7rem;
+  flex-direction: column;
+  padding: 0;
+  text-align: left;
+}
+
+.musicShelfCover {
+  aspect-ratio: 1;
+  border-radius: 0.65rem;
+  box-shadow: 0 0.7rem 1.7rem rgba(0, 0, 0, 0.35);
+  object-fit: cover;
+  width: 100%;
+}
+
+.musicShelfTitle,
+.musicShelfArtist {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 650;
+  margin-top: 0.42rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.musicShelfArtist {
+  color: rgba(255, 255, 255, 0.52);
+  font-weight: 500;
+  margin-top: 0.1rem;
+}
+
+.musicAlbum {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.15rem 0 1.25rem;
+  scroll-margin-top: 3.4rem;
+}
+
+.musicAlbumHero {
+  align-items: center;
+  display: flex;
+  gap: 0.85rem;
+}
+
+.musicAlbumCover {
+  border-radius: 0.55rem;
+  box-shadow: 0 0.7rem 1.8rem rgba(0, 0, 0, 0.4);
+  height: 5.4rem;
+  object-fit: cover;
+  width: 5.4rem;
+}
+
+.musicAlbumMeta {
+  min-width: 0;
+}
+
+.musicAlbumMeta h3 {
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.musicAlbumMeta p {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.72rem;
+  margin: 0.28rem 0;
+}
+
+.musicAlbumMeta a {
+  color: #fa586c;
+  font-size: 0.68rem;
+  text-decoration: none;
+}
+
+.musicAlbumDescription {
+  color: rgba(255, 255, 255, 0.58);
+  font-size: 0.68rem;
+  line-height: 1.45;
+  margin: 0.8rem 0;
+}
+
+.musicTrackList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.musicTrackRow {
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  gap: 0.55rem;
+  min-height: 2.55rem;
+}
+
+.musicTrackRow[data-active="true"] .musicTrackTitle {
+  color: #fa586c;
+}
+
+.musicTrackPlay {
+  align-items: center;
+  appearance: none;
+  background: rgba(255, 255, 255, 0.1);
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  height: 1.65rem;
+  justify-content: center;
+  width: 1.65rem;
+}
+
+.musicTrackNumber {
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 0.68rem;
+  text-align: right;
+  width: 0.8rem;
+}
+
+.musicTrackTitle {
+  flex: 1;
+  font-size: 0.78rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.musicTrackDuration {
+  color: rgba(255, 255, 255, 0.42);
+  font-size: 0.66rem;
+}
+
+.musicEmbed {
+  aspect-ratio: 16 / 9;
+  background: #111;
+  border-radius: 0.8rem;
+  bottom: 5rem;
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.52);
+  left: 0.8rem;
+  overflow: hidden;
+  position: absolute;
+  right: 0.8rem;
+  z-index: 6;
+}
+
+.musicEmbedFrame {
+  border: 0;
+  height: 100%;
+  width: 100%;
+}
+
+.musicMiniPlayer {
+  align-items: center;
+  backdrop-filter: blur(22px);
+  background: rgba(28, 28, 30, 0.92);
+  border-radius: 0.9rem;
+  bottom: 1.35rem;
+  box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.45);
+  display: flex;
+  gap: 0.45rem;
+  left: 0.55rem;
+  padding: 0.45rem;
+  position: absolute;
+  right: 0.55rem;
+  z-index: 7;
+}
+
+.musicMiniCover {
+  border-radius: 0.35rem;
+  height: 2.45rem;
+  object-fit: cover;
+  width: 2.45rem;
+}
+
+.musicMiniMeta {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.musicMiniMeta span,
+.musicMiniMeta small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.musicMiniMeta span {
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.musicMiniMeta small,
+.musicMiniTime {
+  color: rgba(255, 255, 255, 0.48);
+  font-size: 0.56rem;
+}
+
+.musicMiniControl,
+.musicMiniControlPrimary {
+  align-items: center;
+  appearance: none;
+  background: none;
+  border: 0;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  height: 2rem;
+  justify-content: center;
+  width: 2rem;
+}
+
+.musicMiniControlPrimary {
+  color: #fa586c;
+}
+
+.musicSeek {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .iphone3dStage {
+    height: min(47rem, 88svh);
+    min-height: 39rem;
+    max-width: 100vw;
+  }
+}
+
 /* ---------- intro ---------- */
 
 .introOverlay {
@@ -2114,9 +2906,9 @@
   }
 
   .phoneScreen {
-    border-radius: 1.8rem;
-    height: 78svh;
-    min-height: 35rem;
+    border-radius: 2.4rem;
+    height: 100%;
+    min-height: 0;
   }
 
   .phoneContentScroll .appIcon,
@@ -2148,7 +2940,7 @@
   }
 
   .phoneScreen {
-    min-height: 34rem;
+    min-height: 0;
   }
 
   .phoneContentScroll .homeGrid {

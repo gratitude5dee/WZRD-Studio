@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Compass, MessageCircle, Music, Phone } from "lucide-react";
 
 import {
   Dialog,
@@ -11,8 +12,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-import AlbumPlayer from "./AlbumPlayer";
 import HeroVideo from "./HeroVideo";
+import Iphone3D from "./Iphone3D";
+import MusicApp from "./MusicApp";
 import PhotoGallery from "./PhotoGallery";
 import PortfolioIntro from "./PortfolioIntro";
 import { portfolioAlbums, portfolioHeroVideo, portfolioPhotos } from "./media";
@@ -121,6 +123,112 @@ function tipId(name: string): string {
   return `tip-${name.replace(/[^a-zA-Z0-9_-]/g, "-")}`;
 }
 
+type SystemAppId = "messages" | "phone" | "safari" | "music";
+
+const systemDockApps = [
+  { id: "messages", label: "Messages", Icon: MessageCircle, badge: 39 },
+  { id: "phone", label: "Phone", Icon: Phone, badge: 117 },
+  { id: "safari", label: "Safari", Icon: Compass },
+  { id: "music", label: "Music", Icon: Music },
+] as const;
+
+function SystemUtilityApp({
+  app,
+  onClose,
+  projects,
+}: {
+  app: Exclude<SystemAppId, "music">;
+  onClose: () => void;
+  projects: PortfolioProject[];
+}) {
+  if (app === "messages") {
+    return (
+      <div className={styles.nativeApp} data-native-app="messages">
+        <header className={styles.nativeHeader}>
+          <button onClick={onClose} type="button">‹ Home</button>
+          <strong>Messages</strong>
+          <span>Edit</span>
+        </header>
+        <div className={styles.messageList}>
+          {[
+            ["Air", "Private beta is ready for review.", "9:41"],
+            ["WZRD Studio", "The new portfolio phone is live.", "8:17"],
+            ["GMI Cloud", "Demo day film assets are in.", "Tue"],
+          ].map(([name, preview, time]) => (
+            <button className={styles.messageThread} key={name} type="button">
+              <span className={styles.messageAvatar}>{name.charAt(0)}</span>
+              <span className={styles.messagePreview}>
+                <strong>{name}</strong>
+                <small>{preview}</small>
+              </span>
+              <time>{time}</time>
+            </button>
+          ))}
+        </div>
+        <div className={styles.messageComposer}>
+          <span>iMessage</span>
+          <button type="button">↑</button>
+        </div>
+      </div>
+    );
+  }
+
+  if (app === "phone") {
+    return (
+      <div className={styles.nativeApp} data-native-app="phone">
+        <header className={styles.nativeHeader}>
+          <button onClick={onClose} type="button">‹ Home</button>
+          <strong>Phone</strong>
+          <span />
+        </header>
+        <div className={styles.phoneFavorites}>
+          {[
+            ["Avi Nav Rao", "creative director"],
+            ["WZRD Studio", "studio line"],
+            ["Air", "agent relay"],
+          ].map(([name, detail]) => (
+            <a className={styles.phoneFavorite} href="mailto:gratitude@5-dee.com" key={name}>
+              <span>{name.charAt(0)}</span>
+              <strong>{name}</strong>
+              <small>{detail}</small>
+            </a>
+          ))}
+        </div>
+        <div className={styles.keypad} aria-label="Keypad">
+          {["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"].map((key) => (
+            <button key={key} type="button">{key}</button>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={styles.nativeApp} data-native-app="safari">
+      <header className={styles.nativeHeader}>
+        <button onClick={onClose} type="button">‹ Home</button>
+        <strong>Safari</strong>
+        <span>AA</span>
+      </header>
+      <div className={styles.safariBar}>
+        <span>⌕</span>
+        <span>wzrd.tech/portfolio</span>
+      </div>
+      <div className={styles.safariStart}>
+        <h3>Favorites</h3>
+        <div>
+          {projects.slice(0, 8).map((project) => (
+            <a href={project.url} key={project.name} rel="noopener noreferrer" target="_blank">
+              <img alt="" src={project.image} />
+              <span>{project.name}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function PortfolioGallery({ projects }: { projects: PortfolioProject[] }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string>(ALL_CATEGORY);
@@ -131,6 +239,7 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
   const [customItems, setCustomItems] = useState<PortfolioProject[]>([]);
   const [drag, setDrag] = useState<DragState | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeSystemApp, setActiveSystemApp] = useState<SystemAppId | null>(null);
 
   const bubbleMenuRef = useRef<HTMLDivElement | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -208,6 +317,15 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [selected]);
+
+  useEffect(() => {
+    if (!activeSystemApp) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setActiveSystemApp(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeSystemApp]);
 
   const categories = useMemo(() => {
     const seen = new Set<string>();
@@ -331,11 +449,11 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
     }
     if (!movedEnough.current) return;
     setDrag({ ...drag, x: dx, y: dy });
-    const under = document
-      .elementFromPoint(event.clientX, event.clientY)
-      ?.closest("[data-tile-name]");
-    const target = under?.getAttribute("data-tile-name");
-    if (target && target !== drag.name) moveTile(drag.name, target);
+    const target = document
+      .elementsFromPoint(event.clientX, event.clientY)
+      .map((element) => element.closest("[data-tile-name]")?.getAttribute("data-tile-name"))
+      .find((name) => name && name !== drag.name);
+    if (target) moveTile(drag.name, target);
   };
 
   const handlePointerEnd = () => {
@@ -535,7 +653,7 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
           </div>
 
           <div className={styles.phoneStage}>
-            <div className={styles.phoneFrame}>
+            <Iphone3D>
               <div className={styles.phoneScreen}>
                 <div aria-hidden="true" className={styles.phoneStatusBar}>
                   <span>9:41</span>
@@ -629,6 +747,7 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
                           src={project.image}
                         />
                       </span>
+                      <span className={styles.appLabel}>{project.name}</span>
                       <span aria-hidden="true" className={styles.tooltip} id={tipId(project.name)}>
                         <span className={styles.tooltipName}>{project.name}</span>
                         {project.role ? (
@@ -686,25 +805,55 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
           )}
                 </div>
 
-                <div aria-label="Featured project dock" className={styles.phoneDock}>
-                  {allProjects.slice(0, 4).map((project) => (
+                <div aria-label="System app dock" className={styles.phoneDock}>
+                  {systemDockApps.map(({ id, label, Icon, badge }) => (
                     <button
-                      aria-label={`Open ${project.name}`}
+                      aria-label={`Open ${label}`}
                       className={styles.dockIconButton}
-                      key={`dock-${project.name}`}
-                      onClick={() => setSelected(project)}
+                      data-system-dock={id}
+                      key={`dock-${id}`}
+                      onClick={() => {
+                        setSelected(null);
+                        setActiveSystemApp(id);
+                      }}
                       type="button"
                     >
-                      <ProjectImage
-                        alt=""
-                        className={styles.dockIcon}
-                        imageClassName={styles.dockIconImage}
-                        name={project.name}
-                        src={project.image}
-                      />
+                      <span className={styles.systemDockIcon} data-app={id}>
+                        <Icon aria-hidden="true" size={30} strokeWidth={2.15} />
+                      </span>
+                      {badge ? <span className={styles.dockBadge}>{badge}</span> : null}
                     </button>
                   ))}
                 </div>
+
+                <AnimatePresence>
+                  {activeSystemApp ? (
+                    <motion.div
+                      animate={{ opacity: 1, scale: 1 }}
+                      className={styles.systemAppLayer}
+                      data-system-app-layer={activeSystemApp}
+                      exit={{ opacity: 0, scale: 0.94 }}
+                      initial={{ opacity: 0, scale: 0.94 }}
+                      transition={{ type: "spring", stiffness: 360, damping: 32 }}
+                    >
+                      {activeSystemApp === "music" ? (
+                        <MusicApp albums={portfolioAlbums} onClose={() => setActiveSystemApp(null)} />
+                      ) : (
+                        <SystemUtilityApp
+                          app={activeSystemApp}
+                          onClose={() => setActiveSystemApp(null)}
+                          projects={allProjects}
+                        />
+                      )}
+                      <button
+                        aria-label="Return to home screen"
+                        className={styles.iphoneHomeBar}
+                        onClick={() => setActiveSystemApp(null)}
+                        type="button"
+                      />
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
 
                 <AnimatePresence>
                   {selected ? (
@@ -777,13 +926,12 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
                   ) : null}
                 </AnimatePresence>
               </div>
-            </div>
+            </Iphone3D>
           </div>
         </section>
 
         <HeroVideo video={portfolioHeroVideo} />
         <PhotoGallery photos={portfolioPhotos} />
-        <AlbumPlayer albums={portfolioAlbums} />
       </main>
 
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
