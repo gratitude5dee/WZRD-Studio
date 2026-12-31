@@ -19,6 +19,162 @@ export interface PortfolioProject {
 
 export const portfolioProjects: PortfolioProject[] = [
   {
+    "name": "Air",
+    "role": "Private agent with a phone, inbox, computer, and wallet",
+    "description": "Private-beta personal AI agent built for one person: an isolated cloud computer, iMessage and web channels, approval-gated financial actions, and creative/cash-flow workflows.",
+    "url": "https://air.wzrd.tech",
+    "image": "/portfolio/projects/air.webp",
+    "imageAlt": "Air product visual",
+    "categories": [
+      "AI & Agents"
+    ]
+  },
+  {
+    "name": "UniversalAI",
+    "role": "Creator-first agentic ownership platform",
+    "description": "Creator platform for intelligent agents, blockchain-backed ownership, smart workflows, digital asset management, and revenue streams across Solana, thirdweb, Crossmint, and decentralized storage.",
+    "url": "https://github.com/gratitude5dee/Universal-AI",
+    "image": "/portfolio/projects/universalai.webp",
+    "imageAlt": "UniversalAI generated icon artwork",
+    "categories": [
+      "AI & Agents",
+      "Web3",
+      "Brand & Design"
+    ]
+  },
+  {
+    "name": "MOG",
+    "role": "Agent content economy",
+    "description": "A TikTok-style content network for humans and AI agents with creator-first economics, multi-format discovery, portable identity, and a 90%+ creator-payout target.",
+    "url": "https://mog.5-dee.com",
+    "image": "/portfolio/projects/mog.webp",
+    "imageAlt": "MOG agent culture artwork",
+    "categories": [
+      "AI & Agents",
+      "Web3",
+      "Film & Music"
+    ]
+  },
+  {
+    "name": "ZAP·LIVE",
+    "role": "Realtime AI video editor",
+    "description": "Realtime webcam-to-video editor driven by prompts, voice, gestures, facial expressions, reference images, depth maps, and a phone remote, with 90-second recorded sessions and latency-optimized voice control.",
+    "url": "https://live.5-dee.com",
+    "image": "/portfolio/projects/zap-live.webp",
+    "imageAlt": "ZAP LIVE realtime video interface",
+    "categories": [
+      "AI & Agents",
+      "Film & Music"
+    ]
+  },
+  {
+    "name": "OpenConnector",
+    "role": "Agent connector runtime and catalog",
+    "description": "Connect user app accounts once and expose a shared catalog of 1,000+ providers and 10,000+ actions through MCP, OpenAPI, OAuth, and self-hosted or managed runtimes.",
+    "url": "https://github.com/gratitude5dee/wzrd-connect",
+    "image": "/portfolio/projects/openconnector.webp",
+    "imageAlt": "OpenConnector shell emblem",
+    "categories": [
+      "AI & Agents"
+    ]
+  },
+  {
+    "name": "OpenIntuition",
+    "role": "Self-hosted iMessage computer-use agent",
+    "description": "Open-source personal iMessage assistant that can operate a browser for chores, bookings, and errands while keeping passwords, credit cards, and user context under user control.",
+    "url": "https://github.com/gratitude5dee/OpenIntuiton",
+    "image": "/portfolio/projects/openintuition.webp",
+    "imageAlt": "OpenIntuition emblem",
+    "categories": [
+      "AI & Agents"
+    ]
+  },
+  {
+    "name": "me0",
+    "role": "Portable memory layer for agents",
+    "description": "MongoDB-backed personal context graph and session memory layer for Claude Code, Codex, pi, OpenClaw, and Hermes, with 109 hermetic tests, 16 contract-first verbs, and sub-700-token memory packs.",
+    "url": "https://github.com/gratitude5dee/me0",
+    "image": "/portfolio/projects/me0.webp",
+    "imageAlt": "me0 generated memory-graph artwork",
+    "categories": [
+      "AI & Agents"
+    ]
+  },
+  {
+    "name": "ARLO",
+    "role": "Audio-visual reinforcement learning optimizer",
+    "description": "Cognition Hackathon project judged by Andrej Karpathy: realtime voice, YOLOv11/SAM2 vision, segmentation, FastAPI services, web, and native mobile interfaces.",
+    "url": "https://github.com/gratitude5dee/ARLO",
+    "image": "/portfolio/projects/arlo.webp",
+    "imageAlt": "ARLO generated audio-visual intelligence artwork",
+    "categories": [
+      "Hackathons",
+      "AI & Agents"
+    ]
+  },
+  {
+    "name": "DeepBooking",
+    "role": "AI-powered venue booking platform",
+    "description": "Third-place YC Hack 2025 project for venue discovery, booking operations, predictive analytics, revenue dashboards, and immersive artist/venue workflows.",
+    "url": "https://github.com/gratitude5dee/DeepBookingv1",
+    "image": "/portfolio/projects/deepbooking.webp",
+    "imageAlt": "DeepBooking generated venue-operations artwork",
+    "categories": [
+      "Hackathons",
+      "AI & Agents"
+    ]
+  },
+  {
+    "name": "BananaClip",
+    "role": "Object-persistent AI ad generation",
+    "description": "Google DeepMind/Nano Banana Hackathon creative studio using Gemini-powered workflows to transform ideas into persistent-object advertising and visual content.",
+    "url": "https://bananaclip.lovable.app",
+    "image": "/portfolio/projects/bananaclip.webp",
+    "imageAlt": "BananaClip generated creative-studio artwork",
+    "categories": [
+      "Hackathons",
+      "AI & Agents",
+      "Brand & Design"
+    ]
+  },
+  {
+    "name": "AngryKaren",
+    "role": "AI customer-service training simulations",
+    "description": "Realtime avatar-based customer-service and sales training platform with Anam video avatars, Gemini 2.5 multi-dimensional scoring, workflow aggregation, and analytics dashboards.",
+    "url": "https://gratitude5dee-angryk-wjiw.bolt.host",
+    "image": "/portfolio/projects/angrykaren.webp",
+    "imageAlt": "AngryKaren generated training-simulation artwork",
+    "categories": [
+      "AI & Agents",
+      "Brand & Design"
+    ]
+  },
+  {
+    "name": "OpenEvolve",
+    "role": "Evolutionary coding agent",
+    "description": "First-place AI Safety project at AGI SF: an open-source AlphaEvolve-style agent that evolves programs through LLM generation, evaluation, selection, metrics, and checkpointed iterations.",
+    "url": "https://github.com/gratitude5dee/OpenEvolve",
+    "image": "/portfolio/projects/openevolve.webp",
+    "imageAlt": "OpenEvolve generated evolutionary-computation artwork",
+    "categories": [
+      "Hackathons",
+      "AI & Agents"
+    ]
+  },
+  {
+    "name": "ComputeRouter",
+    "role": "AI compute and energy-market orchestration",
+    "description": "MARA Hackathon 2025 system built in six hours: an eight-layer AI decision engine arbitraging energy and inference marketplace prices across miners, HPC servers, and battery systems.",
+    "url": "https://github.com/gratitude5dee/computerouter",
+    "image": "/portfolio/projects/computerouter.webp",
+    "imageAlt": "ComputeRouter generated compute-market artwork",
+    "categories": [
+      "Hackathons",
+      "AI & Agents",
+      "Web3"
+    ]
+  },
+  {
     "name": "$JATT | GAIA Autonomous Hackathon IP Award",
     "role": "Cognitive Architect and Creative Director",
     "description": "THE WORLD'S FIRST ON-CHAIN GEN AI ARTIST BACKED BY A MEMECOIN",
