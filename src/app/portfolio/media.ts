@@ -53,13 +53,6 @@ export const portfolioHeroVideo: PortfolioHeroVideo = {
 
 export const portfolioPhotos: PortfolioPhoto[] = [
   {
-    id: "avi-rao-portrait",
-    src: "/portfolio/photos/avi-rao.webp",
-    alt: "Portrait of Avi Nav Rao in a brown jacket",
-    caption: "avi nav rao",
-    ratio: "portrait",
-  },
-  {
     id: "scale-demo-presentation",
     src: "/portfolio/photos/demo-presentation.webp",
     alt: "Avi Nav Rao presenting a demo to a seated audience",

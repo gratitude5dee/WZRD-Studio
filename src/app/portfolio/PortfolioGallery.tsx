@@ -367,57 +367,41 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
 
       <main className={styles.main}>
         <section aria-labelledby="portfolio-title" className={styles.hero}>
-          <div aria-hidden="true" className={styles.heroArt}>
-            <div className={styles.heroTile}>
-              <video
-                aria-label="Abstract fal-generated liquid ink motion graphic"
-                autoPlay
-                className={styles.heroMotionTile}
-                loop
-                muted
-                playsInline
-                poster="/generated-media/portfolio/liquid-ink-poster.jpg"
-                preload="metadata"
-              >
-                <source src="/generated-media/portfolio/liquid-ink-loop.mp4" type="video/mp4" />
-              </video>
+          <div className={styles.heroCopy}>
+            <h1 className={styles.heroTitle} id="portfolio-title">
+              <span className={styles.heroTitleLine}>GRATITUD3/</span>
+              <span className={styles.heroTitleLine}>
+                Creative Director<span className={styles.heroStar}>*</span>
+              </span>
+            </h1>
+            <div className={styles.identity}>
+              <span className={styles.avatarWrap}>
+                <img alt="Avi Nav Rao" className={styles.avatar} src="/portfolio/avi-rao.webp" />
+              </span>
+              <span className={styles.identityName}>Avi Nav Rao</span>
+              <span aria-hidden="true" className={styles.identityDot}>
+                ●
+              </span>
+              <span className={styles.identityEns}>GRATITUD3.ETH</span>
             </div>
+            <div className={styles.bio}>
+              <p className={styles.bioLine}>Cognitive Architect</p>
+              <p className={styles.bioLine}>AI Engineer, Designer, Producer, &amp; Filmmaker</p>
+              <p className={styles.bioLine}>
+                I build human-centric agentic systems, creative tools, films, and on-chain worlds — turning compute, culture, and craft into experiences people can feel.
+              </p>
+            </div>
+            <a className={styles.coCreate} data-magnetic data-micro href="mailto:gratitude@5-dee.com">
+              <span aria-hidden="true" className={styles.coCreateDot} />
+              Available to co-create →
+            </a>
+          </div>
+          <div aria-hidden="true" className={styles.heroArt}>
             <div className={styles.heroTile}>
               <img alt="" src="/portfolio/avi-rao.webp" />
             </div>
           </div>
-          <h1 className={styles.heroTitle} id="portfolio-title">
-            <span className={styles.heroTitleLine}>GRATITUD3/</span>
-            <span className={styles.heroTitleLine}>
-              Creative Director<span className={styles.heroStar}>*</span>
-            </span>
-          </h1>
-          <div className={styles.identity}>
-            <span className={styles.avatarWrap}>
-              <img alt="Avi Nav Rao" className={styles.avatar} src="/portfolio/avi-rao.webp" />
-            </span>
-            <span className={styles.identityName}>Avi Nav Rao</span>
-            <span aria-hidden="true" className={styles.identityDot}>
-              ●
-            </span>
-            <span className={styles.identityEns}>GRATITUD3.ETH</span>
-          </div>
-          <div className={styles.bio}>
-            <p className={styles.bioLine}>Cognitive Architect</p>
-            <p className={styles.bioLine}>AI Engineer, Designer, Producer, &amp; Filmmaker</p>
-            <p className={styles.bioLine}>
-              I build human-centric agentic systems, creative tools, films, and on-chain worlds — turning compute, culture, and craft into experiences people can feel.
-            </p>
-          </div>
-          <a className={styles.coCreate} data-magnetic data-micro href="mailto:gratitude@5-dee.com">
-            <span aria-hidden="true" className={styles.coCreateDot} />
-            Available to co-create →
-          </a>
         </section>
-
-        <HeroVideo video={portfolioHeroVideo} />
-        <PhotoGallery photos={portfolioPhotos} />
-        <AlbumPlayer albums={portfolioAlbums} />
 
         <section aria-label="Project gallery" className={styles.gallery}>
           <div className={styles.galleryHeader}>
@@ -715,6 +699,10 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
             </div>
           </div>
         </section>
+
+        <HeroVideo video={portfolioHeroVideo} />
+        <PhotoGallery photos={portfolioPhotos} />
+        <AlbumPlayer albums={portfolioAlbums} />
       </main>
 
       <Dialog open={addOpen} onOpenChange={setAddOpen}>

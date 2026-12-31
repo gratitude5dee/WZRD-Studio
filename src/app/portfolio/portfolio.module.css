@@ -131,17 +131,24 @@
 /* ---------- hero (profile block) ---------- */
 
 .hero {
+  --hero-tile-size: clamp(6.5rem, 15vw, 10.5rem);
+  --hero-tile-gap: clamp(2.5rem, 10vw, 13rem);
   margin: 0 auto;
   max-width: 60rem;
+  position: relative;
   text-align: left;
 }
 
+.heroCopy {
+  min-width: 0;
+}
+
 .heroArt {
-  align-items: flex-start;
   display: flex;
-  gap: clamp(2.5rem, 10vw, 13rem);
-  justify-content: center;
-  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  left: calc(50% + ((var(--hero-tile-size) + var(--hero-tile-gap)) / 2));
+  position: absolute;
+  top: clamp(12rem, 24vw, 18rem);
+  transform: translateX(-50%);
 }
 
 .heroTile {
@@ -154,11 +161,10 @@
   display: block;
   flex: 0 0 auto;
   overflow: hidden;
-  width: clamp(6.5rem, 15vw, 10.5rem);
+  width: var(--hero-tile-size);
 }
 
-.heroTile img,
-.heroMotionTile {
+.heroTile img {
   display: block;
   height: 100%;
   object-fit: cover;
@@ -936,10 +942,6 @@
 }
 
 @media (max-width: 420px) {
-  .heroArt {
-    gap: 1.6rem;
-  }
-
   .heroTitle {
     font-size: clamp(1.9rem, 9vw, 2.5rem);
   }
@@ -2000,6 +2002,13 @@
 /* ---------- responsive + motion safety ---------- */
 
 @media (max-width: 760px) {
+  .heroArt {
+    justify-content: center;
+    margin-top: 2rem;
+    position: static;
+    transform: none;
+  }
+
   .videoCaption {
     align-items: start;
     flex-direction: column;
