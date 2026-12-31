@@ -57,7 +57,7 @@ export const portfolioPhotos: PortfolioPhoto[] = [
     src: "/portfolio/photos/demo-presentation.webp",
     alt: "Avi Nav Rao presenting a demo to a seated audience",
     caption: "demo day live",
-    ratio: "landscape",
+    ratio: "portrait",
   },
   {
     id: "spaces-event",

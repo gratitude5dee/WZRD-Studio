@@ -31,13 +31,13 @@ const LONG_PRESS_MS = 550;
 const DRAG_SLOP_PX = 8;
 
 const chapterBubbles = [
-  { bg: "#8cc8ff", href: "https://air.wzrd.tech", hoverBg: "#aedaff", label: "air", rot: "-8deg" },
-  { bg: "#f0a145", href: "/about", hoverBg: "#f5c184", label: "studio", rot: "6deg" },
-  { bg: "#c5ba9e", href: "/#earth", hoverBg: "#d8cfb4", label: "earth", rot: "-6deg" },
-  { bg: "#f06a47", href: "https://zap.wzrd.tech", hoverBg: "#f89d80", label: "zap", rot: "8deg" },
-  { bg: "#6dc8d7", href: "https://wtr.wzrd.tech", hoverBg: "#9adde8", label: "fire+water", rot: "-4deg" },
-  { bg: "#f5c184", href: "/portfolio", hoverBg: "#ffdca6", label: "portfolio", rot: "-7deg" },
-  { bg: "#f1ebdd", href: "https://studio.wzrd.tech", hoverBg: "#ffffff", label: "enter studio", rot: "4deg" },
+  { bg: "#8cc8ff", delay: "0ms", href: "https://air.wzrd.tech", hoverBg: "#aedaff", label: "air", rot: "-8deg" },
+  { bg: "#f0a145", delay: "70ms", href: "/about", hoverBg: "#f5c184", label: "studio", rot: "6deg" },
+  { bg: "#c5ba9e", delay: "140ms", href: "/#earth", hoverBg: "#d8cfb4", label: "earth", rot: "-6deg" },
+  { bg: "#f06a47", delay: "210ms", href: "https://zap.wzrd.tech", hoverBg: "#f89d80", label: "zap", rot: "8deg" },
+  { bg: "#6dc8d7", delay: "280ms", href: "https://wtr.wzrd.tech", hoverBg: "#9adde8", label: "fire+water", rot: "-4deg" },
+  { bg: "#f5c184", delay: "350ms", href: "/portfolio", hoverBg: "#ffdca6", label: "portfolio", rot: "-7deg" },
+  { bg: "#f1ebdd", delay: "420ms", href: "https://studio.wzrd.tech", hoverBg: "#ffffff", label: "enter studio", rot: "4deg" },
 ] as const;
 
 function isExternalUrl(url: string): boolean {
@@ -130,7 +130,10 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
   const [orderOverride, setOrderOverride] = useState<string[]>([]);
   const [customItems, setCustomItems] = useState<PortfolioProject[]>([]);
   const [drag, setDrag] = useState<DragState | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
 
+  const bubbleMenuRef = useRef<HTMLDivElement | null>(null);
+  const menuButtonRef = useRef<HTMLButtonElement | null>(null);
   const gridRef = useRef<HTMLUListElement | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
   usePortfolioMicroInteractions(rootRef);
@@ -138,11 +141,64 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
   const pressInfo = useRef<PressInfo | null>(null);
   const movedEnough = useRef(false);
 
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
+
   // Restore customization after hydration — localStorage is client-only.
   useEffect(() => {
     setOrderOverride(readJson<string[]>(ORDER_STORAGE_KEY, []));
     setCustomItems(readJson<PortfolioProject[]>(CUSTOM_STORAGE_KEY, []));
   }, []);
+
+  // Match the home page's modal menu behaviour: first link receives focus,
+  // Tab cycles inside the overlay, and Escape returns focus to the hamburger.
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const overlay = bubbleMenuRef.current;
+    let focusFrame = 0;
+    let attempts = 0;
+    const claimFocus = () => {
+      const first = overlay?.querySelector<HTMLAnchorElement>("a[href]");
+      if (!first) return;
+      first.focus();
+      attempts += 1;
+      if (document.activeElement !== first && attempts < 40) {
+        focusFrame = requestAnimationFrame(claimFocus);
+      }
+    };
+    focusFrame = requestAnimationFrame(claimFocus);
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+        return;
+      }
+
+      if (event.key !== "Tab" || !overlay) return;
+      const links = Array.from(overlay.querySelectorAll<HTMLAnchorElement>("a[href]"));
+      if (links.length === 0) return;
+      const first = links[0];
+      const last = links[links.length - 1];
+      const active = document.activeElement;
+      const outside = !active || !overlay.contains(active);
+
+      if (event.shiftKey && (outside || active === first)) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (outside || active === last)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      cancelAnimationFrame(focusFrame);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     if (!selected) return;
@@ -338,21 +394,46 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
         <a aria-label="WZRD.tech home" className={styles.logo} href="/">
           <img alt="WZRD.tech" className={styles.logoImage} src={WORDMARK} />
         </a>
-        <nav aria-label="Chapters" className={styles.chapterNav}>
-          <ul className={styles.chapterList}>
+        <button
+          aria-expanded={menuOpen}
+          aria-label="Toggle navigation"
+          aria-pressed={menuOpen}
+          className={styles.menuButton}
+          data-open={menuOpen}
+          onClick={() => setMenuOpen((value) => !value)}
+          ref={menuButtonRef}
+          type="button"
+        >
+          <span aria-hidden="true" className={styles.menuButtonLine} />
+          <span aria-hidden="true" className={styles.menuButtonLine} />
+        </button>
+      </header>
+
+      <div
+        aria-hidden={!menuOpen}
+        aria-label="Portfolio chapters"
+        aria-modal={menuOpen || undefined}
+        className={styles.menuOverlay}
+        data-open={menuOpen}
+        ref={bubbleMenuRef}
+        role="dialog"
+      >
+        <nav aria-label="Chapters" className={styles.menuNav}>
+          <ul className={styles.menuList}>
             {chapterBubbles.map((item) => (
-              <li className={styles.chapterCell} key={item.label}>
+              <li className={styles.menuCell} key={item.label}>
                 <a
                   aria-label={item.label}
                   className={styles.bubbleLink}
-                  data-magnetic
-                  data-micro
                   href={item.href}
+                  onClick={closeMenu}
                   style={
                     {
                       "--bubble-bg": item.bg,
+                      "--bubble-delay": item.delay,
                       "--bubble-hover-bg": item.hoverBg,
                       "--bubble-rot": item.rot,
+                      "--bubble-scale": menuOpen ? "1" : "0",
                     } as CSSProperties
                   }
                   {...(item.href.startsWith("https://") ? { rel: "noopener", target: "_top" } : {})}
@@ -363,7 +444,7 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
             ))}
           </ul>
         </nav>
-      </header>
+      </div>
 
       <main className={styles.main}>
         <section aria-labelledby="portfolio-title" className={styles.hero}>
