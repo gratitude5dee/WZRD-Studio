@@ -449,11 +449,11 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
     }
     if (!movedEnough.current) return;
     setDrag({ ...drag, x: dx, y: dy });
-    const under = document
-      .elementFromPoint(event.clientX, event.clientY)
-      ?.closest("[data-tile-name]");
-    const target = under?.getAttribute("data-tile-name");
-    if (target && target !== drag.name) moveTile(drag.name, target);
+    const target = document
+      .elementsFromPoint(event.clientX, event.clientY)
+      .map((element) => element.closest("[data-tile-name]")?.getAttribute("data-tile-name"))
+      .find((name) => name && name !== drag.name);
+    if (target) moveTile(drag.name, target);
   };
 
   const handlePointerEnd = () => {

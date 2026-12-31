@@ -540,12 +540,10 @@
   }
 }
 
-/* Dragging lifts the tile above the grid and follows the pointer.
-   pointer-events:none lets elementFromPoint hit-test the tile under it. */
+/* Dragging lifts the tile above the grid and follows the pointer. */
 .appTile[data-dragging="true"] {
   animation: none;
   cursor: grabbing;
-  pointer-events: none;
   position: relative;
   transition: none;
   z-index: 40;
