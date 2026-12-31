@@ -54,7 +54,7 @@ function IphoneModel({ children }: { children: ReactNode }) {
           className={styles.phoneHtml}
           distanceFactor={10}
           pointerEvents="auto"
-          position={[0, 0, -0.00355]}
+          position={[0, 0.004, -0.00355]}
           rotation={[0, Math.PI, 0]}
           scale={SCREEN_SCALE}
           transform
@@ -77,7 +77,7 @@ export default function Iphone3D({ children }: { children: ReactNode }) {
   return (
     <div className={styles.iphone3dStage}>
       <Canvas
-        camera={{ fov: 32, near: 1, far: 2000, position: [0, 0, 290] }}
+        camera={{ fov: 32, near: 1, far: 2000, position: [0, 0, 310] }}
         dpr={[1, 2]}
         gl={{ alpha: true, antialias: true }}
       >

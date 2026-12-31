@@ -2181,18 +2181,29 @@
 
 .iphoneHomeBar {
   appearance: none;
-  background: rgba(255, 255, 255, 0.86);
+  background: transparent;
   border: 0;
-  border-radius: 999px;
-  bottom: 0.45rem;
+  bottom: 0;
   cursor: pointer;
-  height: 0.28rem;
+  height: 1.5rem;
   left: 50%;
   padding: 0;
   position: absolute;
   transform: translateX(-50%);
+  width: 9rem;
+  z-index: 60;
+}
+
+.iphoneHomeBar::after {
+  background: rgba(255, 255, 255, 0.86);
+  border-radius: 999px;
+  bottom: 0.45rem;
+  content: "";
+  height: 0.28rem;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-50%);
   width: 7.4rem;
-  z-index: 40;
 }
 
 .nativeApp {
