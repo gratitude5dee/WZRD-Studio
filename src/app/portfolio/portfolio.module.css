@@ -157,7 +157,8 @@
   width: clamp(6.5rem, 15vw, 10.5rem);
 }
 
-.heroTile img {
+.heroTile img,
+.heroMotionTile {
   display: block;
   height: 100%;
   object-fit: cover;
@@ -455,7 +456,7 @@
 
 /* Dragging lifts the tile above the grid and follows the pointer.
    pointer-events:none lets elementFromPoint hit-test the tile under it. */
-.appTile[style] {
+.appTile[data-dragging="true"] {
   animation: none;
   cursor: grabbing;
   pointer-events: none;
@@ -954,5 +955,1143 @@
 
   .homeGrid {
     grid-template-columns: repeat(auto-fill, minmax(4.6rem, 1fr));
+  }
+}
+
+/* ---------- cinematic portfolio expansion ---------- */
+
+.sectionKicker {
+  color: #f0a145;
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+}
+
+.sectionHeader {
+  align-items: end;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-bottom: clamp(1.4rem, 4vw, 2.2rem);
+}
+
+.sectionTitle {
+  font-family: var(--font-newsreader), Newsreader, Georgia, serif;
+  font-size: clamp(2rem, 5vw, 4.2rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  margin: 0;
+}
+
+.sectionMeta {
+  color: rgba(241, 235, 221, 0.48);
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  margin: 0 0 0.2rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* ---------- hero video ---------- */
+
+.videoFeature {
+  margin: clamp(3.5rem, 8vw, 6.5rem) auto 0;
+  max-width: 68rem;
+}
+
+.videoShell {
+  background: linear-gradient(145deg, rgba(140, 200, 255, 0.12), rgba(240, 161, 69, 0.06) 55%, rgba(5, 7, 10, 0.2));
+  border: 1px solid rgba(219, 237, 255, 0.18);
+  border-radius: clamp(1.25rem, 3vw, 2.2rem);
+  box-shadow:
+    0 2rem 5rem rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  position: relative;
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out, border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.videoShell::before {
+  background: radial-gradient(circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(140, 200, 255, 0.18), transparent 26rem);
+  content: "";
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 200ms ease;
+  z-index: 2;
+}
+
+.videoShell:hover {
+  border-color: rgba(240, 161, 69, 0.32);
+  box-shadow: 0 2.4rem 5.8rem rgba(0, 0, 0, 0.58), 0 0 4rem rgba(240, 161, 69, 0.08);
+}
+
+.videoShell:hover::before {
+  opacity: 1;
+}
+
+.heroVideo,
+.heroVideoEmbed,
+.videoPosterButton {
+  aspect-ratio: 16 / 9;
+  display: block;
+  width: 100%;
+}
+
+.heroVideo {
+  object-fit: cover;
+}
+
+.heroVideoEmbed {
+  border: 0;
+}
+
+.videoPosterButton {
+  appearance: none;
+  background: #05070a;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+}
+
+.heroVideoPoster {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.videoScrim {
+  background: linear-gradient(180deg, transparent 34%, rgba(5, 7, 10, 0.34) 62%, rgba(5, 7, 10, 0.86));
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
+}
+
+.videoPlayOrb {
+  align-items: center;
+  backdrop-filter: blur(14px);
+  background: rgba(5, 7, 10, 0.52);
+  border: 1px solid rgba(241, 235, 221, 0.28);
+  border-radius: 50%;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  color: #f1ebdd;
+  display: flex;
+  font-size: 1.15rem;
+  height: clamp(4rem, 9vw, 5.8rem);
+  justify-content: center;
+  left: 50%;
+  padding-left: 0.25rem;
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 220ms cubic-bezier(0.34, 1.56, 0.64, 1), background 180ms ease;
+  width: clamp(4rem, 9vw, 5.8rem);
+  z-index: 3;
+}
+
+.videoPosterButton:hover .videoPlayOrb {
+  background: rgba(240, 161, 69, 0.32);
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.videoCaption {
+  align-items: end;
+  display: flex;
+  gap: 1.25rem;
+  justify-content: space-between;
+  padding: clamp(1rem, 3vw, 1.65rem);
+  pointer-events: none;
+  position: relative;
+  z-index: 4;
+}
+
+.videoCaption > * {
+  pointer-events: auto;
+}
+
+.videoTitle {
+  font-family: var(--font-newsreader), Newsreader, Georgia, serif;
+  font-size: clamp(1.45rem, 3vw, 2.35rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  margin: 0 0 0.45rem;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.72);
+}
+
+.videoDescription {
+  color: rgba(241, 235, 221, 0.72);
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: clamp(0.68rem, 1.3vw, 0.82rem);
+  letter-spacing: 0.02em;
+  line-height: 1.45;
+  margin: 0;
+  max-width: 42rem;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.72);
+}
+
+.videoCredit {
+  color: rgba(240, 161, 69, 0.85);
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  margin: 0.65rem 0 0;
+  text-transform: uppercase;
+}
+
+.videoActions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  justify-content: flex-end;
+}
+
+.videoButton,
+.videoButtonPrimary {
+  align-items: center;
+  appearance: none;
+  backdrop-filter: blur(14px);
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  min-height: 44px;
+  padding: 0.58rem 1rem;
+  text-transform: uppercase;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+}
+
+.videoButton {
+  background: rgba(219, 237, 255, 0.08);
+  border: 1px solid rgba(219, 237, 255, 0.18);
+  color: #f1ebdd;
+}
+
+.videoButtonPrimary {
+  background: #f0a145;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #05070a;
+  font-weight: 700;
+}
+
+.videoButton:hover,
+.videoButtonPrimary:hover {
+  transform: translateY(-1px);
+}
+
+/* ---------- photo gallery ---------- */
+
+.photoSection,
+.albumSection {
+  margin: clamp(4rem, 9vw, 7rem) auto 0;
+  max-width: 72rem;
+}
+
+.photoGrid {
+  column-gap: clamp(0.8rem, 2vw, 1.25rem);
+  columns: 3 15rem;
+}
+
+.photoCard {
+  appearance: none;
+  background: rgba(219, 237, 255, 0.04);
+  border: 1px solid rgba(219, 237, 255, 0.14);
+  border-radius: 1.15rem;
+  box-shadow: 0 1.2rem 3rem rgba(0, 0, 0, 0.34);
+  break-inside: avoid;
+  cursor: pointer;
+  display: block;
+  margin: 0 0 clamp(0.8rem, 2vw, 1.25rem);
+  overflow: hidden;
+  padding: 0;
+  perspective: 700px;
+  position: relative;
+  transform: rotate(-0.35deg);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+  width: 100%;
+}
+
+.photoCard:nth-child(even) {
+  transform: rotate(0.45deg);
+}
+
+.photoCard:hover {
+  border-color: rgba(240, 161, 69, 0.34);
+  box-shadow: 0 1.7rem 4rem rgba(0, 0, 0, 0.44), 0 0 2.5rem rgba(240, 161, 69, 0.07);
+}
+
+.photoCard::after {
+  background: radial-gradient(circle at var(--glow-x, 50%) var(--glow-y, 50%), rgba(140, 200, 255, 0.22), transparent 18rem);
+  content: "";
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  transition: opacity 180ms ease;
+}
+
+.photoCard:hover::after {
+  opacity: 1;
+}
+
+.photoImage {
+  display: block;
+  height: auto;
+  object-fit: cover;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(1.01);
+  transform-style: preserve-3d;
+  transition: transform 180ms ease-out;
+  width: 100%;
+}
+
+.photoCard[data-ratio="portrait"] .photoImage {
+  aspect-ratio: 4 / 5;
+}
+
+.photoCard[data-ratio="landscape"] .photoImage {
+  aspect-ratio: 4 / 3;
+}
+
+.photoCard[data-ratio="square"] .photoImage {
+  aspect-ratio: 1;
+}
+
+.photoCaption {
+  align-items: center;
+  background: linear-gradient(180deg, transparent, rgba(5, 7, 10, 0.78));
+  bottom: 0;
+  color: rgba(241, 235, 221, 0.72);
+  display: flex;
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.62rem;
+  height: 4rem;
+  left: 0;
+  letter-spacing: 0.1em;
+  padding: 0 0.9rem;
+  position: absolute;
+  right: 0;
+  text-transform: uppercase;
+  z-index: 2;
+}
+
+.lightbox {
+  align-items: center;
+  backdrop-filter: blur(18px);
+  background: rgba(5, 7, 10, 0.84);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 1.2rem;
+  position: fixed;
+  z-index: 1000;
+}
+
+.lightboxFigure {
+  margin: 0;
+  max-width: min(92vw, 68rem);
+  position: relative;
+}
+
+.lightboxImage {
+  border: 1px solid rgba(219, 237, 255, 0.2);
+  border-radius: 1.25rem;
+  box-shadow: 0 2rem 6rem rgba(0, 0, 0, 0.64);
+  display: block;
+  max-height: 76svh;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.lightboxCaption {
+  align-items: center;
+  color: rgba(241, 235, 221, 0.68);
+  display: flex;
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.66rem;
+  justify-content: space-between;
+  letter-spacing: 0.1em;
+  margin-top: 0.85rem;
+  text-transform: uppercase;
+}
+
+.lightboxControls {
+  display: flex;
+  gap: 0.55rem;
+  justify-content: center;
+  margin-top: 0.9rem;
+}
+
+.lightboxButton {
+  appearance: none;
+  background: rgba(219, 237, 255, 0.08);
+  border: 1px solid rgba(219, 237, 255, 0.18);
+  border-radius: 999px;
+  color: #f1ebdd;
+  cursor: pointer;
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.7rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+}
+
+/* ---------- albums ---------- */
+
+.albumGrid {
+  display: grid;
+  gap: clamp(1rem, 2.4vw, 1.5rem);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.albumCard {
+  background: linear-gradient(150deg, rgba(140, 200, 255, 0.07), rgba(240, 161, 69, 0.045) 48%, rgba(219, 237, 255, 0.025));
+  border: 1px solid rgba(219, 237, 255, 0.14);
+  border-radius: 1.5rem;
+  box-shadow: 0 1.4rem 3.5rem rgba(0, 0, 0, 0.32);
+  overflow: hidden;
+  position: relative;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.albumCard:hover {
+  border-color: rgba(240, 161, 69, 0.3);
+  box-shadow: 0 1.8rem 4rem rgba(0, 0, 0, 0.42);
+}
+
+.albumCoverWrap {
+  aspect-ratio: 1.35;
+  overflow: hidden;
+  perspective: 800px;
+  position: relative;
+}
+
+.albumCover {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(1.04);
+  transition: transform 180ms ease-out;
+  width: 100%;
+}
+
+.albumBody {
+  padding: clamp(1rem, 2.6vw, 1.35rem);
+}
+
+.albumHeadingRow {
+  align-items: start;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.albumTitle {
+  font-family: var(--font-newsreader), Newsreader, Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  margin: 0;
+}
+
+.albumArtist,
+.albumDescription {
+  color: rgba(241, 235, 221, 0.56);
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  line-height: 1.5;
+  margin: 0.45rem 0 0;
+  text-transform: uppercase;
+}
+
+.albumDescription {
+  color: rgba(241, 235, 221, 0.66);
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.albumOpen {
+  color: #8cc8ff;
+  flex: 0 0 auto;
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.trackList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.trackRow {
+  align-items: center;
+  background: rgba(219, 237, 255, 0.035);
+  border: 1px solid rgba(219, 237, 255, 0.09);
+  border-radius: 0.85rem;
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: auto 1fr auto;
+  min-height: 3rem;
+  padding: 0.35rem 0.65rem 0.35rem 0.4rem;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.trackRow[data-active="true"] {
+  background: rgba(240, 161, 69, 0.09);
+  border-color: rgba(240, 161, 69, 0.32);
+}
+
+.trackPlay {
+  align-items: center;
+  appearance: none;
+  background: rgba(241, 235, 221, 0.08);
+  border: 1px solid rgba(241, 235, 221, 0.12);
+  border-radius: 50%;
+  color: #f1ebdd;
+  cursor: pointer;
+  display: flex;
+  font-size: 0.62rem;
+  height: 2.35rem;
+  justify-content: center;
+  width: 2.35rem;
+}
+
+.trackTitle {
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+}
+
+.trackDuration {
+  color: rgba(241, 235, 221, 0.45);
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.playerBar {
+  align-items: center;
+  backdrop-filter: blur(20px);
+  background: rgba(9, 12, 17, 0.88);
+  border: 1px solid rgba(219, 237, 255, 0.18);
+  border-radius: 999px;
+  bottom: 1rem;
+  box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.45);
+  display: flex;
+  gap: 0.55rem;
+  margin-top: 1.5rem;
+  padding: 0.5rem 0.7rem;
+  position: sticky;
+  z-index: 20;
+}
+
+.playerCover {
+  border-radius: 50%;
+  height: 2.7rem;
+  object-fit: cover;
+  width: 2.7rem;
+}
+
+.playerMeta {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 6rem;
+}
+
+.playerTitle {
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.72rem;
+}
+
+.playerAlbum {
+  color: rgba(241, 235, 221, 0.48);
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.playerControl,
+.playerControlPrimary {
+  align-items: center;
+  appearance: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  height: 2.75rem;
+  justify-content: center;
+  width: 2.75rem;
+}
+
+.playerControl {
+  background: rgba(219, 237, 255, 0.07);
+  border: 1px solid rgba(219, 237, 255, 0.12);
+  color: #f1ebdd;
+}
+
+.playerControlPrimary {
+  background: #f0a145;
+  border: 0;
+  color: #05070a;
+  font-weight: 700;
+}
+
+.playerProgress {
+  align-items: center;
+  color: rgba(241, 235, 221, 0.54);
+  display: flex;
+  flex: 1;
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.62rem;
+  gap: 0.5rem;
+  min-width: 12rem;
+}
+
+.playerProgress input {
+  accent-color: #f0a145;
+  flex: 1;
+}
+
+.playerNote {
+  color: rgba(241, 235, 221, 0.45);
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  padding-right: 0.7rem;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.embedPlayer {
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(219, 237, 255, 0.18);
+  border-radius: 1rem;
+  bottom: 5.8rem;
+  box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  position: fixed;
+  right: 1rem;
+  width: min(24rem, calc(100vw - 2rem));
+  z-index: 900;
+}
+
+.embedFrame {
+  border: 0;
+  height: 100%;
+  width: 100%;
+}
+
+/* ---------- iPhone project gallery ---------- */
+
+.phoneStage {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(1.8rem, 4vw, 2.6rem);
+  position: relative;
+}
+
+.phoneStage::before {
+  background: radial-gradient(ellipse at center, rgba(240, 161, 69, 0.13), transparent 62%);
+  content: "";
+  filter: blur(30px);
+  height: 18rem;
+  left: 50%;
+  position: absolute;
+  top: 45%;
+  transform: translate(-50%, -50%);
+  width: min(34rem, 88vw);
+  z-index: -1;
+}
+
+.phoneFrame {
+  background: linear-gradient(135deg, rgba(241, 235, 221, 0.18), rgba(219, 237, 255, 0.04) 20%, rgba(5, 7, 10, 0.7) 55%, rgba(240, 161, 69, 0.14));
+  border: 1px solid rgba(241, 235, 221, 0.2);
+  border-radius: clamp(2.4rem, 5vw, 3.5rem);
+  box-shadow:
+    0 3rem 7rem rgba(0, 0, 0, 0.62),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  max-width: min(27rem, 100%);
+  padding: clamp(0.5rem, 1.5vw, 0.75rem);
+  width: 100%;
+}
+
+.phoneScreen {
+  background:
+    radial-gradient(circle at 85% 8%, rgba(140, 200, 255, 0.16), transparent 14rem),
+    radial-gradient(circle at 12% 24%, rgba(240, 161, 69, 0.13), transparent 13rem),
+    linear-gradient(160deg, #080a0f, #05070a 52%, #0c0b10);
+  border: 1px solid rgba(219, 237, 255, 0.12);
+  border-radius: clamp(1.9rem, 4vw, 2.8rem);
+  display: flex;
+  flex-direction: column;
+  height: min(50rem, 82svh);
+  min-height: 38rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.phoneScreen::after {
+  background-image: url("/noise.png");
+  content: "";
+  inset: 0;
+  opacity: 0.12;
+  pointer-events: none;
+  position: absolute;
+}
+
+.phoneStatusBar {
+  align-items: center;
+  color: rgba(241, 235, 221, 0.78);
+  display: flex;
+  flex: 0 0 auto;
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.62rem;
+  justify-content: space-between;
+  letter-spacing: 0.04em;
+  padding: 0.85rem 1.35rem 0.35rem;
+  position: relative;
+  z-index: 3;
+}
+
+.phoneIsland {
+  background: #000;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  height: 1.55rem;
+  left: 50%;
+  position: absolute;
+  top: 0.55rem;
+  transform: translateX(-50%);
+  width: 6.1rem;
+}
+
+.phoneSignals {
+  color: rgba(241, 235, 221, 0.52);
+  font-size: 0.58rem;
+}
+
+.phoneContentScroll {
+  flex: 1;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: 0.65rem 0.85rem 1.2rem;
+  position: relative;
+  scrollbar-width: thin;
+  z-index: 2;
+}
+
+.phoneContentScroll .controls {
+  gap: 0.85rem;
+  margin: 0.7rem 0 1.4rem;
+}
+
+.phoneContentScroll .search {
+  background: rgba(219, 237, 255, 0.09);
+  border-radius: 999px;
+  max-width: none;
+  padding-left: 1rem;
+}
+
+.phoneContentScroll .filters {
+  flex-wrap: nowrap;
+  margin: 0 -0.85rem;
+  overflow-x: auto;
+  padding: 0 0.85rem 0.35rem;
+  scrollbar-width: none;
+}
+
+.phoneContentScroll .filterButton {
+  flex: 0 0 auto;
+  min-height: 38px;
+  padding: 0.42rem 0.78rem;
+}
+
+.phoneContentScroll .homeGrid {
+  gap: 1.05rem 0.35rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.phoneContentScroll .appTile,
+.phoneContentScroll .addTile {
+  min-width: 0;
+  padding: 0.05rem;
+}
+
+.phoneContentScroll .appIcon,
+.phoneContentScroll .addTilePlus {
+  width: clamp(3.15rem, 15vw, 3.8rem);
+}
+
+.phoneContentScroll .appIcon {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+}
+
+.phoneContentScroll .tooltip {
+  display: none;
+}
+
+.phoneDock {
+  align-items: center;
+  background: rgba(219, 237, 255, 0.08);
+  border: 1px solid rgba(219, 237, 255, 0.11);
+  border-radius: 1.65rem;
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.7rem;
+  justify-content: center;
+  margin: 0.25rem 0.85rem 0.85rem;
+  min-height: 4.9rem;
+  padding: 0.55rem 0.8rem;
+  position: relative;
+  z-index: 3;
+}
+
+.dockIconButton {
+  appearance: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 0;
+}
+
+.dockIcon {
+  aspect-ratio: 1;
+  border-radius: 22.5%;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+  display: flex;
+  height: 3.35rem;
+  overflow: hidden;
+  transition: transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  width: 3.35rem;
+}
+
+.dockIconButton:hover .dockIcon {
+  transform: translateY(-3px) scale(1.05);
+}
+
+.dockIconImage {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.phoneSheetBackdrop {
+  background: rgba(0, 0, 0, 0.28);
+  inset: 0;
+  position: absolute;
+  z-index: 10;
+}
+
+.phoneSheet {
+  background: linear-gradient(180deg, rgba(140, 200, 255, 0.09), transparent 8rem), rgba(11, 14, 18, 0.97);
+  border: 1px solid rgba(219, 237, 255, 0.17);
+  border-radius: 1.6rem 1.6rem 0 0;
+  bottom: 0;
+  box-shadow: 0 -1.5rem 4rem rgba(0, 0, 0, 0.5);
+  left: 0;
+  max-height: 78%;
+  overflow-y: auto;
+  padding: 0.7rem 1.15rem 1.4rem;
+  position: absolute;
+  right: 0;
+  z-index: 11;
+}
+
+.sheetGrabber {
+  background: rgba(241, 235, 221, 0.28);
+  border-radius: 999px;
+  height: 0.28rem;
+  margin: 0 auto 0.85rem;
+  width: 2.6rem;
+}
+
+.sheetClose {
+  align-items: center;
+  appearance: none;
+  background: rgba(219, 237, 255, 0.08);
+  border: 1px solid rgba(219, 237, 255, 0.12);
+  border-radius: 50%;
+  color: rgba(241, 235, 221, 0.76);
+  cursor: pointer;
+  display: flex;
+  height: 2rem;
+  justify-content: center;
+  position: absolute;
+  right: 0.85rem;
+  top: 0.8rem;
+  width: 2rem;
+}
+
+.sheetTop {
+  align-items: center;
+  display: flex;
+  gap: 0.9rem;
+  padding-right: 2.3rem;
+}
+
+.sheetTop .dialogIcon {
+  width: 4.8rem;
+}
+
+.sheetHeading {
+  min-width: 0;
+}
+
+.phoneSheet .dialogTitle {
+  font-size: clamp(1.2rem, 6vw, 1.6rem);
+}
+
+.phoneSheet .dialogDescription {
+  margin-top: 1rem;
+}
+
+.phoneSheet .openPill {
+  margin-top: 1rem;
+}
+
+/* ---------- intro ---------- */
+
+.introOverlay {
+  background: #020305;
+  inset: 0;
+  overflow: hidden;
+  position: fixed;
+  z-index: 1200;
+}
+
+.introFalLoop,
+.introCanvas {
+  display: block;
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
+
+.introFalLoop {
+  filter: saturate(0.92) brightness(0.72);
+  object-fit: cover;
+  opacity: 0.42;
+}
+
+.introCanvas {
+  mix-blend-mode: screen;
+}
+
+.introGrain {
+  background-image: url("/noise.png");
+  inset: 0;
+  mix-blend-mode: overlay;
+  opacity: 0.16;
+  pointer-events: none;
+  position: absolute;
+}
+
+.introMark {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  inset: 0;
+  justify-content: center;
+  pointer-events: none;
+  position: absolute;
+  text-align: center;
+  z-index: 4;
+}
+
+.introEyebrow {
+  color: #f0a145;
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: clamp(0.62rem, 1.4vw, 0.78rem);
+  letter-spacing: 0.18em;
+  margin-bottom: 0.85rem;
+  text-transform: uppercase;
+}
+
+.introWord {
+  color: #f1ebdd;
+  font-family: var(--font-newsreader), Newsreader, Georgia, serif;
+  font-size: clamp(3.2rem, 11vw, 9rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  text-shadow: 0 0 3rem rgba(140, 200, 255, 0.14), 0 0 4rem rgba(240, 161, 69, 0.1);
+}
+
+.introSkip {
+  appearance: none;
+  background: rgba(219, 237, 255, 0.06);
+  border: 1px solid rgba(219, 237, 255, 0.16);
+  border-radius: 999px;
+  bottom: max(1.4rem, env(safe-area-inset-bottom));
+  color: rgba(241, 235, 221, 0.7);
+  cursor: pointer;
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  min-height: 44px;
+  padding: 0.55rem 1.05rem;
+  position: absolute;
+  right: 1.4rem;
+  text-transform: uppercase;
+  z-index: 5;
+}
+
+.introSkip:hover {
+  background: rgba(219, 237, 255, 0.11);
+  color: #f1ebdd;
+}
+
+/* ---------- micro-interactions ---------- */
+
+.root .bubbleLink {
+  transform: translate(var(--magnet-x, 0px), var(--magnet-y, 0px)) rotate(var(--bubble-rot));
+}
+
+.root .bubbleLink:hover {
+  transform: translate(var(--magnet-x, 0px), var(--magnet-y, 0px)) rotate(0deg) scale(1.06);
+}
+
+.root .bubbleLink,
+.coCreate,
+.trackPlay,
+.playerControl,
+.playerControlPrimary,
+.dockIconButton,
+.videoButton,
+.videoButtonPrimary,
+.lightboxButton {
+  will-change: transform;
+}
+
+.coCreate {
+  transform: translate(var(--magnet-x, 0px), var(--magnet-y, 0px));
+}
+
+.appTile .iconWrap {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 160ms ease-out;
+}
+
+/* ---------- responsive + motion safety ---------- */
+
+@media (max-width: 760px) {
+  .videoCaption {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .videoActions {
+    justify-content: flex-start;
+  }
+
+  .albumGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .playerProgress,
+  .playerNote {
+    display: none;
+  }
+
+  .playerBar {
+    border-radius: 1.25rem;
+  }
+
+  .embedPlayer {
+    bottom: 5rem;
+    right: 0.75rem;
+    width: min(19rem, calc(100vw - 1.5rem));
+  }
+
+  .phoneFrame {
+    border-radius: 2.1rem;
+    padding: 0.35rem;
+  }
+
+  .phoneScreen {
+    border-radius: 1.8rem;
+    height: 78svh;
+    min-height: 35rem;
+  }
+
+  .phoneContentScroll .appIcon,
+  .phoneContentScroll .addTilePlus {
+    width: clamp(2.9rem, 17vw, 3.45rem);
+  }
+
+  .phoneDock {
+    gap: 0.5rem;
+  }
+
+  .dockIcon {
+    height: 3rem;
+    width: 3rem;
+  }
+}
+
+@media (max-width: 430px) {
+  .phoneStage {
+    margin-left: -0.5rem;
+    margin-right: -0.5rem;
+  }
+
+  .phoneFrame {
+    border-left: 0;
+    border-right: 0;
+    border-radius: 1.8rem;
+    max-width: none;
+  }
+
+  .phoneScreen {
+    min-height: 34rem;
+  }
+
+  .phoneContentScroll .homeGrid {
+    gap: 0.95rem 0.2rem;
+  }
+
+  .dialogTags {
+    gap: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photoImage,
+  .albumCover,
+  .appTile .iconWrap,
+  .videoShell,
+  .root .bubbleLink,
+  .coCreate {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .homeGrid[data-editing="true"] .appTile {
+    animation: none;
   }
 }

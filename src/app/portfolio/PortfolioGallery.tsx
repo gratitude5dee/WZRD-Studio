@@ -2,22 +2,25 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 
 import {
   Dialog,
   DialogContent,
-  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
 
+import AlbumPlayer from "./AlbumPlayer";
+import HeroVideo from "./HeroVideo";
+import PhotoGallery from "./PhotoGallery";
+import PortfolioIntro from "./PortfolioIntro";
+import { portfolioAlbums, portfolioHeroVideo, portfolioPhotos } from "./media";
 import styles from "./portfolio.module.css";
 import type { PortfolioProject } from "./projects";
+import usePortfolioMicroInteractions from "./usePortfolioMicroInteractions";
 
 const ALL_CATEGORY = "All";
-
-const TAPE_ARTWORK =
-  "https://framerusercontent.com/images/7nIMvdwiijHasaaIcqEWgbIzU.png";
 
 const WORDMARK = "/creator-os/wzrd-wordmark-1600.png";
 
@@ -129,6 +132,8 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
   const [drag, setDrag] = useState<DragState | null>(null);
 
   const gridRef = useRef<HTMLUListElement | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  usePortfolioMicroInteractions(rootRef);
   const pressTimer = useRef<number | null>(null);
   const pressInfo = useRef<PressInfo | null>(null);
   const movedEnough = useRef(false);
@@ -138,6 +143,15 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
     setOrderOverride(readJson<string[]>(ORDER_STORAGE_KEY, []));
     setCustomItems(readJson<PortfolioProject[]>(CUSTOM_STORAGE_KEY, []));
   }, []);
+
+  useEffect(() => {
+    if (!selected) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selected]);
 
   const categories = useMemo(() => {
     const seen = new Set<string>();
@@ -318,7 +332,8 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
   const selectedIsExternal = selected ? isExternalUrl(selected.url) : false;
 
   return (
-    <div className={styles.root}>
+    <div className={styles.root} ref={rootRef}>
+      <PortfolioIntro />
       <header className={styles.siteHeader}>
         <a aria-label="WZRD.tech home" className={styles.logo} href="/">
           <img alt="WZRD.tech" className={styles.logoImage} src={WORDMARK} />
@@ -330,6 +345,8 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
                 <a
                   aria-label={item.label}
                   className={styles.bubbleLink}
+                  data-magnetic
+                  data-micro
                   href={item.href}
                   style={
                     {
@@ -352,10 +369,21 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
         <section aria-labelledby="portfolio-title" className={styles.hero}>
           <div aria-hidden="true" className={styles.heroArt}>
             <div className={styles.heroTile}>
-              <img alt="" src={TAPE_ARTWORK} />
+              <video
+                aria-label="Abstract fal-generated liquid ink motion graphic"
+                autoPlay
+                className={styles.heroMotionTile}
+                loop
+                muted
+                playsInline
+                poster="/generated-media/portfolio/liquid-ink-poster.jpg"
+                preload="metadata"
+              >
+                <source src="/generated-media/portfolio/liquid-ink-loop.mp4" type="video/mp4" />
+              </video>
             </div>
             <div className={styles.heroTile}>
-              <img alt="" src="/portfolio/portrait.png" />
+              <img alt="" src="/portfolio/avi-rao.webp" />
             </div>
           </div>
           <h1 className={styles.heroTitle} id="portfolio-title">
@@ -366,7 +394,7 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
           </h1>
           <div className={styles.identity}>
             <span className={styles.avatarWrap}>
-              <img alt="Avi Nav Rao" className={styles.avatar} src="/portfolio/avi-avatar.png" />
+              <img alt="Avi Nav Rao" className={styles.avatar} src="/portfolio/avi-rao.webp" />
             </span>
             <span className={styles.identityName}>Avi Nav Rao</span>
             <span aria-hidden="true" className={styles.identityDot}>
@@ -378,14 +406,18 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
             <p className={styles.bioLine}>Cognitive Architect</p>
             <p className={styles.bioLine}>AI Engineer, Designer, Producer, &amp; Filmmaker</p>
             <p className={styles.bioLine}>
-              I create and develop human-centric GenAI/Web3 agents, apps, and on-chain experiences.
+              I build human-centric agentic systems, creative tools, films, and on-chain worlds — turning compute, culture, and craft into experiences people can feel.
             </p>
           </div>
-          <a className={styles.coCreate} href="mailto:gratitude@5-dee.com">
+          <a className={styles.coCreate} data-magnetic data-micro href="mailto:gratitude@5-dee.com">
             <span aria-hidden="true" className={styles.coCreateDot} />
             Available to co-create →
           </a>
         </section>
+
+        <HeroVideo video={portfolioHeroVideo} />
+        <PhotoGallery photos={portfolioPhotos} />
+        <AlbumPlayer albums={portfolioAlbums} />
 
         <section aria-label="Project gallery" className={styles.gallery}>
           <div className={styles.galleryHeader}>
@@ -437,7 +469,16 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
             </div>
           </div>
 
-          <div className={styles.controls}>
+          <div className={styles.phoneStage}>
+            <div className={styles.phoneFrame}>
+              <div className={styles.phoneScreen}>
+                <div aria-hidden="true" className={styles.phoneStatusBar}>
+                  <span>9:41</span>
+                  <span className={styles.phoneIsland} />
+                  <span className={styles.phoneSignals}>5G ▰</span>
+                </div>
+                <div className={styles.phoneContentScroll}>
+                  <div className={styles.controls}>
             <label className={styles.searchLabel} htmlFor="portfolio-search">
               Search projects
             </label>
@@ -485,6 +526,8 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
                       aria-haspopup="dialog"
                       aria-label={project.name}
                       className={styles.appTile}
+                      data-dragging={isDragging || undefined}
+                      data-micro
                       data-tile-name={project.name}
                       onClick={() => openSheet(project)}
                       onContextMenu={(e) => {
@@ -576,6 +619,101 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
               Hold any icon or tap Customize to rearrange like a home screen — it remembers your layout.
             </p>
           )}
+                </div>
+
+                <div aria-label="Featured project dock" className={styles.phoneDock}>
+                  {allProjects.slice(0, 4).map((project) => (
+                    <button
+                      aria-label={`Open ${project.name}`}
+                      className={styles.dockIconButton}
+                      key={`dock-${project.name}`}
+                      onClick={() => setSelected(project)}
+                      type="button"
+                    >
+                      <ProjectImage
+                        alt=""
+                        className={styles.dockIcon}
+                        imageClassName={styles.dockIconImage}
+                        name={project.name}
+                        src={project.image}
+                      />
+                    </button>
+                  ))}
+                </div>
+
+                <AnimatePresence>
+                  {selected ? (
+                    <motion.div
+                      animate={{ opacity: 1 }}
+                      className={styles.phoneSheetBackdrop}
+                      exit={{ opacity: 0 }}
+                      initial={{ opacity: 0 }}
+                      onClick={() => setSelected(null)}
+                    >
+                      <motion.article
+                        aria-label={`${selected.name} project details`}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        className={styles.phoneSheet}
+                        exit={{ opacity: 0, y: 34, scale: 0.96 }}
+                        initial={{ opacity: 0, y: 46, scale: 0.96 }}
+                        onClick={(event) => event.stopPropagation()}
+                        aria-modal="true"
+                        role="dialog"
+                        transition={{ type: "spring", stiffness: 330, damping: 30 }}
+                      >
+                        <div aria-hidden="true" className={styles.sheetGrabber} />
+                        <button
+                          aria-label={`Close ${selected.name}`}
+                          className={styles.sheetClose}
+                          onClick={() => setSelected(null)}
+                          type="button"
+                        >
+                          ×
+                        </button>
+                        <div className={styles.sheetTop}>
+                          <ProjectImage
+                            alt={selected.imageAlt ?? selected.name}
+                            className={styles.dialogIcon}
+                            imageClassName={styles.dialogIconImage}
+                            name={selected.name}
+                            src={selected.image}
+                          />
+                          <div className={styles.sheetHeading}>
+                            <h3 className={styles.dialogTitle}>{selected.name}</h3>
+                            {selected.role ? <p className={styles.dialogRole}>{selected.role}</p> : null}
+                            {selected.categories.length > 0 ? (
+                              <p className={styles.dialogCategory}>{selected.categories.join(" · ")}</p>
+                            ) : null}
+                          </div>
+                        </div>
+                        {selected.description ? (
+                          <p className={styles.dialogDescription}>{selected.description}</p>
+                        ) : null}
+                        {selected.categories.length > 0 ? (
+                          <ul aria-label="Categories" className={styles.dialogTags}>
+                            {selected.categories.map((c) => (
+                              <li className={styles.dialogTag} key={c}>
+                                {c}
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                        {selected.url ? (
+                          <a
+                            className={styles.openPill}
+                            href={selected.url}
+                            {...(selectedIsExternal ? { rel: "noopener noreferrer", target: "_blank" } : {})}
+                          >
+                            Open project ↗
+                          </a>
+                        ) : null}
+                      </motion.article>
+                    </motion.div>
+                  ) : null}
+                </AnimatePresence>
+              </div>
+            </div>
+          </div>
         </section>
       </main>
 
@@ -621,56 +759,6 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
         </DialogContent>
       </Dialog>
 
-      <Dialog open={selected !== null} onOpenChange={(open) => !open && setSelected(null)}>
-        <DialogContent className={styles.dialogContent}>
-          {selected ? (
-            <>
-              <div className={styles.dialogTop}>
-                <ProjectImage
-                  alt={selected.imageAlt ?? selected.name}
-                  className={styles.dialogIcon}
-                  imageClassName={styles.dialogIconImage}
-                  name={selected.name}
-                  src={selected.image}
-                />
-                <DialogHeader className={styles.dialogHeader}>
-                  <DialogTitle className={styles.dialogTitle}>{selected.name}</DialogTitle>
-                  {selected.role ? <p className={styles.dialogRole}>{selected.role}</p> : null}
-                  {selected.categories.length > 0 ? (
-                    <p className={styles.dialogCategory}>{selected.categories.join(" · ")}</p>
-                  ) : null}
-                  {selected.url ? (
-                    <a
-                      className={styles.openPill}
-                      href={selected.url}
-                      {...(selectedIsExternal ? { rel: "noopener noreferrer", target: "_blank" } : {})}
-                    >
-                      Open project ↗
-                    </a>
-                  ) : null}
-                </DialogHeader>
-              </div>
-              {selected.description ? (
-                <section className={styles.dialogAbout}>
-                  <h3 className={styles.dialogAboutTitle}>About</h3>
-                  <DialogDescription className={styles.dialogDescription}>
-                    {selected.description}
-                  </DialogDescription>
-                </section>
-              ) : null}
-              {selected.categories.length > 0 ? (
-                <ul aria-label="Categories" className={styles.dialogTags}>
-                  {selected.categories.map((c) => (
-                    <li className={styles.dialogTag} key={c}>
-                      {c}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </>
-          ) : null}
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }
