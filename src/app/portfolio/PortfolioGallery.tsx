@@ -1008,7 +1008,6 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
               glare={0.45}
               handle="gratitud3"
               holo={0.72}
-              iconUrl="/creator-os/wzrd-wordmark.png"
               intro
               name="Avi Nav Rao"
               onContactClick={() => {
