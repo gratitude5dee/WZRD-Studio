@@ -409,6 +409,45 @@
   width: 0.45rem;
 }
 
+/* ---------- capabilities bento ---------- */
+
+.capabilities {
+  margin: clamp(3rem, 7vw, 5.5rem) auto 0;
+  max-width: 68rem;
+}
+
+.capabilitiesHeader {
+  align-items: end;
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+  margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.capabilitiesTitle {
+  font-family: var(--font-newsreader), Newsreader, Georgia, serif;
+  font-size: clamp(2rem, 4.8vw, 3.8rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  margin: 0;
+}
+
+.capabilitiesNote {
+  color: rgba(241, 235, 221, 0.56);
+  font-family: var(--font-azeret-mono), "Azeret Mono", ui-monospace, Consolas, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.02em;
+  line-height: 1.65;
+  margin: 0 0 0.25rem;
+  max-width: 21rem;
+  text-align: right;
+}
+
+.capabilities :global(.magic-bento) {
+  width: 100%;
+}
+
 /* ---------- gallery ---------- */
 
 .gallery {
@@ -3182,6 +3221,17 @@
 }
 
 @media (max-width: 760px) {
+
+  .capabilitiesHeader {
+    align-items: start;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .capabilitiesNote {
+    max-width: 100%;
+    text-align: left;
+  }
 
   .videoCaption {
     align-items: start;

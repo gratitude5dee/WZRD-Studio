@@ -30,6 +30,7 @@ import usePortfolioMicroInteractions from "./usePortfolioMicroInteractions";
 const loadGlassSurface = () => import("./bits/GlassSurface");
 const GlassSurface = dynamic(loadGlassSurface, { ssr: false });
 const LiquidEther = dynamic(() => import("./bits/LiquidEther"), { ssr: false });
+const MagicBento = dynamic(() => import("./bits/MagicBento"), { ssr: false });
 
 const ALL_CATEGORY = "All";
 
@@ -49,6 +50,49 @@ const chapterBubbles = [
   { bg: "#6dc8d7", delay: "280ms", href: "https://wtr.wzrd.tech", hoverBg: "#9adde8", label: "fire+water", rot: "-4deg" },
   { bg: "#f5c184", delay: "350ms", href: "/portfolio", hoverBg: "#ffdca6", label: "portfolio", rot: "-7deg" },
   { bg: "#f1ebdd", delay: "420ms", href: "https://studio.wzrd.tech", hoverBg: "#ffffff", label: "enter studio", rot: "4deg" },
+] as const;
+
+const capabilityItems = [
+  {
+    label: "01 / Systems",
+    title: "Cognitive architecture",
+    description: "Agentic systems shaped by memory, context, and human intent.",
+    visual: "analytics",
+  },
+  {
+    label: "02 / Worlds",
+    title: "Narrative interfaces",
+    description: "Compute, culture, and craft composed into living products.",
+    visual: "dashboard",
+  },
+  {
+    label: "03 / Direction",
+    title: "Creative direction",
+    description: "Visual worlds across film, interface, identity, and motion.",
+    visual: "collaboration",
+    colSpan: 2,
+    rowSpan: 2,
+  },
+  {
+    label: "04 / Engineering",
+    title: "Agentic engineering",
+    description: "Production AI software orchestrated end to end.",
+    visual: "automation",
+    colSpan: 2,
+    rowSpan: 2,
+  },
+  {
+    label: "05 / Networks",
+    title: "Connected ecosystems",
+    description: "Tools, models, and media pipelines working as one organism.",
+    visual: "integration",
+  },
+  {
+    label: "06 / Trust",
+    title: "Private by design",
+    description: "Personal infrastructure built with ownership and control.",
+    visual: "security",
+  },
 ] as const;
 
 function isExternalUrl(url: string): boolean {
@@ -1022,6 +1066,38 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
               title="Cognitive Architect"
             />
           </div>
+        </section>
+
+        <section aria-labelledby="capabilities-title" className={styles.capabilities}>
+          <div className={styles.capabilitiesHeader}>
+            <div>
+              <div className={styles.sectionKicker}>Capabilities / Living Systems</div>
+              <h2 className={styles.capabilitiesTitle} id="capabilities-title">
+                Worlds built end to end.
+              </h2>
+            </div>
+            <p className={styles.capabilitiesNote}>
+              Strategy, systems, interface, film, and launch craft — composed as one practice.
+            </p>
+          </div>
+          <MagicBento
+            clickEffect
+            columns={4}
+            enableBorderGlow
+            enableMagnetism
+            enableSpotlight
+            enableStars
+            enableTilt
+            gap={14}
+            glowColor="#a78bfa"
+            intro
+            items={capabilityItems}
+            particleCount={18}
+            radius={22}
+            rowHeight={190}
+            spotlightRadius={320}
+            theme="dark"
+          />
         </section>
 
         <HeroVideo video={portfolioHeroVideo} />
