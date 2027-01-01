@@ -26,6 +26,19 @@
   color: #05070a;
 }
 
+.particleRaysBackground {
+  bottom: 0;
+  height: min(58vh, 42rem);
+  left: 0;
+  mask-image: linear-gradient(to top, black 68%, transparent 100%);
+  opacity: 0.78;
+  pointer-events: none;
+  position: fixed;
+  right: 0;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to top, black 68%, transparent 100%);
+}
+
 .siteHeader {
   align-items: center;
   display: flex;
@@ -206,6 +219,7 @@
   max-width: 75rem;
   padding: clamp(1.5rem, 5vw, 3.5rem) clamp(1.15rem, 4.5vw, 1.7rem) clamp(5rem, 10vw, 8rem);
   position: relative;
+  z-index: 1;
 }
 
 /* ---------- hero (profile block) ---------- */
@@ -359,6 +373,10 @@
 /* ---------- gallery ---------- */
 
 .gallery {
+  margin-top: 0;
+}
+
+.gallery + .hero {
   margin-top: clamp(3rem, 8vw, 5.5rem);
 }
 

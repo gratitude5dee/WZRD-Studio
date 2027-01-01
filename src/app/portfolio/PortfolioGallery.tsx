@@ -15,6 +15,7 @@ import {
 import HeroVideo from "./HeroVideo";
 import Iphone3D from "./Iphone3D";
 import MusicApp from "./MusicApp";
+import ParticleRays from "./ParticleRays";
 import PhotoGallery from "./PhotoGallery";
 import PortfolioIntro from "./PortfolioIntro";
 import { portfolioAlbums, portfolioHeroVideo, portfolioPhotos } from "./media";
@@ -335,9 +336,9 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
     return [ALL_CATEGORY, ...seen];
   }, [projects]);
 
-  // CSV order is the default; the stored order array slots matching projects
-  // back into place, and anything new (added later or custom) appends at the
-  // end so nothing ever disappears.
+  // Curated data order is the default; the stored order array slots matching
+  // projects back into place, and anything new (added later or custom) appends
+  // at the end so nothing ever disappears.
   const allProjects = useMemo(() => {
     const byName = new Map<string, PortfolioProject>();
     for (const p of projects) byName.set(p.name, p);
@@ -508,6 +509,27 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
   return (
     <div className={styles.root} ref={rootRef}>
       <PortfolioIntro />
+      <div aria-hidden="true" className={styles.particleRaysBackground}>
+        <ParticleRays
+          angle={0}
+          color="#9b5cff"
+          hoverRadius={0.15}
+          intensity={0.82}
+          intro
+          introDuration={1.8}
+          length={1.05}
+          originX={0.5}
+          particleColor="#d6b8ff"
+          particleCount={11000}
+          particleSize={0.95}
+          rayCount={13}
+          rippleSpeed={1.05}
+          rippleStrength={0.9}
+          sparkle={0.9}
+          speed={0.9}
+          spread={1.05}
+        />
+      </div>
       <header className={styles.siteHeader}>
         <a aria-label="WZRD.tech home" className={styles.logo} href="/">
           <img alt="WZRD.tech" className={styles.logoImage} src={WORDMARK} />
@@ -565,43 +587,6 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
       </div>
 
       <main className={styles.main}>
-        <section aria-labelledby="portfolio-title" className={styles.hero}>
-          <div className={styles.heroCopy}>
-            <h1 className={styles.heroTitle} id="portfolio-title">
-              <span className={styles.heroTitleLine}>GRATITUD3/</span>
-              <span className={styles.heroTitleLine}>
-                Creative Director<span className={styles.heroStar}>*</span>
-              </span>
-            </h1>
-            <div className={styles.identity}>
-              <span className={styles.avatarWrap}>
-                <img alt="Avi Nav Rao" className={styles.avatar} src="/portfolio/avi-rao.webp" />
-              </span>
-              <span className={styles.identityName}>Avi Nav Rao</span>
-              <span aria-hidden="true" className={styles.identityDot}>
-                ●
-              </span>
-              <span className={styles.identityEns}>GRATITUD3.ETH</span>
-            </div>
-            <div className={styles.bio}>
-              <p className={styles.bioLine}>Cognitive Architect</p>
-              <p className={styles.bioLine}>AI Engineer, Designer, Producer, &amp; Filmmaker</p>
-              <p className={styles.bioLine}>
-                I build human-centric agentic systems, creative tools, films, and on-chain worlds — turning compute, culture, and craft into experiences people can feel.
-              </p>
-            </div>
-            <a className={styles.coCreate} data-magnetic data-micro href="mailto:gratitude@5-dee.com">
-              <span aria-hidden="true" className={styles.coCreateDot} />
-              Available to co-create →
-            </a>
-          </div>
-          <div aria-hidden="true" className={styles.heroArt}>
-            <div className={styles.heroTile}>
-              <img alt="" src="/portfolio/avi-rao.webp" />
-            </div>
-          </div>
-        </section>
-
         <section aria-label="Project gallery" className={styles.gallery}>
           <div className={styles.galleryHeader}>
             <h2 className={styles.galleryTitle} id="projects-title">
@@ -927,6 +912,43 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
                 </AnimatePresence>
               </div>
             </Iphone3D>
+          </div>
+        </section>
+
+        <section aria-labelledby="portfolio-title" className={styles.hero}>
+          <div className={styles.heroCopy}>
+            <h1 className={styles.heroTitle} id="portfolio-title">
+              <span className={styles.heroTitleLine}>GRATITUD3/</span>
+              <span className={styles.heroTitleLine}>
+                Creative Director<span className={styles.heroStar}>*</span>
+              </span>
+            </h1>
+            <div className={styles.identity}>
+              <span className={styles.avatarWrap}>
+                <img alt="Avi Nav Rao" className={styles.avatar} src="/portfolio/avi-rao.webp" />
+              </span>
+              <span className={styles.identityName}>Avi Nav Rao</span>
+              <span aria-hidden="true" className={styles.identityDot}>
+                ●
+              </span>
+              <span className={styles.identityEns}>GRATITUD3.ETH</span>
+            </div>
+            <div className={styles.bio}>
+              <p className={styles.bioLine}>Cognitive Architect</p>
+              <p className={styles.bioLine}>AI Engineer, Designer, Producer, &amp; Filmmaker</p>
+              <p className={styles.bioLine}>
+                I build human-centric agentic systems, creative tools, films, and on-chain worlds — turning compute, culture, and craft into experiences people can feel.
+              </p>
+            </div>
+            <a className={styles.coCreate} data-magnetic data-micro href="mailto:gratitude@5-dee.com">
+              <span aria-hidden="true" className={styles.coCreateDot} />
+              Available to co-create →
+            </a>
+          </div>
+          <div aria-hidden="true" className={styles.heroArt}>
+            <div className={styles.heroTile}>
+              <img alt="" src="/portfolio/avi-rao.webp" />
+            </div>
           </div>
         </section>
 
