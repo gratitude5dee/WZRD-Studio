@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
 import Spline from "@splinetool/react-spline/next";
 
 import styles from "./CreatorOSLanding.module.css";
@@ -28,8 +32,23 @@ function PartnerSet({ hidden = false }: { hidden?: boolean }) {
 }
 
 export default function SplinePartnerHero() {
+  const heroRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const hero = heroRef.current;
+    if (!hero) return;
+
+    // Spline scenes can claim wheel input for camera controls; page scroll must win here.
+    const keepPageScroll = (event: WheelEvent) => {
+      event.stopPropagation();
+    };
+
+    hero.addEventListener("wheel", keepPageScroll, { capture: true, passive: true });
+    return () => hero.removeEventListener("wheel", keepPageScroll, { capture: true });
+  }, []);
+
   return (
-    <section aria-label="WZRD.tech" className={styles.splineHero} id="top">
+    <section aria-label="WZRD.tech" className={styles.splineHero} id="top" ref={heroRef}>
       <h1 className={styles.visuallyHidden}>WZRD.tech</h1>
       <div aria-hidden="true" className={styles.splineLayer}>
         <Spline renderOnDemand={false} scene={SPLINE_SCENE} />
