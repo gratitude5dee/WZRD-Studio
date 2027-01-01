@@ -1,6 +1,7 @@
 "use client";
 
-import { Suspense, useEffect, useRef, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { useReducedMotion } from "framer-motion";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, Html, useGLTF } from "@react-three/drei";
 import * as THREE from "three";
@@ -28,25 +29,49 @@ function hideBundledLockScreen(scene: THREE.Group) {
   });
 }
 
-function IphoneModel({ children }: { children: ReactNode }) {
+function IphoneModel({
+  active,
+  children,
+  immediate,
+}: {
+  active: boolean;
+  children: ReactNode;
+  immediate: boolean;
+}) {
   const { scene } = useGLTF(MODEL_PATH, false, true);
   const groupRef = useRef<THREE.Group>(null);
+  const revealRef = useRef(immediate ? 1 : 0);
 
   useEffect(() => {
     hideBundledLockScreen(scene);
   }, [scene]);
 
+  useEffect(() => {
+    if (immediate) revealRef.current = 1;
+  }, [immediate]);
+
   useFrame((state, delta) => {
     const group = groupRef.current;
     if (!group) return;
-    const targetY = Math.PI + state.pointer.x * 0.085;
-    const targetX = state.pointer.y * -0.035;
+    revealRef.current = immediate
+      ? 1
+      : THREE.MathUtils.damp(revealRef.current, active ? 1 : 0, 4.1, delta);
+    const easedReveal = 1 - Math.pow(1 - revealRef.current, 3);
+    const entry = 1 - easedReveal;
+    const targetY = Math.PI + entry * Math.PI * 2 + state.pointer.x * 0.085;
+    const targetX = state.pointer.y * -0.035 + entry * -0.34;
+    const targetZ = entry * -0.12;
+    const targetPositionY = -6.7 - entry * 68;
+    const targetScale = 0.9 + easedReveal * 0.1;
     group.rotation.y = THREE.MathUtils.damp(group.rotation.y, targetY, 4.5, delta);
     group.rotation.x = THREE.MathUtils.damp(group.rotation.x, targetX, 4.5, delta);
+    group.rotation.z = THREE.MathUtils.damp(group.rotation.z, targetZ, 4.5, delta);
+    group.position.y = THREE.MathUtils.damp(group.position.y, targetPositionY, 4.5, delta);
+    group.scale.setScalar(THREE.MathUtils.damp(group.scale.x, targetScale, 4.5, delta));
   });
 
   return (
-    <group ref={groupRef} rotation={[0, Math.PI, 0]} position={[0, -6.7, 0]}>
+    <group ref={groupRef} rotation={[-0.34, Math.PI * 3, -0.12]} position={[0, -74.7, 0]} scale={0.9}>
       <group scale={[1000, 1000, 1000]}>
         <primitive object={scene} />
         <Html
@@ -73,9 +98,26 @@ function IphoneModel({ children }: { children: ReactNode }) {
   );
 }
 
-export default function Iphone3D({ children }: { children: ReactNode }) {
+export default function Iphone3D({ children, enabled = true }: { children: ReactNode; enabled?: boolean }) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const reducedMotion = useReducedMotion();
+  const [scrollStarted, setScrollStarted] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (window.scrollY > 6) setScrollStarted(true);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  if (!enabled) {
+    return <div aria-hidden="true" className={styles.iphone3dStage} ref={stageRef} />;
+  }
+
   return (
-    <div className={styles.iphone3dStage}>
+    <div className={styles.iphone3dStage} ref={stageRef}>
       <Canvas
         camera={{ fov: 32, near: 1, far: 2000, position: [0, 0, 310] }}
         dpr={[1, 2]}
@@ -86,7 +128,7 @@ export default function Iphone3D({ children }: { children: ReactNode }) {
         <directionalLight intensity={1.15} position={[-450, -200, 350]} />
         <pointLight color="#8cc8ff" intensity={1.5} position={[200, 350, 450]} />
         <Suspense fallback={null}>
-          <IphoneModel>{children}</IphoneModel>
+          <IphoneModel active={scrollStarted} immediate={Boolean(reducedMotion)}>{children}</IphoneModel>
         </Suspense>
         <ContactShadows blur={2.8} far={90} opacity={0.38} position={[0, -93, 0]} scale={280} />
       </Canvas>

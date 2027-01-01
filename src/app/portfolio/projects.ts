@@ -31,6 +31,52 @@ export const portfolioProjects: PortfolioProject[] = [
     ]
   },
   {
+    "name": "COAST",
+    "role": "iMessage concierge and unofficial mayor of SF",
+    "description": "iMessage-native San Francisco concierge powered by a source-grounded agent runtime, Convex state, native cards, polls, calendar handoffs, location-aware recommendations, and gated creative generation.",
+    "url": "https://github.com/gratitude5dee/mayor-coast",
+    "image": "/portfolio/projects/coast.webp",
+    "imageAlt": "COAST generated San Francisco concierge artwork",
+    "categories": [
+      "AI & Agents",
+      "Community & Events"
+    ]
+  },
+  {
+    "name": "Zap",
+    "role": "Composable CPU agent runtime",
+    "description": "Agent runtime and CLI for composing sandboxed CPU workloads, plan-only execution by default, immutable deployments, durable sessions, MCP access, and BYOK or metered managed payments.",
+    "url": "https://zap.wzrd.tech",
+    "image": "/portfolio/projects/zap.webp",
+    "imageAlt": "Zap lightning mark",
+    "categories": [
+      "AI & Agents"
+    ]
+  },
+  {
+    "name": "WTR",
+    "role": "Creative data marketplace",
+    "description": "Story Aeneid testnet pipeline that moves creative assets from intake through labeling, encrypted registration, IP licensing, listing, sale, and settlement with auditable stage events.",
+    "url": "https://wtr.wzrd.tech",
+    "image": "/portfolio/projects/wtr.webp",
+    "imageAlt": "WTR generated creative-data artwork",
+    "categories": [
+      "Web3",
+      "AI & Agents"
+    ]
+  },
+  {
+    "name": "OpenIntuition",
+    "role": "Self-hosted iMessage computer-use agent",
+    "description": "Open-source personal iMessage assistant that can operate a browser for chores, bookings, and errands while keeping passwords, credit cards, and user context under user control.",
+    "url": "https://github.com/gratitude5dee/OpenIntuiton",
+    "image": "/portfolio/projects/openintuition.webp",
+    "imageAlt": "OpenIntuition emblem",
+    "categories": [
+      "AI & Agents"
+    ]
+  },
+  {
     "name": "UniversalAI",
     "role": "Creator-first agentic ownership platform",
     "description": "Creator platform for intelligent agents, blockchain-backed ownership, smart workflows, digital asset management, and revenue streams across Solana, thirdweb, Crossmint, and decentralized storage.",
@@ -75,17 +121,6 @@ export const portfolioProjects: PortfolioProject[] = [
     "url": "https://github.com/gratitude5dee/wzrd-connect",
     "image": "/portfolio/projects/openconnector.webp",
     "imageAlt": "OpenConnector shell emblem",
-    "categories": [
-      "AI & Agents"
-    ]
-  },
-  {
-    "name": "OpenIntuition",
-    "role": "Self-hosted iMessage computer-use agent",
-    "description": "Open-source personal iMessage assistant that can operate a browser for chores, bookings, and errands while keeping passwords, credit cards, and user context under user control.",
-    "url": "https://github.com/gratitude5dee/OpenIntuiton",
-    "image": "/portfolio/projects/openintuition.webp",
-    "imageAlt": "OpenIntuition emblem",
     "categories": [
       "AI & Agents"
     ]
