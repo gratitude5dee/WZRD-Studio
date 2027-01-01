@@ -3171,6 +3171,12 @@
 
 /* ---------- responsive + motion safety ---------- */
 
+@media (min-width: 901px) and (max-width: 1100px) {
+  .hero {
+    padding-bottom: 2.25rem;
+  }
+}
+
 @media (max-width: 900px) {
   .heroArt {
     justify-content: center;
