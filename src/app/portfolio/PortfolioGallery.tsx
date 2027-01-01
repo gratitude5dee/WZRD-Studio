@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Compass, MessageCircle, Music, Phone } from "lucide-react";
+import dynamic from "next/dynamic";
 
 import {
   Dialog,
@@ -16,13 +17,20 @@ import HeroVideo from "./HeroVideo";
 import Iphone3D from "./Iphone3D";
 import MusicApp from "./MusicApp";
 import ParticleRays from "./ParticleRays";
+import ProfileCard from "./bits/ProfileCard";
 import PhotoGallery from "./PhotoGallery";
 import PortfolioIntro from "./PortfolioIntro";
 import { shouldShowIntro } from "./introGate";
 import { portfolioAlbums, portfolioHeroVideo, portfolioPhotos } from "./media";
 import styles from "./portfolio.module.css";
 import type { PortfolioProject } from "./projects";
+import useHardwareWebGL from "./useHardwareWebGL";
 import usePortfolioMicroInteractions from "./usePortfolioMicroInteractions";
+
+const loadGlassSurface = () => import("./bits/GlassSurface");
+const GlassSurface = dynamic(loadGlassSurface, { ssr: false });
+const LiquidEther = dynamic(() => import("./bits/LiquidEther"), { ssr: false });
+const MagicBento = dynamic(() => import("./bits/MagicBento"), { ssr: false });
 
 const ALL_CATEGORY = "All";
 
@@ -42,6 +50,49 @@ const chapterBubbles = [
   { bg: "#6dc8d7", delay: "280ms", href: "https://wtr.wzrd.tech", hoverBg: "#9adde8", label: "fire+water", rot: "-4deg" },
   { bg: "#f5c184", delay: "350ms", href: "/portfolio", hoverBg: "#ffdca6", label: "portfolio", rot: "-7deg" },
   { bg: "#f1ebdd", delay: "420ms", href: "https://studio.wzrd.tech", hoverBg: "#ffffff", label: "enter studio", rot: "4deg" },
+] as const;
+
+const capabilityItems = [
+  {
+    label: "01 / Systems",
+    title: "Cognitive architecture",
+    description: "Agentic systems shaped by memory, context, and human intent.",
+    visual: "analytics",
+  },
+  {
+    label: "02 / Worlds",
+    title: "Narrative interfaces",
+    description: "Compute, culture, and craft composed into living products.",
+    visual: "dashboard",
+  },
+  {
+    label: "03 / Direction",
+    title: "Creative direction",
+    description: "Visual worlds across film, interface, identity, and motion.",
+    visual: "collaboration",
+    colSpan: 2,
+    rowSpan: 2,
+  },
+  {
+    label: "04 / Engineering",
+    title: "Agentic engineering",
+    description: "Production AI software orchestrated end to end.",
+    visual: "automation",
+    colSpan: 2,
+    rowSpan: 2,
+  },
+  {
+    label: "05 / Networks",
+    title: "Connected ecosystems",
+    description: "Tools, models, and media pipelines working as one organism.",
+    visual: "integration",
+  },
+  {
+    label: "06 / Trust",
+    title: "Private by design",
+    description: "Personal infrastructure built with ownership and control.",
+    visual: "security",
+  },
 ] as const;
 
 function isExternalUrl(url: string): boolean {
@@ -133,6 +184,20 @@ const systemDockApps = [
   { id: "safari", label: "Safari", Icon: Compass },
   { id: "music", label: "Music", Icon: Music },
 ] as const;
+
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  return reduced;
+}
 
 function SystemUtilityApp({
   app,
@@ -243,6 +308,8 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSystemApp, setActiveSystemApp] = useState<SystemAppId | null>(null);
   const [deferHeavyMedia, setDeferHeavyMedia] = useState(true);
+  const hardwareWebGL = useHardwareWebGL();
+  const reducedMotion = usePrefersReducedMotion();
 
   const bubbleMenuRef = useRef<HTMLDivElement | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -520,31 +587,68 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
 
   const selectedIsExternal = selected ? isExternalUrl(selected.url) : false;
 
+  const dockButtons = systemDockApps.map(({ id, label, Icon, badge }) => (
+    <button
+      aria-label={`Open ${label}`}
+      className={styles.dockIconButton}
+      data-system-dock={id}
+      key={`dock-${id}`}
+      onClick={() => {
+        setSelected(null);
+        setActiveSystemApp(id);
+      }}
+      type="button"
+    >
+      <span className={styles.systemDockIcon} data-app={id}>
+        <Icon aria-hidden="true" size={30} strokeWidth={2.15} />
+      </span>
+      {badge ? <span className={styles.dockBadge}>{badge}</span> : null}
+    </button>
+  ));
+
   return (
     <div className={styles.root} ref={rootRef}>
       <PortfolioIntro onFinish={finishIntro} />
       {!deferHeavyMedia ? (
-        <div aria-hidden="true" className={styles.particleRaysBackground}>
-          <ParticleRays
-            angle={0}
-            color="#9b5cff"
-            hoverRadius={0.15}
-            intensity={0.82}
-            intro
-            introDuration={1.8}
-            length={1.05}
-            originX={0.5}
-            particleColor="#d6b8ff"
-            particleCount={11000}
-            particleSize={0.95}
-            rayCount={13}
-            rippleSpeed={1.05}
-            rippleStrength={0.9}
-            sparkle={0.9}
-            speed={0.9}
-            spread={1.05}
-          />
-        </div>
+        <>
+          <div aria-hidden="true" className={styles.liquidEtherBackground}>
+            {hardwareWebGL && !reducedMotion ? (
+              <LiquidEther
+                autoDemo
+                autoIntensity={2.2}
+                autoSpeed={0.5}
+                colors={["#5227FF", "#7A4DFF", "#B497CF"]}
+                cursorSize={100}
+                maxDevicePixelRatio={1.25}
+                mouseForce={20}
+                persistence={0.75}
+              />
+            ) : (
+              <div className={styles.liquidEtherFallback} />
+            )}
+          </div>
+          <div aria-hidden="true" className={styles.particleRaysBackground}>
+            <ParticleRays
+              angle={0}
+              color="#9b5cff"
+              hoverRadius={0.15}
+              intensity={0.82}
+              intro
+              introDuration={1.8}
+              length={1.05}
+              originX={0.5}
+              particleColor="#d6b8ff"
+              particleCount={11000}
+              particleSize={0.95}
+              rayCount={13}
+              rippleSpeed={1.05}
+              rippleStrength={0.9}
+              sparkle={0.9}
+              speed={0.9}
+              spread={1.05}
+            />
+          </div>
+        </>
       ) : null}
       <header className={styles.siteHeader}>
         <a aria-label="WZRD.tech home" className={styles.logo} href="/">
@@ -604,55 +708,6 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
 
       <main className={styles.main}>
         <section aria-label="Project gallery" className={styles.gallery}>
-          <div className={styles.galleryHeader}>
-            <h2 className={styles.galleryTitle} id="projects-title">
-              Projects
-            </h2>
-            <div className={styles.headerActions}>
-              {editing ? (
-                <>
-                  <span className={styles.editHint}>Drag icons to arrange. Tap Done to save.</span>
-                  <button
-                    className={styles.editButton}
-                    onClick={resetOrder}
-                    type="button"
-                  >
-                    Reset
-                  </button>
-                  <button
-                    className={styles.doneButton}
-                    onClick={() => setEditing(false)}
-                    type="button"
-                  >
-                    Done
-                  </button>
-                </>
-              ) : (
-                <>
-                  <button
-                    className={styles.editButton}
-                    onClick={() => setAddOpen(true)}
-                    type="button"
-                  >
-                    + Add app
-                  </button>
-                  <button
-                    className={styles.editButton}
-                    onClick={() => setEditing(true)}
-                    type="button"
-                  >
-                    Customize
-                  </button>
-                </>
-              )}
-              <p className={styles.count}>
-                {visible.length === allProjects.length
-                  ? `${allProjects.length} projects`
-                  : `${visible.length} of ${allProjects.length} projects`}
-              </p>
-            </div>
-          </div>
-
           <div className={styles.phoneStage}>
             <Iphone3D enabled={!deferHeavyMedia}>
               <div className={styles.phoneScreen}>
@@ -662,6 +717,19 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
                   <span className={styles.phoneSignals}>5G ▰</span>
                 </div>
                 <div className={styles.phoneContentScroll}>
+                  {editing ? (
+                    <div className={styles.phoneEditBar}>
+                      <span>Drag icons to arrange.</span>
+                      <div>
+                        <button className={styles.editButton} onClick={resetOrder} type="button">
+                          Reset
+                        </button>
+                        <button className={styles.doneButton} onClick={() => setEditing(false)} type="button">
+                          Done
+                        </button>
+                      </div>
+                    </div>
+                  ) : null}
                   <div className={styles.controls}>
             <label className={styles.searchLabel} htmlFor="portfolio-search">
               Search projects
@@ -801,30 +869,42 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
             </p>
           ) : (
             <p className={styles.editNote}>
-              Hold any icon or tap Customize to rearrange like a home screen — it remembers your layout.
+              Hold any icon to rearrange it like a home screen — it remembers your layout.
             </p>
           )}
                 </div>
 
-                <div aria-label="System app dock" className={styles.phoneDock}>
-                  {systemDockApps.map(({ id, label, Icon, badge }) => (
-                    <button
-                      aria-label={`Open ${label}`}
-                      className={styles.dockIconButton}
-                      data-system-dock={id}
-                      key={`dock-${id}`}
-                      onClick={() => {
-                        setSelected(null);
-                        setActiveSystemApp(id);
-                      }}
-                      type="button"
+                <div className={styles.phoneDockShell}>
+                  {hardwareWebGL ? (
+                    <GlassSurface
+                      adaptive={false}
+                      borderRadius={27}
+                      brightness={1.04}
+                      className={styles.phoneDockGlass}
+                      depth={18}
+                      dispersion={0.1}
+                      elasticity={0.72}
+                      followPointer
+                      frost={12}
+                      height="100%"
+                      intro={false}
+                      refraction={1}
+                      saturation={1.08}
+                      shadow={0.42}
+                      shine={1.18}
+                      tint="#ffffff"
+                      tintOpacity={0.13}
+                      width="100%"
                     >
-                      <span className={styles.systemDockIcon} data-app={id}>
-                        <Icon aria-hidden="true" size={30} strokeWidth={2.15} />
-                      </span>
-                      {badge ? <span className={styles.dockBadge}>{badge}</span> : null}
-                    </button>
-                  ))}
+                      <div aria-label="System app dock" className={styles.phoneDockContent}>
+                        {dockButtons}
+                      </div>
+                    </GlassSurface>
+                  ) : (
+                    <div aria-label="System app dock" className={styles.phoneDockFallback}>
+                      {dockButtons}
+                    </div>
+                  )}
                 </div>
 
                 <AnimatePresence>
@@ -961,11 +1041,63 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
               Available to co-create →
             </a>
           </div>
-          <div aria-hidden="true" className={styles.heroArt}>
-            <div className={styles.heroTile}>
-              <img alt="" src="/portfolio/avi-rao.webp" />
-            </div>
+          <div className={styles.heroArt}>
+            <ProfileCard
+              avatarUrl="/portfolio/avi-rao.webp"
+              backdropColor="#17141f"
+              className={styles.profileCard}
+              contactText="Email"
+              enableMobileTilt={false}
+              enableTilt
+              glare={0.45}
+              handle="gratitud3"
+              holo={0.72}
+              intro
+              name="Avi Nav Rao"
+              onContactClick={() => {
+                window.location.href = "mailto:gratitude@5-dee.com";
+              }}
+              parallax={7}
+              radius={18}
+              showUserInfo
+              status="Available"
+              theme="dark"
+              tiltStrength={10}
+              title="Cognitive Architect"
+            />
           </div>
+        </section>
+
+        <section aria-labelledby="capabilities-title" className={styles.capabilities}>
+          <div className={styles.capabilitiesHeader}>
+            <div>
+              <div className={styles.sectionKicker}>Capabilities / Living Systems</div>
+              <h2 className={styles.capabilitiesTitle} id="capabilities-title">
+                Worlds built end to end.
+              </h2>
+            </div>
+            <p className={styles.capabilitiesNote}>
+              Strategy, systems, interface, film, and launch craft — composed as one practice.
+            </p>
+          </div>
+          <MagicBento
+            clickEffect
+            columns={4}
+            enableBorderGlow
+            enableMagnetism
+            enableSpotlight
+            enableStars
+            enableTilt
+            gap={14}
+            glowColor="#a78bfa"
+            intro
+            items={capabilityItems}
+            particleCount={18}
+            radius={22}
+            rowHeight={190}
+            spotlightRadius={320}
+            theme="dark"
+          />
         </section>
 
         <HeroVideo video={portfolioHeroVideo} />
