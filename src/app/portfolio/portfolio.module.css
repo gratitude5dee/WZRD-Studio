@@ -270,7 +270,7 @@
 /* ---------- hero (profile block) ---------- */
 
 .hero {
-  --hero-card-width: clamp(11.5rem, 15vw, 14rem);
+  --hero-card-width: clamp(13rem, 15vw, 14rem);
   margin: 0 auto;
   max-width: 60rem;
   position: relative;
