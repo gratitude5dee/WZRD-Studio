@@ -1036,28 +1036,23 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
                 I build human-centric agentic systems, creative tools, films, and on-chain worlds — turning compute, culture, and craft into experiences people can feel.
               </p>
             </div>
-            <a className={styles.coCreate} data-magnetic data-micro href="mailto:gratitude@5-dee.com">
-              <span aria-hidden="true" className={styles.coCreateDot} />
-              Available to co-create →
-            </a>
           </div>
           <div className={styles.heroArt}>
             <ProfileCard
               avatarUrl="/portfolio/avi-rao.webp"
               backdropColor="#17141f"
               className={styles.profileCard}
-              contactText="Email"
+              emailUrl="mailto:gratitude@5-dee.com"
               enableMobileTilt={false}
               enableTilt
               glare={0.45}
               handle="gratitud3"
               holo={0.72}
               intro
+              meetingUrl="mailto:gratitude@5-dee.com?subject=Book%20a%20meeting"
               name="Avi Nav Rao"
-              onContactClick={() => {
-                window.location.href = "mailto:gratitude@5-dee.com";
-              }}
               parallax={7}
+              phoneUrl="mailto:gratitude@5-dee.com?subject=Phone%20call%20request"
               radius={18}
               showUserInfo
               status="Available"
