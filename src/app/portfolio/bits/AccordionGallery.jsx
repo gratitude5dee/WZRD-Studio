@@ -168,13 +168,20 @@ const AccordionGallery = ({
   };
 
   const handleKeyDown = (i, e) => {
+    let next = null;
     if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-      e.preventDefault();
-      setActive((i + 1) % count);
+      next = (i + 1) % count;
     } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-      e.preventDefault();
-      setActive((i - 1 + count) % count);
+      next = (i - 1 + count) % count;
+    } else if (e.key === 'Home') {
+      next = 0;
+    } else if (e.key === 'End') {
+      next = count - 1;
     }
+    if (next === null) return;
+    e.preventDefault();
+    setActive(next);
+    panelRefs.current[next]?.focus();
   };
 
   return (
