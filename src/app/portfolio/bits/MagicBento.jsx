@@ -113,7 +113,8 @@ const inkFor = rgb => {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.55 ? '#121016' : '#ffffff';
 };
 
-const CHART = [3.1, 3.8, 3.5, 4.9, 4.4, 5.8, 5.3, 6.9, 6.5, 8.2, 9.4, 12.4];
+const CHART = [0.46, 0.57, 0.52, 0.73, 0.66, 0.87, 0.79, 1.03, 0.97, 1.22, 1.4, 1.85];
+const formatChartValue = value => `${value.toFixed(2).replace(/0+$/, '').replace(/\.$/, '')}k`;
 
 const curve = (values, width, height) => {
   const top = 6;
@@ -228,13 +229,13 @@ const AnalyticsVisual = () => {
     chart.dataset.scrub = '';
     line.style.transform = `translateX(${x.toFixed(1)}px)`;
     dot.style.transform = `translateY(${y.toFixed(1)}px)`;
-    label.textContent = `${value.toFixed(1)}k`;
+    label.textContent = formatChartValue(value);
     note.textContent = `Oct ${Math.round(position) + 1}`;
   };
 
   const rest = () => {
     if (chartRef.current) delete chartRef.current.dataset.scrub;
-    if (valueRef.current) valueRef.current.textContent = `${CHART[CHART.length - 1].toFixed(1)}k`;
+    if (valueRef.current) valueRef.current.textContent = formatChartValue(CHART[CHART.length - 1]);
     if (noteRef.current) noteRef.current.textContent = '+18%';
   };
 
@@ -248,7 +249,7 @@ const AnalyticsVisual = () => {
     >
       <div className="magic-bento__figure">
         <span ref={valueRef} className="magic-bento__figure-value">
-          {CHART[CHART.length - 1].toFixed(1)}k
+          {formatChartValue(CHART[CHART.length - 1])}
         </span>
         <span ref={noteRef} className="magic-bento__figure-note">
           +18%
@@ -274,7 +275,7 @@ const BARS = [42, 58, 49, 71, 63, 88, 76];
 const DashboardVisual = () => (
   <div className="magic-bento__bars">
     <div className="magic-bento__figure">
-      <span className="magic-bento__figure-value">$48.2k</span>
+      <span className="magic-bento__figure-value">$300k+</span>
       <span className="magic-bento__figure-note">Weekly</span>
     </div>
     <div className="magic-bento__bars-plot">

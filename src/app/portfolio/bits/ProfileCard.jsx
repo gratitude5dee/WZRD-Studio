@@ -292,6 +292,7 @@ const ProfileCard = ({
 
   const palette = theme === 'light' ? 'light' : 'dark';
   const hasContactActions = Boolean(emailUrl || phoneUrl || meetingUrl);
+  const externalMeeting = Boolean(meetingUrl && /^https?:\/\//i.test(meetingUrl));
   const foil = backdropColor ? ((isDark(backdropColor) ?? palette === 'dark') ? 'dark' : 'light') : palette;
   const backdrop = backdropColor
     ? `linear-gradient(180deg, color-mix(in srgb, ${backdropColor}, #ffffff 12%) 0%, color-mix(in srgb, ${backdropColor}, #000000 18%) 100%)`
@@ -365,7 +366,12 @@ const ProfileCard = ({
                   )}
                 </div>
                 {meetingUrl && (
-                  <a className="profile-card__meeting" href={meetingUrl}>
+                  <a
+                    className="profile-card__meeting"
+                    href={meetingUrl}
+                    target={externalMeeting ? '_blank' : undefined}
+                    rel={externalMeeting ? 'noreferrer' : undefined}
+                  >
                     <HugeiconsIcon icon={Calendar01Icon} size={15} strokeWidth={1.8} />
                     {meetingText}
                   </a>
