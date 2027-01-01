@@ -297,7 +297,7 @@
 
 .heroArt .profileCard :global(.profile-card__footer) {
   gap: 8px;
-  padding-inline: 14px;
+  padding-inline: 12px;
 }
 
 .heroArt .profileCard :global(.profile-card__contact) {
