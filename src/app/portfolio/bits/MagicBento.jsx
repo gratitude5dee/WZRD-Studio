@@ -68,7 +68,7 @@ const THEMES = {
 };
 
 const INK = { dark: [244, 244, 245], light: [24, 24, 27] };
-const MIN_CELL = 150;
+const MIN_CELL = 220;
 const MIN_PAIR = 200;
 const STAGGER = 80;
 const TILT = 6;
