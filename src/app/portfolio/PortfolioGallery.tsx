@@ -17,6 +17,7 @@ import HeroVideo from "./HeroVideo";
 import Iphone3D from "./Iphone3D";
 import MusicApp from "./MusicApp";
 import ParticleRays from "./ParticleRays";
+import ProfileCard from "./bits/ProfileCard";
 import PhotoGallery from "./PhotoGallery";
 import PortfolioIntro from "./PortfolioIntro";
 import { shouldShowIntro } from "./introGate";
@@ -996,10 +997,31 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
               Available to co-create →
             </a>
           </div>
-          <div aria-hidden="true" className={styles.heroArt}>
-            <div className={styles.heroTile}>
-              <img alt="" src="/portfolio/avi-rao.webp" />
-            </div>
+          <div className={styles.heroArt}>
+            <ProfileCard
+              avatarUrl="/portfolio/avi-rao.webp"
+              backdropColor="#17141f"
+              className={styles.profileCard}
+              contactText="Email"
+              enableMobileTilt={false}
+              enableTilt
+              glare={0.45}
+              handle="gratitud3"
+              holo={0.72}
+              iconUrl="/creator-os/wzrd-wordmark.png"
+              intro
+              name="Avi Nav Rao"
+              onContactClick={() => {
+                window.location.href = "mailto:gratitude@5-dee.com";
+              }}
+              parallax={7}
+              radius={18}
+              showUserInfo
+              status="Available"
+              theme="dark"
+              tiltStrength={10}
+              title="Cognitive Architect"
+            />
           </div>
         </section>
 

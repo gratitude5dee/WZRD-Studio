@@ -270,8 +270,8 @@
 /* ---------- hero (profile block) ---------- */
 
 .hero {
-  --hero-tile-size: clamp(6.5rem, 15vw, 10.5rem);
-  --hero-tile-gap: clamp(2.5rem, 10vw, 13rem);
+  --hero-card-width: clamp(12rem, 18vw, 16rem);
+  --hero-card-gap: clamp(2.5rem, 8vw, 9.5rem);
   margin: 0 auto;
   max-width: 60rem;
   position: relative;
@@ -284,30 +284,15 @@
 
 .heroArt {
   display: flex;
-  left: calc(50% + ((var(--hero-tile-size) + var(--hero-tile-gap)) / 2));
+  left: calc(50% + ((var(--hero-card-width) + var(--hero-card-gap)) / 2));
   position: absolute;
-  top: clamp(12rem, 24vw, 18rem);
+  top: clamp(11.5rem, 22vw, 17rem);
   transform: translateX(-50%);
+  z-index: 1;
 }
 
-.heroTile {
-  aspect-ratio: 1;
-  border: 1px solid rgba(219, 237, 255, 0.14);
-  border-radius: 22%;
-  box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.55),
-    0 2px 8px rgba(0, 0, 0, 0.4);
-  display: block;
-  flex: 0 0 auto;
-  overflow: hidden;
-  width: var(--hero-tile-size);
-}
-
-.heroTile img {
-  display: block;
-  height: 100%;
-  object-fit: cover;
-  width: 100%;
+.heroArt .profileCard {
+  width: var(--hero-card-width);
 }
 
 .heroTitle {
@@ -3180,6 +3165,10 @@
     margin-top: 2rem;
     position: static;
     transform: none;
+  }
+
+  .heroArt .profileCard {
+    width: min(16rem, calc(100vw - 6rem));
   }
 
   .videoCaption {
