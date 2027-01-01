@@ -98,7 +98,7 @@ function IphoneModel({
   );
 }
 
-export default function Iphone3D({ children }: { children: ReactNode }) {
+export default function Iphone3D({ children, enabled = true }: { children: ReactNode; enabled?: boolean }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotion();
   const [scrollStarted, setScrollStarted] = useState(false);
@@ -111,6 +111,10 @@ export default function Iphone3D({ children }: { children: ReactNode }) {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  if (!enabled) {
+    return <div aria-hidden="true" className={styles.iphone3dStage} ref={stageRef} />;
+  }
 
   return (
     <div className={styles.iphone3dStage} ref={stageRef}>

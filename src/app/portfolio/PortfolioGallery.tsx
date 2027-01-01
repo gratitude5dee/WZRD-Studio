@@ -18,6 +18,7 @@ import MusicApp from "./MusicApp";
 import ParticleRays from "./ParticleRays";
 import PhotoGallery from "./PhotoGallery";
 import PortfolioIntro from "./PortfolioIntro";
+import { shouldShowIntro } from "./introGate";
 import { portfolioAlbums, portfolioHeroVideo, portfolioPhotos } from "./media";
 import styles from "./portfolio.module.css";
 import type { PortfolioProject } from "./projects";
@@ -241,9 +242,11 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
   const [drag, setDrag] = useState<DragState | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSystemApp, setActiveSystemApp] = useState<SystemAppId | null>(null);
+  const [deferHeavyMedia, setDeferHeavyMedia] = useState(true);
 
   const bubbleMenuRef = useRef<HTMLDivElement | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
+  const heavyMediaTimerRef = useRef(0);
   const gridRef = useRef<HTMLUListElement | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
   usePortfolioMicroInteractions(rootRef);
@@ -252,6 +255,17 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
   const movedEnough = useRef(false);
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const finishIntro = useCallback(() => {
+    window.clearTimeout(heavyMediaTimerRef.current);
+    heavyMediaTimerRef.current = window.setTimeout(() => setDeferHeavyMedia(false), 900);
+  }, []);
+
+  // Keep the page's WebGL scenes from competing with the intro during the
+  // first paint; repeat visitors restore them immediately after hydration.
+  useEffect(() => {
+    setDeferHeavyMedia(shouldShowIntro());
+    return () => window.clearTimeout(heavyMediaTimerRef.current);
+  }, []);
 
   // Restore customization after hydration — localStorage is client-only.
   useEffect(() => {
@@ -508,28 +522,30 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
 
   return (
     <div className={styles.root} ref={rootRef}>
-      <PortfolioIntro />
-      <div aria-hidden="true" className={styles.particleRaysBackground}>
-        <ParticleRays
-          angle={0}
-          color="#9b5cff"
-          hoverRadius={0.15}
-          intensity={0.82}
-          intro
-          introDuration={1.8}
-          length={1.05}
-          originX={0.5}
-          particleColor="#d6b8ff"
-          particleCount={11000}
-          particleSize={0.95}
-          rayCount={13}
-          rippleSpeed={1.05}
-          rippleStrength={0.9}
-          sparkle={0.9}
-          speed={0.9}
-          spread={1.05}
-        />
-      </div>
+      <PortfolioIntro onFinish={finishIntro} />
+      {!deferHeavyMedia ? (
+        <div aria-hidden="true" className={styles.particleRaysBackground}>
+          <ParticleRays
+            angle={0}
+            color="#9b5cff"
+            hoverRadius={0.15}
+            intensity={0.82}
+            intro
+            introDuration={1.8}
+            length={1.05}
+            originX={0.5}
+            particleColor="#d6b8ff"
+            particleCount={11000}
+            particleSize={0.95}
+            rayCount={13}
+            rippleSpeed={1.05}
+            rippleStrength={0.9}
+            sparkle={0.9}
+            speed={0.9}
+            spread={1.05}
+          />
+        </div>
+      ) : null}
       <header className={styles.siteHeader}>
         <a aria-label="WZRD.tech home" className={styles.logo} href="/">
           <img alt="WZRD.tech" className={styles.logoImage} src={WORDMARK} />
@@ -638,7 +654,7 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
           </div>
 
           <div className={styles.phoneStage}>
-            <Iphone3D>
+            <Iphone3D enabled={!deferHeavyMedia}>
               <div className={styles.phoneScreen}>
                 <div aria-hidden="true" className={styles.phoneStatusBar}>
                   <span>9:41</span>
