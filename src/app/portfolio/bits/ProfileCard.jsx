@@ -2,7 +2,7 @@
 
 import { memo, useEffect, useRef } from 'react';
 import { HugeiconsIcon } from '@hugeicons/react';
-import { Mail01Icon } from '@hugeicons/core-free-icons';
+import { CallIcon, Calendar01Icon, Mail01Icon } from '@hugeicons/core-free-icons';
 
 import './ProfileCard.css';
 
@@ -78,6 +78,10 @@ const ProfileCard = ({
   contactText = 'Contact',
   showUserInfo = true,
   onContactClick,
+  emailUrl,
+  phoneUrl,
+  meetingUrl,
+  meetingText = 'Book a meeting',
   theme = 'dark',
   backdropColor,
   radius = 16,
@@ -287,6 +291,8 @@ const ProfileCard = ({
   }, [enableMobileTilt]);
 
   const palette = theme === 'light' ? 'light' : 'dark';
+  const hasContactActions = Boolean(emailUrl || phoneUrl || meetingUrl);
+  const externalMeeting = Boolean(meetingUrl && /^https?:\/\//i.test(meetingUrl));
   const foil = backdropColor ? ((isDark(backdropColor) ?? palette === 'dark') ? 'dark' : 'light') : palette;
   const backdrop = backdropColor
     ? `linear-gradient(180deg, color-mix(in srgb, ${backdropColor}, #ffffff 12%) 0%, color-mix(in srgb, ${backdropColor}, #000000 18%) 100%)`
@@ -335,7 +341,7 @@ const ProfileCard = ({
         </div>
 
         {showUserInfo && (
-          <div className="profile-card__footer">
+          <div className={`profile-card__footer${hasContactActions ? ' profile-card__footer--actions' : ''}`}>
             {miniAvatarUrl && (
               <span className="profile-card__avatar">
                 <img src={miniAvatarUrl} alt="" loading="lazy" draggable={false} />
@@ -345,16 +351,44 @@ const ProfileCard = ({
               {handle && <span className="profile-card__handle">@{handle}</span>}
               {status && <span className="profile-card__status">{status}</span>}
             </div>
-            {contactText && (
-              <button
-                type="button"
-                className="profile-card__contact"
-                onClick={onContactClick}
-                aria-label={name ? `${contactText} ${name}` : contactText}
-              >
-                <HugeiconsIcon icon={Mail01Icon} size={16} strokeWidth={1.8} />
-                {contactText}
-              </button>
+            {hasContactActions ? (
+              <>
+                <div className="profile-card__quick-actions">
+                  {emailUrl && (
+                    <a className="profile-card__icon-action" href={emailUrl} aria-label={name ? `Email ${name}` : 'Email'}>
+                      <HugeiconsIcon icon={Mail01Icon} size={15} strokeWidth={1.8} />
+                    </a>
+                  )}
+                  {phoneUrl && (
+                    <a className="profile-card__icon-action" href={phoneUrl} aria-label={name ? `Request a call with ${name}` : 'Request a call'}>
+                      <HugeiconsIcon icon={CallIcon} size={15} strokeWidth={1.8} />
+                    </a>
+                  )}
+                </div>
+                {meetingUrl && (
+                  <a
+                    className="profile-card__meeting"
+                    href={meetingUrl}
+                    target={externalMeeting ? '_blank' : undefined}
+                    rel={externalMeeting ? 'noreferrer' : undefined}
+                  >
+                    <HugeiconsIcon icon={Calendar01Icon} size={15} strokeWidth={1.8} />
+                    {meetingText}
+                  </a>
+                )}
+              </>
+            ) : (
+              contactText && (
+                <button
+                  type="button"
+                  className="profile-card__contact"
+                  onClick={onContactClick}
+                  aria-label={name ? `${contactText} ${name}` : contactText}
+                >
+                  <HugeiconsIcon icon={Mail01Icon} size={16} strokeWidth={1.8} />
+                  {contactText}
+                </button>
+              )
             )}
           </div>
         )}

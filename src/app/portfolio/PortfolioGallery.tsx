@@ -55,19 +55,19 @@ const chapterBubbles = [
 const capabilityItems = [
   {
     label: "01 / Systems",
-    title: "Cognitive architecture",
+    title: "Users building with Zap, an agent runtime",
     description: "Agentic systems shaped by memory, context, and human intent.",
     visual: "analytics",
   },
   {
     label: "02 / Worlds",
-    title: "Narrative interfaces",
+    title: "In Partnerships Across the AI Ecosystem",
     description: "Compute, culture, and craft composed into living products.",
     visual: "dashboard",
   },
   {
-    label: "03 / Direction",
-    title: "Creative direction",
+    label: "03 / Cognitive Architecture",
+    title: "Cognitive Architecture across Multi-modal Enterprise Agents, Voice Interfaces, and Computer Vision Applications",
     description: "Visual worlds across film, interface, identity, and motion.",
     visual: "collaboration",
     colSpan: 2,
@@ -84,12 +84,12 @@ const capabilityItems = [
   {
     label: "05 / Networks",
     title: "Connected ecosystems",
-    description: "Tools, models, and media pipelines working as one organism.",
+    description: "Deployed applications across frontier models, local models, and edge compute",
     visual: "integration",
   },
   {
     label: "06 / Trust",
-    title: "Private by design",
+    title: "Red-teamed models for OpenAI and Anthropic",
     description: "Personal infrastructure built with ownership and control.",
     visual: "security",
   },
@@ -1036,28 +1036,23 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
                 I build human-centric agentic systems, creative tools, films, and on-chain worlds — turning compute, culture, and craft into experiences people can feel.
               </p>
             </div>
-            <a className={styles.coCreate} data-magnetic data-micro href="mailto:gratitude@5-dee.com">
-              <span aria-hidden="true" className={styles.coCreateDot} />
-              Available to co-create →
-            </a>
           </div>
           <div className={styles.heroArt}>
             <ProfileCard
               avatarUrl="/portfolio/avi-rao.webp"
               backdropColor="#17141f"
               className={styles.profileCard}
-              contactText="Email"
+              emailUrl="mailto:gratitude@5-dee.com"
               enableMobileTilt={false}
               enableTilt
               glare={0.45}
               handle="gratitud3"
               holo={0.72}
               intro
+              meetingUrl="https://cal.com/5deestudios/wzrd.tech-onboarding-call"
               name="Avi Nav Rao"
-              onContactClick={() => {
-                window.location.href = "mailto:gratitude@5-dee.com";
-              }}
               parallax={7}
+              phoneUrl="mailto:gratitude@5-dee.com?subject=Phone%20call%20request"
               radius={18}
               showUserInfo
               status="Available"
@@ -1073,7 +1068,7 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
             <div>
               <div className={styles.sectionKicker}>Capabilities / Living Systems</div>
               <h2 className={styles.capabilitiesTitle} id="capabilities-title">
-                Worlds built end to end.
+                Award-Winning Venture Studio
               </h2>
             </div>
             <p className={styles.capabilitiesNote}>
@@ -1094,8 +1089,9 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
             items={capabilityItems}
             particleCount={18}
             radius={22}
-            rowHeight={190}
+            rowHeight={210}
             spotlightRadius={320}
+            textAutoHide={false}
             theme="dark"
           />
         </section>
