@@ -66,8 +66,8 @@ const capabilityItems = [
     visual: "dashboard",
   },
   {
-    label: "03 / Cognitive Architecture",
-    title: "Cognitive Architecture across Multi-modal Enterprise Agents, Voice Interfaces, and Computer Vision Applications",
+    label: "03 / Direction",
+    title: "Built across Multi-Modal Enterprise Agents, Voice Interfaces, and Computer Vision Applications",
     description: "Visual worlds across film, interface, identity, and motion.",
     visual: "collaboration",
     colSpan: 2,
@@ -88,7 +88,7 @@ const capabilityItems = [
     visual: "integration",
   },
   {
-    label: "06 / Trust",
+    label: "06 / Security",
     title: "Red-teamed models for OpenAI and Anthropic",
     description: "Personal infrastructure built with ownership and control.",
     visual: "security",
@@ -1016,7 +1016,7 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
             <h1 className={styles.heroTitle} id="portfolio-title">
               <span className={styles.heroTitleLine}>GRATITUD3/</span>
               <span className={styles.heroTitleLine}>
-                Creative Director<span className={styles.heroStar}>*</span>
+                Avi Nav Rao<span className={styles.heroStar}>*</span>
               </span>
             </h1>
             <div className={styles.identity}>
@@ -1068,12 +1068,9 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
             <div>
               <div className={styles.sectionKicker}>Capabilities / Living Systems</div>
               <h2 className={styles.capabilitiesTitle} id="capabilities-title">
-                Award-Winning Venture Studio
+                29x Award-Winning Venture Studio
               </h2>
             </div>
-            <p className={styles.capabilitiesNote}>
-              Strategy, systems, interface, film, and launch craft — composed as one practice.
-            </p>
           </div>
           <MagicBento
             clickEffect
