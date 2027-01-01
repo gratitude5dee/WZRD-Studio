@@ -7,11 +7,13 @@ import ActivityRibbon from "./intro-bits/ActivityRibbon";
 import AgentRelay from "./intro-bits/AgentRelay";
 import ChapterRail from "./intro-bits/ChapterRail";
 import ContextMeter from "./intro-bits/ContextMeter";
+import SignalOrb from "./intro-bits/SignalOrb";
 import Topography from "./intro-bits/Topography";
 import { markIntroSeen, shouldShowIntro } from "./introGate";
 import styles from "./portfolio.module.css";
 
-const PHASE_DWELL_MS = [1700, 1700, 2300];
+const PHASE_DWELL_MS = [1550, 1650, 1700, 1750, 1750, 2300];
+const FINAL_PHASE = PHASE_DWELL_MS.length - 1;
 
 const activityData = [1840, 2420, 2180, 3860, 4620, 4180, 5360, 6280, 5840, 7120, 8240, 9660].map(
   (value, index) => ({ label: `${String(index + 1).padStart(2, "0")}`, value }),
@@ -32,36 +34,111 @@ const contextItems = [
 
 const chapters = [
   { start: 0, title: "Topography" },
-  { start: 1.8, title: "Signal" },
-  { start: 3.6, title: "Relay" },
-  { start: 5.4, title: "Portfolio" },
+  { start: 1.4, title: "Signal" },
+  { start: 2.9, title: "Relay" },
+  { start: 4.2, title: "Momentum" },
+  { start: 5.6, title: "Context" },
+  { start: 7, title: "Portfolio" },
 ];
 
-function useIsCompactIntro() {
-  const [compact, setCompact] = useState(false);
+const featureScenes = [
+  {
+    className: styles.introFeatureRelay,
+    content: (
+      <AgentRelay agents={relayAgents} defaultValue="forge" duration={620} label="Intent" width="100%" />
+    ),
+    eyebrow: "agent relay",
+    key: "agent-relay",
+    text: "Scout, Studio, and Forge route intent into finished work.",
+    title: "Intent becomes labor",
+  },
+  {
+    className: styles.introFeatureActivity,
+    content: (
+      <ActivityRibbon
+        color="#9b7cff"
+        data={activityData}
+        height={82}
+        label="Agent throughput"
+        unit="actions"
+        width="100%"
+      />
+    ),
+    eyebrow: "activity ribbon",
+    key: "activity-ribbon",
+    text: "Momentum is measured while the system is moving.",
+    title: "Momentum made visible",
+  },
+  {
+    className: styles.introFeatureContext,
+    content: (
+      <ContextMeter
+        color="#f1ebdd"
+        defaultOpen
+        duration={320}
+        items={contextItems}
+        limit={128000}
+        segments={40}
+        surfaceColor="#14121e"
+        title="Creative context"
+        width="100%"
+      />
+    ),
+    eyebrow: "context meter",
+    key: "context-meter",
+    text: "Research, design, code, and film compressed into working memory.",
+    title: "Memory with a budget",
+  },
+  {
+    className: styles.introFeatureRail,
+    content: (
+      <ChapterRail
+        accentColor="#b69cff"
+        chapters={chapters}
+        defaultValue={7.6}
+        duration={8.8}
+        inkColor="#f1ebdd"
+        showPreview={false}
+        surfaceColor="#14121e"
+      />
+    ),
+    eyebrow: "portfolio / 2026",
+    key: "chapter-rail",
+    text: "cognitive architecture × agentic engineering",
+    title: "GRATITUD3",
+  },
+];
+
+
+function useHardwareSignalOrb() {
+  const [enabled, setEnabled] = useState(false);
 
   useEffect(() => {
-    const query = window.matchMedia("(max-width: 560px)");
-    const update = () => setCompact(query.matches);
-    update();
-    query.addEventListener("change", update);
-    return () => query.removeEventListener("change", update);
+    try {
+      const canvas = document.createElement("canvas");
+      const gl = canvas.getContext("webgl2");
+      const debug = gl?.getExtension("WEBGL_debug_renderer_info");
+      const renderer = debug && gl ? String(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)) : "";
+      setEnabled(Boolean(gl) && !/swiftshader|llvmpipe|software/i.test(renderer));
+    } catch {
+      setEnabled(false);
+    }
   }, []);
 
-  return compact;
+  return enabled;
 }
 
 const sceneMotion = {
   animate: { opacity: 1, scale: 1, y: 0 },
   exit: { opacity: 0, scale: 0.985, y: -18 },
   initial: { opacity: 0, scale: 0.985, y: 18 },
-  transition: { duration: 0.52, ease: [0.22, 1, 0.36, 1] as const },
+  transition: { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const },
 };
 
 export default function PortfolioIntro({ onFinish }: { onFinish?: () => void }) {
   const [show, setShow] = useState(false);
   const [phase, setPhase] = useState(0);
-  const compactIntro = useIsCompactIntro();
+  const hardwareSignalOrb = useHardwareSignalOrb();
 
   useEffect(() => {
     setShow(shouldShowIntro());
@@ -83,8 +160,8 @@ export default function PortfolioIntro({ onFinish }: { onFinish?: () => void }) 
     firstFrame = window.requestAnimationFrame(() => {
       secondFrame = window.requestAnimationFrame(() => {
         timer = window.setTimeout(() => {
-          if (phase < 2) {
-            setPhase((current) => Math.min(2, current + 1));
+          if (phase < FINAL_PHASE) {
+            setPhase((current) => Math.min(FINAL_PHASE, current + 1));
           } else {
             finishIntro();
           }
@@ -100,7 +177,7 @@ export default function PortfolioIntro({ onFinish }: { onFinish?: () => void }) 
     };
   }, [finishIntro, phase, show]);
 
-  const skip = finishIntro;
+  const feature = phase >= 2 ? featureScenes[phase - 2] : null;
 
   return (
     <AnimatePresence>
@@ -112,54 +189,68 @@ export default function PortfolioIntro({ onFinish }: { onFinish?: () => void }) 
           initial={{ opacity: 1 }}
           role="dialog"
         >
-          <AnimatePresence>
-            {phase < 2 ? (
-              <motion.div
-                animate={{ opacity: 0.88 }}
-                aria-hidden="true"
-                className={styles.introTopography}
-                exit={{ opacity: 0 }}
-                initial={{ opacity: 0 }}
-                transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <Topography
-                  brightness={1.12}
-                  clickEffect="none"
-                  color="#7157ff"
-                  depthOfField={0.42}
-                  detail={0.3}
-                  direction="forward"
-                  elevation={1}
-                  fog={0.34}
-                  foreground={0.18}
-                  glow={0.7}
-                  intro
-                  lineCount={20}
-                  lineWidth={1.15}
-                  markers="none"
-                  dpr={0.75}
-                  morph={0}
-                  mouseInteraction={false}
-                  opacity={0.96}
-                  scale={1.05}
-                  speed={0}
-                  tilt={34}
-                />
-              </motion.div>
-            ) : null}
-          </AnimatePresence>
+          <motion.div
+            animate={{ opacity: phase >= 2 ? 0.42 : 0.88 }}
+            aria-hidden="true"
+            className={styles.introTopography}
+            initial={{ opacity: 0 }}
+            transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <Topography
+              brightness={1.12}
+              clickEffect="none"
+              color="#7157ff"
+              depthOfField={0.42}
+              detail={0.3}
+              direction="forward"
+              dpr={0.75}
+              elevation={1}
+              fog={0.34}
+              foreground={0.18}
+              glow={0.7}
+              intro
+              lineCount={20}
+              lineWidth={1.15}
+              markers="none"
+              morph={0}
+              mouseInteraction={false}
+              opacity={0.96}
+              scale={1.05}
+              speed={0}
+              tilt={34}
+            />
+          </motion.div>
           <div className={styles.introVignette} aria-hidden="true" />
           <div className={styles.introGrain} aria-hidden="true" />
+          <div
+            aria-hidden={phase !== 1}
+            className={`${styles.introOrbLayer} ${phase === 1 ? styles.introOrbLayerActive : ""}`}
+          >
+            {hardwareSignalOrb ? (
+              <SignalOrb
+                color="#4b21a8"
+                followPointer={false}
+                highlight="#c9a9ff"
+                intensity={1.08}
+                paused={phase !== 1}
+                size={210}
+                speed={0.85}
+                state="thinking"
+              />
+            ) : (
+              <div aria-hidden="true" className={styles.introCssOrb} />
+            )}
+          </div>
 
           <div className={styles.introStage} inert>
-            <AnimatePresence>
+            <AnimatePresence mode="wait">
               {phase === 0 ? (
                 <motion.div className={styles.introScene} key="cognitive-architect" {...sceneMotion}>
                   <motion.span
                     animate={{ opacity: 1, y: 0 }}
                     className={styles.introEyebrow}
                     initial={{ opacity: 0, y: 12 }}
-                    transition={{ delay: 0.45, duration: 0.5 }}
+                    transition={{ delay: 0.32, duration: 0.45 }}
                   >
                     Portfolio / 2026
                   </motion.span>
@@ -171,7 +262,7 @@ export default function PortfolioIntro({ onFinish }: { onFinish?: () => void }) 
                     animate={{ opacity: 1, y: 0 }}
                     className={styles.introSubtitle}
                     initial={{ opacity: 0, y: 12 }}
-                    transition={{ delay: 0.72, duration: 0.55 }}
+                    transition={{ delay: 0.52, duration: 0.5 }}
                   >
                     mapping intelligence into terrain
                   </motion.p>
@@ -180,106 +271,30 @@ export default function PortfolioIntro({ onFinish }: { onFinish?: () => void }) 
 
               {phase === 1 ? (
                 <motion.div className={styles.introScene} key="agentic-engineer" {...sceneMotion}>
-                  <motion.div
-                    animate={{ opacity: 1, scale: 1 }}
-                    className={styles.introOrb}
-                    initial={{ opacity: 0, scale: 0.82 }}
-                    transition={{ delay: 0.12, duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    <div aria-hidden="true" className={styles.introSignalOrb} />
-                  </motion.div>
-                  <span className={styles.introEyebrow}>systems in motion</span>
-                  <h1 className={styles.introTitle}>
-                    <span>Agentic</span>
-                    <span>Engineer</span>
-                  </h1>
-                  <p className={styles.introSubtitle}>agents that design, build, and ship</p>
+                  <div className={styles.introAgenticCopy}>
+                    <span className={styles.introEyebrow}>systems in motion</span>
+                    <h1 className={styles.introTitle}>
+                      <span>Agentic</span>
+                      <span>Engineer</span>
+                    </h1>
+                    <p className={styles.introSubtitle}>agents that design, build, and ship</p>
+                  </div>
                 </motion.div>
               ) : null}
 
-              {phase === 2 ? (
-                <motion.div className={styles.introScene} key="portfolio-system" {...sceneMotion}>
-                  <div className={styles.introSystemComposition}>
-                    <div className={styles.introSystemHeader}>
-                      <span>GRATITUD3</span>
-                      <small>cognitive architecture × agentic engineering</small>
-                    </div>
-                    <div className={styles.introConsole}>
-                    <motion.div
-                      animate={{ opacity: 1, x: 0 }}
-                      className={styles.introRelayCard}
-                      initial={{ opacity: 0, x: -28 }}
-                      transition={{ delay: 0.22, duration: 0.55 }}
-                    >
-                      <AgentRelay
-                        agents={relayAgents}
-                        defaultValue="forge"
-                        duration={620}
-                        label="Intent"
-                        showTasks={!compactIntro}
-                        spacing={compactIntro ? 6 : 12}
-                        width={compactIntro ? "100%" : 318}
-                      />
-                    </motion.div>
-                    <motion.div
-                      animate={{ opacity: 1, scale: 1 }}
-                      className={styles.introConsoleOrb}
-                      initial={{ opacity: 0, scale: 0.72 }}
-                      transition={{ delay: 0.34, duration: 0.58 }}
-                    >
-                      <div aria-hidden="true" className={styles.introStaticOrb} />
-                    </motion.div>
-                    <motion.div
-                      animate={{ opacity: 1, y: 0 }}
-                      className={styles.introMetricCard}
-                      initial={{ opacity: 0, y: 24 }}
-                      transition={{ delay: 0.44, duration: 0.55 }}
-                    >
-                      <ActivityRibbon
-                        color="#9b7cff"
-                        data={activityData}
-                        height={compactIntro ? 62 : 82}
-                        label="Agent throughput"
-                        unit="actions"
-                        width={compactIntro ? "100%" : 322}
-                      />
-                    </motion.div>
-                    <motion.div
-                      animate={{ opacity: 1, y: 0 }}
-                      className={styles.introMeterCard}
-                      initial={{ opacity: 0, y: 24 }}
-                      transition={{ delay: 0.54, duration: 0.55 }}
-                    >
-                      <ContextMeter
-                        color="#f1ebdd"
-                        defaultOpen
-                        duration={320}
-                        items={contextItems}
-                        limit={128000}
-                        segments={40}
-                        surfaceColor="#14121e"
-                        title="Creative context"
-                        width={compactIntro ? "100%" : 322}
-                      />
-                    </motion.div>
-                    <motion.div
-                      animate={{ opacity: 1, y: 0 }}
-                      className={styles.introRail}
-                      initial={{ opacity: 0, y: 18 }}
-                      transition={{ delay: 0.68, duration: 0.5 }}
-                    >
-                      <ChapterRail
-                        accentColor="#b69cff"
-                        chapters={chapters}
-                        defaultValue={5.7}
-                        duration={6.6}
-                        inkColor="#f1ebdd"
-                        showPreview={false}
-                        surfaceColor="#14121e"
-                      />
-                    </motion.div>
-                    </div>
-                  </div>
+              {feature ? (
+                <motion.div className={styles.introScene} key={feature.key} {...sceneMotion}>
+                  <span className={styles.introEyebrow}>{feature.eyebrow}</span>
+                  <h2 className={styles.introFeatureTitle}>{feature.title}</h2>
+                  <p className={styles.introFeatureText}>{feature.text}</p>
+                  <motion.div
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    className={`${styles.introFeatureMount} ${feature.className}`}
+                    initial={{ opacity: 0, y: 22, scale: 0.97 }}
+                    transition={{ delay: 0.14, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    {feature.content}
+                  </motion.div>
                 </motion.div>
               ) : null}
             </AnimatePresence>
@@ -289,7 +304,7 @@ export default function PortfolioIntro({ onFinish }: { onFinish?: () => void }) 
             animate={{ opacity: 1 }}
             className={styles.introSkip}
             initial={{ opacity: 0 }}
-            onClick={skip}
+            onClick={finishIntro}
             transition={{ delay: 0.7 }}
             type="button"
           >
