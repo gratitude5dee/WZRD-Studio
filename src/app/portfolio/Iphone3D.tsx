@@ -61,7 +61,7 @@ function IphoneModel({
     const targetY = Math.PI + entry * Math.PI * 2 + state.pointer.x * 0.085;
     const targetX = state.pointer.y * -0.035 + entry * -0.34;
     const targetZ = entry * -0.12;
-    const targetPositionY = -6.7 - entry * 68;
+    const targetPositionY = -entry * 68;
     const targetScale = 0.9 + easedReveal * 0.1;
     group.rotation.y = THREE.MathUtils.damp(group.rotation.y, targetY, 4.5, delta);
     group.rotation.x = THREE.MathUtils.damp(group.rotation.x, targetX, 4.5, delta);
@@ -71,7 +71,7 @@ function IphoneModel({
   });
 
   return (
-    <group ref={groupRef} rotation={[-0.34, Math.PI * 3, -0.12]} position={[0, -74.7, 0]} scale={0.9}>
+    <group ref={groupRef} rotation={[-0.34, Math.PI * 3, -0.12]} position={[0, -68, 0]} scale={0.9}>
       <group scale={[1000, 1000, 1000]}>
         <primitive object={scene} />
         <Html

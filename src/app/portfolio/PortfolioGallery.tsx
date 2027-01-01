@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from "react";
+import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Compass, MessageCircle, Music, Phone } from "lucide-react";
 import dynamic from "next/dynamic";
@@ -28,7 +28,6 @@ import usePortfolioMicroInteractions from "./usePortfolioMicroInteractions";
 
 const loadGlassSurface = () => import("./bits/GlassSurface");
 const GlassSurface = dynamic(loadGlassSurface, { ssr: false });
-const GlassGroup = dynamic(() => loadGlassSurface().then((mod) => mod.GlassGroup), { ssr: false });
 const LiquidEther = dynamic(() => import("./bits/LiquidEther"), { ssr: false });
 
 const ALL_CATEGORY = "All";
@@ -153,43 +152,6 @@ function usePrefersReducedMotion() {
   }, []);
 
   return reduced;
-}
-
-function GlassActionButton({
-  children,
-  onClick,
-  useGlass = true,
-  width,
-}: {
-  children: ReactNode;
-  onClick: () => void;
-  useGlass?: boolean;
-  width: number;
-}) {
-  if (!useGlass) {
-    return (
-      <button className={styles.cssGlassActionButton} onClick={onClick} style={{ width }} type="button">
-        {children}
-      </button>
-    );
-  }
-
-  return (
-    <GlassSurface
-      adaptive={false}
-      borderRadius={21}
-      elasticity={0.85}
-      height={42}
-      intro={false}
-      tint="#ffffff"
-      tintOpacity={0.11}
-      width={width}
-    >
-      <button className={styles.glassActionButton} onClick={onClick} type="button">
-        {children}
-      </button>
-    </GlassSurface>
-  );
 }
 
 function SystemUtilityApp({
@@ -599,26 +561,6 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
     </button>
   ));
 
-  const headerActionButtons = editing ? (
-    <>
-      <GlassActionButton onClick={resetOrder} useGlass={hardwareWebGL} width={92}>
-        Reset
-      </GlassActionButton>
-      <GlassActionButton onClick={() => setEditing(false)} useGlass={hardwareWebGL} width={88}>
-        Done
-      </GlassActionButton>
-    </>
-  ) : (
-    <>
-      <GlassActionButton onClick={() => setAddOpen(true)} useGlass={hardwareWebGL} width={112}>
-        + Add app
-      </GlassActionButton>
-      <GlassActionButton onClick={() => setEditing(true)} useGlass={hardwareWebGL} width={122}>
-        Customize
-      </GlassActionButton>
-    </>
-  );
-
   return (
     <div className={styles.root} ref={rootRef}>
       <PortfolioIntro onFinish={finishIntro} />
@@ -721,37 +663,6 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
 
       <main className={styles.main}>
         <section aria-label="Project gallery" className={styles.gallery}>
-          <div className={styles.galleryHeader}>
-            <h2 className={styles.galleryTitle} id="projects-title">
-              Projects
-            </h2>
-            <div className={styles.headerActions}>
-              {editing ? <span className={styles.editHint}>Drag icons to arrange. Tap Done to save.</span> : null}
-              {hardwareWebGL ? (
-                <GlassGroup
-                  className={styles.headerGlassGroup}
-                  depth={14}
-                  dispersion={0.12}
-                  followPointer
-                  frost={9}
-                  merge={10}
-                  refraction={1}
-                  shadow={0.38}
-                  shine={1.1}
-                >
-                  {headerActionButtons}
-                </GlassGroup>
-              ) : (
-                <div className={styles.headerCssGlassGroup}>{headerActionButtons}</div>
-              )}
-              <p className={styles.count}>
-                {visible.length === allProjects.length
-                  ? `${allProjects.length} projects`
-                  : `${visible.length} of ${allProjects.length} projects`}
-              </p>
-            </div>
-          </div>
-
           <div className={styles.phoneStage}>
             <Iphone3D enabled={!deferHeavyMedia}>
               <div className={styles.phoneScreen}>
@@ -761,6 +672,19 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
                   <span className={styles.phoneSignals}>5G ▰</span>
                 </div>
                 <div className={styles.phoneContentScroll}>
+                  {editing ? (
+                    <div className={styles.phoneEditBar}>
+                      <span>Drag icons to arrange.</span>
+                      <div>
+                        <button className={styles.editButton} onClick={resetOrder} type="button">
+                          Reset
+                        </button>
+                        <button className={styles.doneButton} onClick={() => setEditing(false)} type="button">
+                          Done
+                        </button>
+                      </div>
+                    </div>
+                  ) : null}
                   <div className={styles.controls}>
             <label className={styles.searchLabel} htmlFor="portfolio-search">
               Search projects
@@ -900,7 +824,7 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
             </p>
           ) : (
             <p className={styles.editNote}>
-              Hold any icon or tap Customize to rearrange like a home screen — it remembers your layout.
+              Hold any icon to rearrange it like a home screen — it remembers your layout.
             </p>
           )}
                 </div>
