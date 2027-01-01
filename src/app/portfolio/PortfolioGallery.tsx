@@ -1,9 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import type { CSSProperties, PointerEvent as ReactPointerEvent } from "react";
+import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Compass, MessageCircle, Music, Phone } from "lucide-react";
+import dynamic from "next/dynamic";
 
 import {
   Dialog,
@@ -22,7 +23,13 @@ import { shouldShowIntro } from "./introGate";
 import { portfolioAlbums, portfolioHeroVideo, portfolioPhotos } from "./media";
 import styles from "./portfolio.module.css";
 import type { PortfolioProject } from "./projects";
+import useHardwareWebGL from "./useHardwareWebGL";
 import usePortfolioMicroInteractions from "./usePortfolioMicroInteractions";
+
+const loadGlassSurface = () => import("./bits/GlassSurface");
+const GlassSurface = dynamic(loadGlassSurface, { ssr: false });
+const GlassGroup = dynamic(() => loadGlassSurface().then((mod) => mod.GlassGroup), { ssr: false });
+const LiquidEther = dynamic(() => import("./bits/LiquidEther"), { ssr: false });
 
 const ALL_CATEGORY = "All";
 
@@ -134,6 +141,57 @@ const systemDockApps = [
   { id: "music", label: "Music", Icon: Music },
 ] as const;
 
+function usePrefersReducedMotion() {
+  const [reduced, setReduced] = useState(false);
+
+  useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setReduced(media.matches);
+    update();
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+
+  return reduced;
+}
+
+function GlassActionButton({
+  children,
+  onClick,
+  useGlass = true,
+  width,
+}: {
+  children: ReactNode;
+  onClick: () => void;
+  useGlass?: boolean;
+  width: number;
+}) {
+  if (!useGlass) {
+    return (
+      <button className={styles.cssGlassActionButton} onClick={onClick} style={{ width }} type="button">
+        {children}
+      </button>
+    );
+  }
+
+  return (
+    <GlassSurface
+      adaptive={false}
+      borderRadius={21}
+      elasticity={0.85}
+      height={42}
+      intro={false}
+      tint="#ffffff"
+      tintOpacity={0.11}
+      width={width}
+    >
+      <button className={styles.glassActionButton} onClick={onClick} type="button">
+        {children}
+      </button>
+    </GlassSurface>
+  );
+}
+
 function SystemUtilityApp({
   app,
   onClose,
@@ -243,6 +301,8 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSystemApp, setActiveSystemApp] = useState<SystemAppId | null>(null);
   const [deferHeavyMedia, setDeferHeavyMedia] = useState(true);
+  const hardwareWebGL = useHardwareWebGL();
+  const reducedMotion = usePrefersReducedMotion();
 
   const bubbleMenuRef = useRef<HTMLDivElement | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement | null>(null);
@@ -520,31 +580,88 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
 
   const selectedIsExternal = selected ? isExternalUrl(selected.url) : false;
 
+  const dockButtons = systemDockApps.map(({ id, label, Icon, badge }) => (
+    <button
+      aria-label={`Open ${label}`}
+      className={styles.dockIconButton}
+      data-system-dock={id}
+      key={`dock-${id}`}
+      onClick={() => {
+        setSelected(null);
+        setActiveSystemApp(id);
+      }}
+      type="button"
+    >
+      <span className={styles.systemDockIcon} data-app={id}>
+        <Icon aria-hidden="true" size={30} strokeWidth={2.15} />
+      </span>
+      {badge ? <span className={styles.dockBadge}>{badge}</span> : null}
+    </button>
+  ));
+
+  const headerActionButtons = editing ? (
+    <>
+      <GlassActionButton onClick={resetOrder} useGlass={hardwareWebGL} width={92}>
+        Reset
+      </GlassActionButton>
+      <GlassActionButton onClick={() => setEditing(false)} useGlass={hardwareWebGL} width={88}>
+        Done
+      </GlassActionButton>
+    </>
+  ) : (
+    <>
+      <GlassActionButton onClick={() => setAddOpen(true)} useGlass={hardwareWebGL} width={112}>
+        + Add app
+      </GlassActionButton>
+      <GlassActionButton onClick={() => setEditing(true)} useGlass={hardwareWebGL} width={122}>
+        Customize
+      </GlassActionButton>
+    </>
+  );
+
   return (
     <div className={styles.root} ref={rootRef}>
       <PortfolioIntro onFinish={finishIntro} />
       {!deferHeavyMedia ? (
-        <div aria-hidden="true" className={styles.particleRaysBackground}>
-          <ParticleRays
-            angle={0}
-            color="#9b5cff"
-            hoverRadius={0.15}
-            intensity={0.82}
-            intro
-            introDuration={1.8}
-            length={1.05}
-            originX={0.5}
-            particleColor="#d6b8ff"
-            particleCount={11000}
-            particleSize={0.95}
-            rayCount={13}
-            rippleSpeed={1.05}
-            rippleStrength={0.9}
-            sparkle={0.9}
-            speed={0.9}
-            spread={1.05}
-          />
-        </div>
+        <>
+          <div aria-hidden="true" className={styles.liquidEtherBackground}>
+            {hardwareWebGL && !reducedMotion ? (
+              <LiquidEther
+                autoDemo
+                autoIntensity={2.2}
+                autoSpeed={0.5}
+                colors={["#5227FF", "#7A4DFF", "#B497CF"]}
+                cursorSize={100}
+                maxDevicePixelRatio={1.25}
+                mouseForce={20}
+                persistence={0.75}
+              />
+            ) : (
+              <div className={styles.liquidEtherFallback} />
+            )}
+          </div>
+          <div aria-hidden="true" className={styles.particleRaysBackground}>
+            <ParticleRays
+              angle={0}
+              color="#9b5cff"
+              hoverRadius={0.15}
+              intensity={0.82}
+              intro
+              introDuration={1.8}
+              length={1.05}
+              originX={0.5}
+              particleColor="#d6b8ff"
+              particleCount={11000}
+              particleSize={0.95}
+              rayCount={13}
+              rippleSpeed={1.05}
+              rippleStrength={0.9}
+              sparkle={0.9}
+              speed={0.9}
+              spread={1.05}
+            />
+          </div>
+        </>
       ) : null}
       <header className={styles.siteHeader}>
         <a aria-label="WZRD.tech home" className={styles.logo} href="/">
@@ -609,41 +726,23 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
               Projects
             </h2>
             <div className={styles.headerActions}>
-              {editing ? (
-                <>
-                  <span className={styles.editHint}>Drag icons to arrange. Tap Done to save.</span>
-                  <button
-                    className={styles.editButton}
-                    onClick={resetOrder}
-                    type="button"
-                  >
-                    Reset
-                  </button>
-                  <button
-                    className={styles.doneButton}
-                    onClick={() => setEditing(false)}
-                    type="button"
-                  >
-                    Done
-                  </button>
-                </>
+              {editing ? <span className={styles.editHint}>Drag icons to arrange. Tap Done to save.</span> : null}
+              {hardwareWebGL ? (
+                <GlassGroup
+                  className={styles.headerGlassGroup}
+                  depth={14}
+                  dispersion={0.12}
+                  followPointer
+                  frost={9}
+                  merge={10}
+                  refraction={1}
+                  shadow={0.38}
+                  shine={1.1}
+                >
+                  {headerActionButtons}
+                </GlassGroup>
               ) : (
-                <>
-                  <button
-                    className={styles.editButton}
-                    onClick={() => setAddOpen(true)}
-                    type="button"
-                  >
-                    + Add app
-                  </button>
-                  <button
-                    className={styles.editButton}
-                    onClick={() => setEditing(true)}
-                    type="button"
-                  >
-                    Customize
-                  </button>
-                </>
+                <div className={styles.headerCssGlassGroup}>{headerActionButtons}</div>
               )}
               <p className={styles.count}>
                 {visible.length === allProjects.length
@@ -806,25 +905,37 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
           )}
                 </div>
 
-                <div aria-label="System app dock" className={styles.phoneDock}>
-                  {systemDockApps.map(({ id, label, Icon, badge }) => (
-                    <button
-                      aria-label={`Open ${label}`}
-                      className={styles.dockIconButton}
-                      data-system-dock={id}
-                      key={`dock-${id}`}
-                      onClick={() => {
-                        setSelected(null);
-                        setActiveSystemApp(id);
-                      }}
-                      type="button"
+                <div className={styles.phoneDockShell}>
+                  {hardwareWebGL ? (
+                    <GlassSurface
+                      adaptive={false}
+                      borderRadius={27}
+                      brightness={1.04}
+                      className={styles.phoneDockGlass}
+                      depth={18}
+                      dispersion={0.1}
+                      elasticity={0.72}
+                      followPointer
+                      frost={12}
+                      height="100%"
+                      intro={false}
+                      refraction={1}
+                      saturation={1.08}
+                      shadow={0.42}
+                      shine={1.18}
+                      tint="#ffffff"
+                      tintOpacity={0.13}
+                      width="100%"
                     >
-                      <span className={styles.systemDockIcon} data-app={id}>
-                        <Icon aria-hidden="true" size={30} strokeWidth={2.15} />
-                      </span>
-                      {badge ? <span className={styles.dockBadge}>{badge}</span> : null}
-                    </button>
-                  ))}
+                      <div aria-label="System app dock" className={styles.phoneDockContent}>
+                        {dockButtons}
+                      </div>
+                    </GlassSurface>
+                  ) : (
+                    <div aria-label="System app dock" className={styles.phoneDockFallback}>
+                      {dockButtons}
+                    </div>
+                  )}
                 </div>
 
                 <AnimatePresence>
