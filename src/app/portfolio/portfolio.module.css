@@ -270,8 +270,7 @@
 /* ---------- hero (profile block) ---------- */
 
 .hero {
-  --hero-card-width: clamp(12rem, 18vw, 16rem);
-  --hero-card-gap: clamp(2.5rem, 8vw, 9.5rem);
+  --hero-card-width: clamp(11.5rem, 15vw, 14rem);
   margin: 0 auto;
   max-width: 60rem;
   position: relative;
@@ -284,15 +283,25 @@
 
 .heroArt {
   display: flex;
-  left: calc(50% + ((var(--hero-card-width) + var(--hero-card-gap)) / 2));
+  left: auto;
   position: absolute;
-  top: clamp(11.5rem, 22vw, 17rem);
-  transform: translateX(-50%);
+  right: clamp(1rem, 4vw, 4rem);
+  top: clamp(6.5rem, 12vw, 10rem);
+  transform: none;
   z-index: 1;
 }
 
 .heroArt .profileCard {
   width: var(--hero-card-width);
+}
+
+.heroArt .profileCard :global(.profile-card__footer) {
+  gap: 8px;
+  padding-inline: 14px;
+}
+
+.heroArt .profileCard :global(.profile-card__contact) {
+  padding-inline: 12px;
 }
 
 .heroTitle {
@@ -3159,7 +3168,7 @@
 
 /* ---------- responsive + motion safety ---------- */
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .heroArt {
     justify-content: center;
     margin-top: 2rem;
@@ -3170,6 +3179,9 @@
   .heroArt .profileCard {
     width: min(16rem, calc(100vw - 6rem));
   }
+}
+
+@media (max-width: 760px) {
 
   .videoCaption {
     align-items: start;
