@@ -36,6 +36,7 @@ const MagicBento = dynamic(() => import("./bits/MagicBento"), { ssr: false });
 const ALL_CATEGORY = "All";
 
 const WORDMARK = "/creator-os/wzrd-wordmark-1600.png";
+const PHONE_INTRO_VIDEO = "/portfolio/air-intro.mp4";
 
 const ORDER_STORAGE_KEY = "wzrd-portfolio-order";
 const CUSTOM_STORAGE_KEY = "wzrd-portfolio-custom";
@@ -308,6 +309,7 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
   const [drag, setDrag] = useState<DragState | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSystemApp, setActiveSystemApp] = useState<SystemAppId | null>(null);
+  const [phoneIntroActive, setPhoneIntroActive] = useState(false);
   const [deferHeavyMedia, setDeferHeavyMedia] = useState(true);
   const hardwareWebGL = useHardwareWebGL();
   const reducedMotion = usePrefersReducedMotion();
@@ -323,6 +325,9 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
   const movedEnough = useRef(false);
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const startPhoneIntro = useCallback(() => {
+    if (!reducedMotion) setPhoneIntroActive(true);
+  }, [reducedMotion]);
   const finishIntro = useCallback(() => {
     window.clearTimeout(heavyMediaTimerRef.current);
     heavyMediaTimerRef.current = window.setTimeout(() => setDeferHeavyMedia(false), 900);
@@ -714,7 +719,7 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
       <main className={styles.main}>
         <section aria-label="Project gallery" className={styles.gallery}>
           <div className={styles.phoneStage}>
-            <Iphone3D enabled={!deferHeavyMedia}>
+            <Iphone3D enabled={!deferHeavyMedia} onRevealStart={startPhoneIntro}>
               <div className={styles.phoneScreen}>
                 <div aria-hidden="true" className={styles.phoneStatusBar}>
                   <span>9:41</span>
@@ -911,6 +916,27 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
                     </div>
                   )}
                 </div>
+
+                <AnimatePresence>
+                  {phoneIntroActive ? (
+                    <motion.video
+                      animate={{ opacity: 1 }}
+                      aria-hidden="true"
+                      autoPlay
+                      className={styles.phoneIntroVideo}
+                      disablePictureInPicture
+                      exit={{ opacity: 0 }}
+                      initial={{ opacity: 0 }}
+                      muted
+                      onEnded={() => setPhoneIntroActive(false)}
+                      onError={() => setPhoneIntroActive(false)}
+                      playsInline
+                      preload="auto"
+                      src={PHONE_INTRO_VIDEO}
+                      transition={{ duration: 0.85, ease: "easeOut" }}
+                    />
+                  ) : null}
+                </AnimatePresence>
 
                 <AnimatePresence>
                   {activeSystemApp ? (
