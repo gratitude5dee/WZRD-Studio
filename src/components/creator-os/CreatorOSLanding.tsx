@@ -3,15 +3,17 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent } from "react";
 
+import AbcBook3D from "./AbcBook3D";
 import { css } from "./canonicalStyle";
 import CoastSection from "./CoastSection";
 import styles from "./CreatorOSLanding.module.css";
+import HomeClosingFooter from "./HomeClosingFooter";
 import ZapDownloadRibbon from "./ZapDownloadRibbon";
 
 /**
  * Native React port of the canonical "WZRD CREATOR OS — STANDALONE SOURCE"
  * landing page. Section order is fixed: top → creator OS → air → coast → studio →
- * zap → earth → coming-soon → enter. The WebGL atmosphere is the bundle's own `fx.js`
+ * zap → abc-volume-8 → coming-soon → enter. The WebGL atmosphere is the bundle's own `fx.js`
  * custom-element engine, served from `/creator-os/`.
  */
 const STUDIO_URL = "https://studio.wzrd.tech";
@@ -19,6 +21,8 @@ const ZAP_URL = "https://zap.wzrd.tech";
 const AIR_URL = "https://air.wzrd.tech";
 const FIRE_WATER_URL = "https://wtr.wzrd.tech";
 const COAST_URL = "https://stream.wzrd.tech";
+const ABC_URL = "https://abc.5-dee.com";
+const ABC_AMAZON_URL = "https://www.amazon.com/Abundance-Business-Concepts-8-WZRD-tech/dp/B0GNZWB9NF";
 const WHITEPAPER_URL = "https://joinopenstandard.com/";
 
 const GL_MATRIX_SRC = "/creator-os/gl-matrix-min.js";
@@ -43,7 +47,7 @@ const bubbleItems = [
   { bg: "#8cc8ff", delay: "0ms", href: AIR_URL, hoverBg: "#aedaff", label: "air", rot: "-8deg" },
   { bg: "#ffd36d", delay: "60ms", href: COAST_URL, hoverBg: "#ffe19a", label: "coast", rot: "5deg" },
   { bg: "#f0a145", delay: "120ms", href: "/about", hoverBg: "#f5c184", label: "studio", rot: "6deg" },
-  { bg: "#c5ba9e", delay: "180ms", href: "#earth", hoverBg: "#d8cfb4", label: "earth", rot: "-6deg" },
+  { bg: "#d8b765", delay: "180ms", href: "#abc-volume-8", hoverBg: "#ead48e", label: "abc vol. 8", rot: "-6deg" },
   { bg: "#f06a47", delay: "240ms", href: ZAP_URL, hoverBg: "#f89d80", label: "zap", rot: "8deg" },
   { bg: "#6dc8d7", delay: "300ms", href: FIRE_WATER_URL, hoverBg: "#9adde8", label: "fire+water", rot: "-4deg" },
   { bg: "#f5c184", delay: "360ms", href: "/portfolio", hoverBg: "#ffdca6", label: "portfolio", rot: "-7deg" },
@@ -114,13 +118,6 @@ const dataCards = [
     label: "Trace",
   },
 ] as const;
-
-const WHEEL_ITEMS = [
-  "AIR|Signal Keeper|Holds a fragment long enough to become a direction.|#8cc8ff",
-  "STUDIO|Cut Director|Finds rhythm between rush and restraint.|#f0a145",
-  "EARTH|Worldbuilder|Gives the release a room to live in.|#c5ba9e",
-  "ZAP|Runtime Steward|Keeps every decision attached to the work.|#f06a47",
-].join(";;");
 
 const GRID_MOTION_ITEMS = [
   "ref-041.jpg",
@@ -1703,98 +1700,117 @@ export default function CreatorOSLanding() {
           </div>
         </section>
 
-        {/* ============ 05 / EARTH ============ */}
+        {/* ============ 05 / ABC VOLUME 8 ============ */}
         <section
-          aria-labelledby="earth-title"
-          data-screen-label="05 Earth"
-          id="earth"
+          aria-labelledby="abc-title"
+          data-screen-label="05 ABC Volume 8"
+          id="abc-volume-8"
           style={css(
-            "position:relative;min-height:100svh;height:100svh;overflow:hidden;background:linear-gradient(112deg, #152e25 0%, #0c201b 48%, #111d17 100%);scroll-margin-top:4rem",
+            "position:relative;min-height:100svh;overflow:hidden;background:linear-gradient(112deg, #070716 0%, #0a0a1a 48%, #111025 100%);scroll-margin-top:4rem",
           )}
         >
           <wz-prism
-            freq="0.6"
+            freq="0.52"
             glow="1"
-            hue="-0.5"
+            hue="0.08"
             mode={fxModeAttr}
-            noise="0.22"
-            scale="3.6"
-            speed="0.35"
+            noise="0.18"
+            scale="3.9"
+            speed="0.28"
             style={css(
-              "position:absolute;inset:0;z-index:0;opacity:0.55;mix-blend-mode:screen;pointer-events:none;display:block",
+              "position:absolute;inset:0;z-index:0;opacity:0.38;mix-blend-mode:screen;pointer-events:none;display:block",
             )}
           />
           <div
             aria-hidden="true"
             style={css(
-              "position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%, rgba(8,20,16,0.7), transparent 55%),radial-gradient(ellipse at 50% 100%, rgba(8,20,16,0.85), transparent 60%)",
+              "position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 68% 42%, rgba(216,183,101,0.22), transparent 27%),radial-gradient(ellipse at 50% 0%, rgba(7,7,22,0.72), transparent 55%),radial-gradient(ellipse at 50% 100%, rgba(7,7,22,0.9), transparent 62%)",
             )}
           />
-          <div data-reveal="" style={css("position:absolute;inset:0;z-index:1")}>
-            <wz-infinite-menu
-              className={styles.wheel}
-              items={WHEEL_ITEMS}
-              mode={fxModeAttr}
-              scale="1"
-              style={css("display:block;width:100%;height:100%")}
-            />
-            <div aria-hidden="true" className={styles.wheelFallback} style={css("position:absolute;inset:0")} />
-          </div>
+          <AbcBook3D animated={motionAllowed} />
           <div
             style={css(
               `position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;gap:1rem;color:rgba(241,235,221,0.55);font-family:${MONO};font-size:clamp(0.75rem,0.76vw,0.95rem);letter-spacing:0.12em;text-transform:uppercase;padding:clamp(2rem,4vw,3.25rem) max(1.7rem,calc((100vw - 75rem) / 2)) 0;pointer-events:none`,
             )}
           >
-            <span>05 / Earth</span>
-            <span>Artist discovery</span>
+            <span>05 / ABC Volume 8</span>
+            <span>Abundance Business Concepts</span>
           </div>
           <div
             style={css(
-              "position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;gap:clamp(1.5rem,4vw,3rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));align-items:end;padding:0 max(1.7rem,calc((100vw - 75rem) / 2)) clamp(2.5rem,5vw,4rem);pointer-events:none;background:linear-gradient(to top, rgba(10,20,17,0.75) 0%, rgba(10,20,17,0.35) 55%, transparent 100%);padding-top:clamp(2.5rem,8vw,6rem)",
+              "position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;gap:clamp(1.5rem,4vw,3rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));align-items:end;padding:0 max(1.7rem,calc((100vw - 75rem) / 2)) clamp(2.5rem,5vw,4rem);pointer-events:none;background:linear-gradient(to top, rgba(7,7,22,0.88) 0%, rgba(7,7,22,0.46) 58%, transparent 100%);padding-top:clamp(2.5rem,8vw,6rem)",
             )}
           >
-            <header data-reveal="" style={css("max-width:38rem;pointer-events:auto")}>
-              <p style={css(`color:#c5ba9e;${SECTION_KICKER}`)}>Artist Discovery</p>
+            <header data-reveal="" style={css("max-width:39rem;pointer-events:auto")}>
+              <div style={css("display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1.15rem")}>
+                {["Business", "Spirituality", "Abundance"].map((tag) => (
+                  <span
+                    key={tag}
+                    style={css(
+                      `border:1px solid rgba(216,183,101,0.35);border-radius:0.35rem;color:#ead48e;font-family:${MONO};font-size:0.62rem;letter-spacing:0.09em;padding:0.32rem 0.48rem;text-transform:uppercase`,
+                    )}
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <p style={css(`color:#d8b765;${SECTION_KICKER}`)}>ABC Volume 8</p>
               <h2
-                id="earth-title"
+                id="abc-title"
                 style={css(
                   "font-size:clamp(1.95rem,4.4vw,4.8rem);font-weight:400;letter-spacing:-0.065em;line-height:0.92;margin:0",
                 )}
               >
-                Enter the Creative Universe.
+                A field guide to the Conscious Abundance Timeline.
               </h2>
               <p
                 style={css(
-                  "color:rgba(241,235,221,0.74);font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.45;margin:1.5rem 0 0;max-width:30rem",
+                  "color:rgba(241,235,221,0.74);font-size:clamp(1.05rem,1.5vw,1.3rem);line-height:1.45;margin:1.5rem 0 0;max-width:32rem",
                 )}
               >
-                Drag the wheel to move through the makers, roles, and rooms behind every release — a living map of who
-                carries the work forward.
+                From the creator economy to the next economic stack — where bits outcompete atoms, money becomes
+                programmable, and intelligence becomes agentic.
               </p>
             </header>
             <aside
-              data-reveal=""
               style={css(
-                "border-left:1px solid rgba(224,220,192,0.38);max-width:26rem;padding:0.2rem 0 0.2rem 1.3rem;pointer-events:auto",
+                "border-left:1px solid rgba(216,183,101,0.38);max-width:27rem;padding:0.2rem 0 0.2rem 1.3rem;pointer-events:auto",
               )}
             >
               <span
                 style={css(
-                  `color:#c5ba9e;font-family:${MONO};font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase`,
+                  `color:#d8b765;font-family:${MONO};font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase`,
                 )}
               >
-                The creative landscape
+                Volume 8 : WZRD.tech
               </span>
-              <p style={css("font-size:1.3rem;line-height:1.16;margin:1.1rem 0 0")}>No release moves alone.</p>
-              <a
-                className={styles.earthLink}
-                href="#coming-soon"
-                style={css(
-                  `display:inline-flex;align-items:center;gap:0.6rem;border-bottom:1px solid rgba(197,186,158,0.55);color:#c5ba9e;font-family:${MONO};font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;margin-top:1.6rem;min-height:44px;padding-bottom:0.55rem;transition:color 160ms ease`,
-                )}
-              >
-                Access Earth Tones <span aria-hidden="true">↓</span>
-              </a>
+              <p style={css("font-size:1.3rem;line-height:1.16;margin:1.1rem 0 0")}>
+                476 pages · Published 2026 · 4.8 from 6,234 reviews
+              </p>
+              <div style={css("display:flex;flex-wrap:wrap;gap:1rem 1.4rem;margin-top:1.35rem")}>
+                <a
+                  className={styles.abcLink}
+                  href={ABC_URL}
+                  rel="noopener"
+                  style={css(
+                    `display:inline-flex;align-items:center;gap:0.6rem;border-bottom:1px solid rgba(216,183,101,0.55);color:#d8b765;font-family:${MONO};font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;min-height:44px;padding-bottom:0.55rem;transition:color 160ms ease`,
+                  )}
+                  target="_blank"
+                >
+                  Enter the volume <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  className={styles.abcLink}
+                  href={ABC_AMAZON_URL}
+                  rel="noopener"
+                  style={css(
+                    `display:inline-flex;align-items:center;gap:0.6rem;border-bottom:1px solid rgba(216,183,101,0.35);color:rgba(241,235,221,0.72);font-family:${MONO};font-size:0.75rem;letter-spacing:0.08em;text-transform:uppercase;min-height:44px;padding-bottom:0.55rem;transition:color 160ms ease`,
+                  )}
+                  target="_blank"
+                >
+                  Amazon <span aria-hidden="true">↗</span>
+                </a>
+              </div>
             </aside>
           </div>
         </section>
@@ -1962,68 +1978,7 @@ export default function CreatorOSLanding() {
         </section>
 
         {/* ============ CLOSING ============ */}
-        <section
-          aria-label="Enter WZRD Studio"
-          data-screen-label="Closing"
-          id="enter"
-          style={css(
-            "position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(14rem,22vw,20rem);overflow:hidden;background:radial-gradient(ellipse at 50% 42%, #0d1830 0%, #05070a 68%);padding:clamp(2rem,4vw,3.5rem) max(1.7rem,calc((100vw - 75rem) / 2))",
-          )}
-        >
-          <div
-            aria-hidden="true"
-            style={css(
-              "position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0.85;background:radial-gradient(circle at 70% 42%, rgba(241,235,221,0.5), transparent 8%),conic-gradient(from 207deg at 70% 42%, transparent 0 9deg, rgba(109,200,215,0.45) 11deg 17deg, transparent 20deg 31deg, rgba(241,235,221,0.4) 33deg 37deg, transparent 41deg 55deg, rgba(240,161,69,0.38) 58deg 64deg, transparent 68deg 83deg, rgba(240,106,71,0.36) 86deg 92deg, transparent 96deg 360deg),radial-gradient(ellipse at 79% 50%, rgba(240,106,71,0.26), transparent 44%)",
-            )}
-          />
-          <wz-burst
-            colors="#6dc8d7,#f1ebdd,#f0a145,#f06a47"
-            distort="1.3"
-            focal="0.7,0.42"
-            intensity="1.2"
-            mode={fxModeAttr}
-            rays="18"
-            speed="0.14"
-            style={css("position:absolute;inset:0;z-index:0;opacity:0.95;mix-blend-mode:screen;display:block")}
-          />
-          <div
-            aria-hidden="true"
-            style={css(
-              "position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg, rgba(5,7,10,0.96) 0%, rgba(5,7,10,0.64) 40%, rgba(5,7,10,0.18) 100%)",
-            )}
-          />
-          <div
-            style={css(
-              "position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap;margin:0 auto;max-width:75rem;width:100%",
-            )}
-          >
-            <div style={css("display:flex;flex-direction:column;align-items:flex-start;gap:0.4rem")}>
-              <img
-                alt="WZRD.tech"
-                src={WORDMARK}
-                style={css("height:2.2rem;width:auto;filter:grayscale(1) brightness(1.6)")}
-              />
-              <p
-                style={css(
-                  `font-family:${MONO};font-size:0.68rem;letter-spacing:0.1em;text-transform:uppercase;margin:0`,
-                )}
-              >
-                WZRD.tech / Creator OS
-              </p>
-            </div>
-            <a
-              className={styles.closingLink}
-              href={STUDIO_URL}
-              rel="noopener"
-              style={css(
-                "display:inline-flex;align-items:center;gap:0.6rem;border-bottom:1px solid #f1ebdd;color:#f1ebdd;font-size:clamp(1.4rem,2vw,2.1rem);letter-spacing:-0.04em;min-height:44px;padding-bottom:0.2rem;transition:color 180ms ease,border-color 180ms ease",
-              )}
-              target="_top"
-            >
-              Make the next signal <span aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </section>
+        <HomeClosingFooter mode={fxModeAttr} />
       </main>
     </div>
   );

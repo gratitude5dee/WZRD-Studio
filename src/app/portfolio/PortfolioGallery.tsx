@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Compass, MessageCircle, Music, Phone } from "lucide-react";
 import dynamic from "next/dynamic";
 
+import HomeClosingFooter from "@/components/creator-os/HomeClosingFooter";
 import {
   Dialog,
   DialogContent,
@@ -45,7 +46,7 @@ const DRAG_SLOP_PX = 8;
 const chapterBubbles = [
   { bg: "#8cc8ff", delay: "0ms", href: "https://air.wzrd.tech", hoverBg: "#aedaff", label: "air", rot: "-8deg" },
   { bg: "#f0a145", delay: "70ms", href: "/about", hoverBg: "#f5c184", label: "studio", rot: "6deg" },
-  { bg: "#c5ba9e", delay: "140ms", href: "/#earth", hoverBg: "#d8cfb4", label: "earth", rot: "-6deg" },
+  { bg: "#d8b765", delay: "140ms", href: "/#abc-volume-8", hoverBg: "#ead48e", label: "abc vol. 8", rot: "-6deg" },
   { bg: "#f06a47", delay: "210ms", href: "https://zap.wzrd.tech", hoverBg: "#f89d80", label: "zap", rot: "8deg" },
   { bg: "#6dc8d7", delay: "280ms", href: "https://wtr.wzrd.tech", hoverBg: "#9adde8", label: "fire+water", rot: "-4deg" },
   { bg: "#f5c184", delay: "350ms", href: "/portfolio", hoverBg: "#ffdca6", label: "portfolio", rot: "-7deg" },
@@ -1095,6 +1096,7 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
 
         <HeroVideo video={portfolioHeroVideo} />
         <PhotoGallery photos={portfolioPhotos} />
+        <HomeClosingFooter mode={hardwareWebGL && !reducedMotion ? "full" : "off"} />
       </main>
 
       <Dialog open={addOpen} onOpenChange={setAddOpen}>

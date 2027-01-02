@@ -54,7 +54,8 @@ export default function CoastSection({ fxMode = "full" }) {
     video.addEventListener("loadedmetadata", syncPlayback);
 
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      video.play().catch(() => {});
+      const playback = video.play?.();
+      playback?.catch?.(() => {});
     }
 
     return () => {
@@ -71,7 +72,8 @@ export default function CoastSection({ fxMode = "full" }) {
 
   const seek = (seconds) => {
     scrub(seconds);
-    videoRef.current?.play().catch(() => {});
+    const playback = videoRef.current?.play?.();
+    playback?.catch?.(() => {});
   };
 
   return (

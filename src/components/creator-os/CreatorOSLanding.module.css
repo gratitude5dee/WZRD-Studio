@@ -628,27 +628,51 @@
   transform: rotate(0deg) scale(1.07);
 }
 
-/* ---------- earth wheel ---------- */
-.wheelFallback {
-  background:
-    radial-gradient(circle at 32% 34%, rgba(197, 186, 158, 0.35), transparent 42%),
-    radial-gradient(circle at 68% 66%, rgba(109, 200, 215, 0.24), transparent 46%);
-  display: none;
+/* ---------- abc volume 8 ---------- */
+.abcBookStage {
+  inset: 0;
+  left: 32%;
+  pointer-events: none;
+  position: absolute;
+  z-index: 1;
 }
 
-/* The wheel carries an inline display so the override needs to win. */
-.root[data-fx-mode="off"] .wheel,
-.root[data-fx-engine="unavailable"] .wheel {
-  display: none !important;
+.abcBookCanvas {
+  inset: 0;
+  position: absolute !important;
+  touch-action: pan-y;
 }
 
-.root[data-fx-mode="off"] .wheelFallback,
-.root[data-fx-engine="unavailable"] .wheelFallback {
+.abcStaticBook {
+  position: absolute;
+  right: clamp(3rem, 10vw, 10rem);
+  top: 50%;
+  transform: translateY(-56%) rotate(-5deg);
+  width: min(24vw, 21rem);
+}
+
+.abcStaticBook img {
+  border-radius: 0.4rem;
+  box-shadow: 0 2.5rem 6rem rgba(0, 0, 0, 0.52);
   display: block;
+  width: 100%;
 }
 
-.earthLink:hover {
+.abcLink:hover {
   color: #f1ebdd;
+}
+
+@media (max-width: 680px) {
+  .abcBookStage {
+    left: 0;
+  }
+
+  .abcStaticBook {
+    right: 50%;
+    top: 31%;
+    transform: translate(50%, -50%) rotate(-5deg);
+    width: min(52vw, 13.5rem);
+  }
 }
 
 /* ---------- air ---------- */
@@ -699,12 +723,6 @@
 .waterLink:hover {
   background: rgba(109, 200, 215, 0.14);
   border-color: rgba(109, 200, 215, 0.85);
-}
-
-/* ---------- closing ---------- */
-.closingLink:hover {
-  border-color: #8cc8ff;
-  color: #8cc8ff;
 }
 
 /* ---------- studio editor mock ---------- */
