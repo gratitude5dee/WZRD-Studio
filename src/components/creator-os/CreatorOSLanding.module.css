@@ -430,7 +430,24 @@
 }
 
 .splineLayer canvas {
+  height: 100% !important;
   object-fit: cover;
+  object-position: center;
+  touch-action: pan-y;
+  width: 100% !important;
+}
+
+.splineFallback {
+  background: #050506 url("/creator-os/spline-hero-mobile.webp") center / cover no-repeat;
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+}
+
+@media (min-width: 681px) {
+  .splineFallback {
+    background-image: url("/creator-os/spline-hero-desktop.webp");
+  }
 }
 
 .splineWash {
@@ -541,7 +558,7 @@
   }
 
   .splineLayer {
-    transform: translate(-20px, -16px) scale(1.06);
+    transform: translate(-8px, -8px) scale(1.25);
   }
 
   .partnerSet {
