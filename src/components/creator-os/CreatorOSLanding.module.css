@@ -669,7 +669,7 @@
 
   .abcStaticBook {
     right: 50%;
-    top: 31%;
+    top: 25%;
     transform: translate(50%, -50%) rotate(-5deg);
     width: min(48vw, 12.25rem);
   }

@@ -1738,7 +1738,7 @@ export default function CreatorOSLanding() {
           </div>
           <div
             style={css(
-              "position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;gap:clamp(1.5rem,4vw,3rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));align-items:end;padding:0 max(1.7rem,calc((100vw - 75rem) / 2)) clamp(2.5rem,5vw,4rem);pointer-events:none;background:linear-gradient(to top, rgba(7,7,22,0.88) 0%, rgba(7,7,22,0.46) 58%, transparent 100%);padding-top:clamp(2.5rem,8vw,6rem)",
+              "position:absolute;left:0;right:0;bottom:0;z-index:2;display:grid;gap:clamp(1.5rem,4vw,3rem);grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));align-items:end;padding:0 max(1.7rem,calc((100vw - 75rem) / 2)) 4.25rem;pointer-events:none;background:linear-gradient(to top, rgba(7,7,22,0.88) 0%, rgba(7,7,22,0.46) 58%, transparent 100%);padding-top:clamp(2.5rem,8vw,6rem)",
             )}
           >
             <header data-reveal="" style={css("max-width:39rem;pointer-events:auto")}>
