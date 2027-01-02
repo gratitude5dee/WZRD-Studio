@@ -4,18 +4,21 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent as ReactKeyboardEvent } from "react";
 
 import { css } from "./canonicalStyle";
+import CoastSection from "./CoastSection";
 import styles from "./CreatorOSLanding.module.css";
+import ZapDownloadRibbon from "./ZapDownloadRibbon";
 
 /**
  * Native React port of the canonical "WZRD CREATOR OS — STANDALONE SOURCE"
- * landing page. Section order is fixed: top → creator OS → air → studio → zap →
- * earth → coming-soon → enter. The WebGL atmosphere is the bundle's own `fx.js`
+ * landing page. Section order is fixed: top → creator OS → air → coast → studio →
+ * zap → earth → coming-soon → enter. The WebGL atmosphere is the bundle's own `fx.js`
  * custom-element engine, served from `/creator-os/`.
  */
 const STUDIO_URL = "https://studio.wzrd.tech";
 const ZAP_URL = "https://zap.wzrd.tech";
 const AIR_URL = "https://air.wzrd.tech";
 const FIRE_WATER_URL = "https://wtr.wzrd.tech";
+const COAST_URL = "https://stream.wzrd.tech";
 const WHITEPAPER_URL = "https://joinopenstandard.com/";
 
 const GL_MATRIX_SRC = "/creator-os/gl-matrix-min.js";
@@ -38,11 +41,12 @@ const MONO = "'Azeret Mono',ui-monospace,Consolas,monospace";
 
 const bubbleItems = [
   { bg: "#8cc8ff", delay: "0ms", href: AIR_URL, hoverBg: "#aedaff", label: "air", rot: "-8deg" },
-  { bg: "#f0a145", delay: "70ms", href: "/about", hoverBg: "#f5c184", label: "studio", rot: "6deg" },
-  { bg: "#c5ba9e", delay: "140ms", href: "#earth", hoverBg: "#d8cfb4", label: "earth", rot: "-6deg" },
-  { bg: "#f06a47", delay: "210ms", href: ZAP_URL, hoverBg: "#f89d80", label: "zap", rot: "8deg" },
-  { bg: "#6dc8d7", delay: "280ms", href: FIRE_WATER_URL, hoverBg: "#9adde8", label: "fire+water", rot: "-4deg" },
-  { bg: "#f5c184", delay: "350ms", href: "/portfolio", hoverBg: "#ffdca6", label: "portfolio", rot: "-7deg" },
+  { bg: "#ffd36d", delay: "60ms", href: COAST_URL, hoverBg: "#ffe19a", label: "coast", rot: "5deg" },
+  { bg: "#f0a145", delay: "120ms", href: "/about", hoverBg: "#f5c184", label: "studio", rot: "6deg" },
+  { bg: "#c5ba9e", delay: "180ms", href: "#earth", hoverBg: "#d8cfb4", label: "earth", rot: "-6deg" },
+  { bg: "#f06a47", delay: "240ms", href: ZAP_URL, hoverBg: "#f89d80", label: "zap", rot: "8deg" },
+  { bg: "#6dc8d7", delay: "300ms", href: FIRE_WATER_URL, hoverBg: "#9adde8", label: "fire+water", rot: "-4deg" },
+  { bg: "#f5c184", delay: "360ms", href: "/portfolio", hoverBg: "#ffdca6", label: "portfolio", rot: "-7deg" },
   { bg: "#f1ebdd", delay: "420ms", href: STUDIO_URL, hoverBg: "#ffffff", label: "enter studio", rot: "4deg" },
 ] as const;
 
@@ -1303,11 +1307,13 @@ export default function CreatorOSLanding() {
           </div>
         </section>
 
+        {/* ============ 02 / COAST ============ */}
+        <CoastSection fxMode={fxModeAttr} />
 
-        {/* ============ 02 / STUDIO ============ */}
+        {/* ============ 03 / STUDIO ============ */}
         <section
           aria-labelledby="studio-title"
-          data-screen-label="02 Studio"
+          data-screen-label="03 Studio"
           id="studio"
           style={css(`${SECTION_SHELL};background:#171311;color:#f1ebdd;display:flex;flex-direction:column`)}
         >
@@ -1327,7 +1333,7 @@ export default function CreatorOSLanding() {
             wash="rgba(224,155,93,0.14)"
           />
           <div data-reveal="" style={css(SECTION_META)}>
-            <span>02 / Studio</span>
+            <span>03 / Studio</span>
             <span>A Generative Media Studio, in your pocket</span>
           </div>
           <div
@@ -1578,10 +1584,10 @@ export default function CreatorOSLanding() {
           </ol>
         </section>
 
-        {/* ============ 03 / ZAP ============ */}
+        {/* ============ 04 / ZAP ============ */}
         <section
           aria-labelledby="zap-title"
-          data-screen-label="03 Zap"
+          data-screen-label="04 Zap"
           id="zap"
           style={css(`${SECTION_SHELL};background:#070809`)}
         >
@@ -1607,7 +1613,7 @@ export default function CreatorOSLanding() {
             )}
           />
           <div data-reveal="" style={css(SECTION_META)}>
-            <span>03 / Zap</span>
+            <span>04 / Zap</span>
             <span>Agent Media Runtime</span>
           </div>
           <div
@@ -1624,6 +1630,7 @@ export default function CreatorOSLanding() {
                 File-first media recipes for agents, creators, and operators. Prompts, provider routes, budget caps, and
                 output shape stay inspectable — mock by default, live only when you say so.
               </p>
+              <ZapDownloadRibbon />
               <p
                 style={css(
                   `color:rgba(241,235,221,0.58);font-family:${MONO};font-size:0.68rem;letter-spacing:0.08em;line-height:1.35;text-transform:uppercase;margin:1rem 0 0`,
@@ -1696,10 +1703,10 @@ export default function CreatorOSLanding() {
           </div>
         </section>
 
-        {/* ============ 04 / EARTH ============ */}
+        {/* ============ 05 / EARTH ============ */}
         <section
           aria-labelledby="earth-title"
-          data-screen-label="04 Earth"
+          data-screen-label="05 Earth"
           id="earth"
           style={css(
             "position:relative;min-height:100svh;height:100svh;overflow:hidden;background:linear-gradient(112deg, #152e25 0%, #0c201b 48%, #111d17 100%);scroll-margin-top:4rem",
@@ -1738,7 +1745,7 @@ export default function CreatorOSLanding() {
               `position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;gap:1rem;color:rgba(241,235,221,0.55);font-family:${MONO};font-size:clamp(0.75rem,0.76vw,0.95rem);letter-spacing:0.12em;text-transform:uppercase;padding:clamp(2rem,4vw,3.25rem) max(1.7rem,calc((100vw - 75rem) / 2)) 0;pointer-events:none`,
             )}
           >
-            <span>04 / Earth</span>
+            <span>05 / Earth</span>
             <span>Artist discovery</span>
           </div>
           <div
@@ -1792,18 +1799,18 @@ export default function CreatorOSLanding() {
           </div>
         </section>
 
-        {/* ============ 05 / FIRE+WATER ============ */}
+        {/* ============ 06 / FIRE+WATER ============ */}
         <section
           aria-labelledby="horizon-title"
           className={styles.horizon}
-          data-screen-label="05 Fire+Water"
+          data-screen-label="06 Fire+Water"
           id="coming-soon"
           style={css(
             "position:relative;min-height:32rem;overflow:hidden;padding:clamp(4.5rem,8vw,7rem) max(1.7rem,calc((100vw - 75rem) / 2)) clamp(4rem,7vw,6rem);background:#0e1114;scroll-margin-top:4rem",
           )}
         >
           <div data-reveal="" style={css(`${SECTION_META};margin-bottom:clamp(2.5rem,5vw,4.5rem)`)}>
-            <span>05 / Fire+Water</span>
+            <span>06 / Fire+Water</span>
             <span>Coming soon</span>
           </div>
           <div data-reveal="" style={css("position:relative;margin:0 auto clamp(3rem,6vw,6rem);max-width:71rem")}>
