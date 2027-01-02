@@ -1100,8 +1100,9 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
 
         <HeroVideo video={portfolioHeroVideo} />
         <PhotoGallery photos={portfolioPhotos} />
-        <HomeClosingFooter mode={hardwareWebGL && !reducedMotion ? "full" : "off"} />
       </main>
+
+      <HomeClosingFooter mode={hardwareWebGL && !reducedMotion ? "full" : "off"} />
 
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
         <DialogContent className={styles.dialogContent}>

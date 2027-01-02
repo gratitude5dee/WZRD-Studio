@@ -274,7 +274,7 @@
 .main {
   margin: 0 auto;
   max-width: 75rem;
-  padding: clamp(0.65rem, 2vw, 1.25rem) clamp(1.15rem, 4.5vw, 1.7rem) clamp(5rem, 10vw, 8rem);
+  padding: clamp(0.65rem, 2vw, 1.25rem) clamp(1.15rem, 4.5vw, 1.7rem) clamp(2rem, 5vw, 4rem);
   position: relative;
   z-index: 1;
 }
