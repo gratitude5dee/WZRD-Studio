@@ -1,6 +1,5 @@
-import Spline from "@splinetool/react-spline/next";
-
 import styles from "./CreatorOSLanding.module.css";
+import SplineHeroScene from "./SplineHeroScene";
 import SplineHeroWheelGuard from "./SplineHeroWheelGuard";
 
 const SPLINE_SCENE = "https://prod.spline.design/7n8f5YWSgL4MSvLr/scene.splinecode";
@@ -30,27 +29,30 @@ function PartnerSet({ hidden = false }: { hidden?: boolean }) {
 
 export default function SplinePartnerHero() {
   return (
-    <SplineHeroWheelGuard>
-      <h1 className={styles.visuallyHidden}>WZRD.tech</h1>
-      <div aria-hidden="true" className={styles.splineLayer}>
-        <Spline renderOnDemand={false} scene={SPLINE_SCENE} />
-      </div>
+    <>
+      <link crossOrigin="anonymous" href={SPLINE_SCENE} rel="preload" as="fetch" />
+      <SplineHeroWheelGuard>
+        <h1 className={styles.visuallyHidden}>WZRD.tech</h1>
+        <div aria-hidden="true" className={styles.splineLayer}>
+          <SplineHeroScene scene={SPLINE_SCENE} />
+        </div>
 
-      <div className={styles.splineWash} />
+        <div className={styles.splineWash} />
 
-      <div aria-label="Technology ecosystem" className={styles.partnerRail}>
-        <p>Built across the AI ecosystem</p>
-        <div className={styles.partnerViewport}>
-          <div className={styles.partnerTrack}>
-            <PartnerSet />
-            <PartnerSet hidden />
+        <div aria-label="Technology ecosystem" className={styles.partnerRail}>
+          <p>Built across the AI ecosystem</p>
+          <div className={styles.partnerViewport}>
+            <div className={styles.partnerTrack}>
+              <PartnerSet />
+              <PartnerSet hidden />
+            </div>
           </div>
         </div>
-      </div>
 
-      <span aria-hidden="true" className={styles.splineScrollCue}>
-        Scroll to enter
-      </span>
-    </SplineHeroWheelGuard>
+        <span aria-hidden="true" className={styles.splineScrollCue}>
+          Scroll to enter
+        </span>
+      </SplineHeroWheelGuard>
+    </>
   );
 }

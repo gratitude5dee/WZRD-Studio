@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import CreatorOSLanding from '@/components/creator-os/CreatorOSLanding';
 
-const canonicalSectionIds = ['creator-os', 'air', 'studio', 'zap', 'earth', 'coming-soon', 'enter'];
+const canonicalSectionIds = ['creator-os', 'air', 'coast', 'studio', 'zap', 'abc-volume-8', 'coming-soon', 'enter'];
 
 describe('CreatorOSLanding', () => {
   it('renders the cloud narrative natively, without the legacy iframe', () => {
@@ -34,6 +34,7 @@ describe('CreatorOSLanding', () => {
     expect(screen.getByRole('link', { name: 'studio' })).toHaveAttribute('href', '/about');
     expect(screen.getByRole('link', { name: 'enter studio' })).toHaveAttribute('href', 'https://studio.wzrd.tech');
     expect(screen.getByRole('link', { name: 'zap' })).toHaveAttribute('href', 'https://zap.wzrd.tech');
+    expect(screen.getByRole('link', { name: 'abc vol. 8' })).toHaveAttribute('href', '#abc-volume-8');
     expect(screen.getByRole('link', { name: /Make the next signal/ })).toHaveAttribute('href', 'https://studio.wzrd.tech');
 
     const airCta = screen.getByRole('link', { name: /Access Air via iMessage/ });
