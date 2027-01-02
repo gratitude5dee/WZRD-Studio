@@ -31,8 +31,9 @@ describe('CreatorOSLanding', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Toggle navigation' }));
 
     expect(screen.getByRole('link', { name: 'air' })).toHaveAttribute('href', 'https://air.wzrd.tech');
-    expect(screen.getByRole('link', { name: 'studio' })).toHaveAttribute('href', '/about');
+    expect(screen.queryByRole('link', { name: 'studio' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'enter studio' })).toHaveAttribute('href', 'https://studio.wzrd.tech');
+    expect(screen.getByRole('link', { name: 'portfolio' })).toHaveAttribute('href', '/portfolio');
     expect(screen.getByRole('link', { name: 'zap' })).toHaveAttribute('href', 'https://zap.wzrd.tech');
     expect(screen.getByRole('link', { name: 'abc vol. 8' })).toHaveAttribute('href', '#abc-volume-8');
     expect(screen.getByRole('link', { name: /Make the next signal/ })).toHaveAttribute('href', 'https://studio.wzrd.tech');

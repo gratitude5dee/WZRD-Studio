@@ -46,12 +46,11 @@ const MONO = "'Azeret Mono',ui-monospace,Consolas,monospace";
 const bubbleItems = [
   { bg: "#8cc8ff", delay: "0ms", href: AIR_URL, hoverBg: "#aedaff", label: "air", rot: "-8deg" },
   { bg: "#ffd36d", delay: "60ms", href: COAST_URL, hoverBg: "#ffe19a", label: "coast", rot: "5deg" },
-  { bg: "#f0a145", delay: "120ms", href: "/about", hoverBg: "#f5c184", label: "studio", rot: "6deg" },
-  { bg: "#d8b765", delay: "180ms", href: "#abc-volume-8", hoverBg: "#ead48e", label: "abc vol. 8", rot: "-6deg" },
-  { bg: "#f06a47", delay: "240ms", href: ZAP_URL, hoverBg: "#f89d80", label: "zap", rot: "8deg" },
-  { bg: "#6dc8d7", delay: "300ms", href: FIRE_WATER_URL, hoverBg: "#9adde8", label: "fire+water", rot: "-4deg" },
-  { bg: "#f5c184", delay: "360ms", href: "/portfolio", hoverBg: "#ffdca6", label: "portfolio", rot: "-7deg" },
-  { bg: "#f1ebdd", delay: "420ms", href: STUDIO_URL, hoverBg: "#ffffff", label: "enter studio", rot: "4deg" },
+  { bg: "#f5c184", delay: "120ms", href: "/portfolio", hoverBg: "#ffdca6", label: "portfolio", rot: "-7deg" },
+  { bg: "#f06a47", delay: "180ms", href: ZAP_URL, hoverBg: "#f89d80", label: "zap", rot: "8deg" },
+  { bg: "#6dc8d7", delay: "240ms", href: FIRE_WATER_URL, hoverBg: "#9adde8", label: "fire+water", rot: "-4deg" },
+  { bg: "#d8b765", delay: "300ms", href: "#abc-volume-8", hoverBg: "#ead48e", label: "abc vol. 8", rot: "-6deg" },
+  { bg: "#f1ebdd", delay: "360ms", href: STUDIO_URL, hoverBg: "#ffffff", label: "enter studio", rot: "4deg" },
 ] as const;
 
 const studioSteps = [
@@ -968,34 +967,39 @@ export default function CreatorOSLanding() {
           visibility: bubbleOpen ? "visible" : "hidden",
         }}
       >
-        <ul
-          style={css(
-            "list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;max-width:52rem;width:100%",
-          )}
-        >
-          {bubbleItems.map((item) => (
-            <li key={item.label} style={css("flex:1 1 11rem;display:flex")}>
-              <a
-                aria-label={item.label}
-                className={styles.bubbleLink}
-                href={item.href}
-                onClick={closeBubbleMenu}
-                style={
-                  {
-                    "--bubble-bg": item.bg,
-                    "--bubble-delay": item.delay,
-                    "--bubble-hover-bg": item.hoverBg,
-                    "--bubble-rot": item.rot,
-                    "--bubble-scale": String(bubbleScale),
-                  } as CSSProperties
-                }
-                {...(item.href.startsWith("https://") ? { rel: "noopener", target: "_top" } : {})}
-              >
-                {item.label}
-              </a>
-            </li>
+        <div style={css("display:flex;flex-direction:column;gap:1rem;max-width:52rem;width:100%")}>
+          {[bubbleItems.slice(0, 3), bubbleItems.slice(3)].map((row, rowIndex) => (
+            <ul
+              key={rowIndex}
+              style={css(
+                `list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;max-width:${rowIndex === 0 ? "39rem" : "52rem"};width:100%`,
+              )}
+            >
+              {row.map((item) => (
+                <li key={item.label} style={css("flex:1 1 11rem;display:flex")}>
+                  <a
+                    aria-label={item.label}
+                    className={styles.bubbleLink}
+                    href={item.href}
+                    onClick={closeBubbleMenu}
+                    style={
+                      {
+                        "--bubble-bg": item.bg,
+                        "--bubble-delay": item.delay,
+                        "--bubble-hover-bg": item.hoverBg,
+                        "--bubble-rot": item.rot,
+                        "--bubble-scale": String(bubbleScale),
+                      } as CSSProperties
+                    }
+                    {...(item.href.startsWith("https://") ? { rel: "noopener", target: "_top" } : {})}
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
           ))}
-        </ul>
+        </div>
       </div>
 
       <main>
