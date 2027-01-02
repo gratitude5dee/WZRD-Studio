@@ -671,7 +671,7 @@
     right: 50%;
     top: 31%;
     transform: translate(50%, -50%) rotate(-5deg);
-    width: min(52vw, 13.5rem);
+    width: min(48vw, 12.25rem);
   }
 }
 
