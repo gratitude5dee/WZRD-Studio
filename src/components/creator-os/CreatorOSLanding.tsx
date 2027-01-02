@@ -958,7 +958,7 @@ export default function CreatorOSLanding() {
         role="dialog"
         style={{
           ...css(
-            "position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;overflow-y:auto;overscroll-behavior:contain;padding:clamp(5.5rem,17vw,6rem) clamp(1.15rem,4.5vw,1.7rem) 2rem;background:rgba(5,7,10,0.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity 320ms ease,visibility 320ms ease",
+            "position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;overflow-y:auto;overflow-x:clip;overscroll-behavior:contain;padding:clamp(5.5rem,17vw,6rem) clamp(1.15rem,4.5vw,1.7rem) 2rem;background:rgba(5,7,10,0.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:opacity 320ms ease,visibility 320ms ease",
           ),
           opacity: bubbleOpen ? 1 : 0,
           pointerEvents: bubbleOpen ? "auto" : "none",
