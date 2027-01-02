@@ -1061,10 +1061,17 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
               <span className={styles.identityEns}>GRATITUD3.ETH</span>
             </div>
             <div className={styles.bio}>
-              <p className={styles.bioLine}>Cognitive Architect</p>
-              <p className={styles.bioLine}>AI Engineer, Designer, Producer, &amp; Filmmaker</p>
               <p className={styles.bioLine}>
-                I build human-centric agentic systems, creative tools, films, and on-chain worlds — turning compute, culture, and craft into experiences people can feel.
+                AI engineer and product builder specializing in production agent systems, generative AI applications, and full-stack AI product development.
+              </p>
+              <p className={styles.bioLine}>
+                Experienced building and launching autonomous agent platforms with tool use, computer access, approval workflows, and multi-channel interfaces, reaching thousands of users.
+              </p>
+              <p className={styles.bioLine}>
+                Strong expertise in TypeScript, React, Python, agent orchestration, evaluation, and red-teaming.
+              </p>
+              <p className={styles.bioLine}>
+                Proven ability to take AI products from concept to production while collaborating with leading AI infrastructure companies and contributing to open-source tooling.
               </p>
             </div>
           </div>
