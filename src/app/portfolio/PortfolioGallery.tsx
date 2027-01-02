@@ -1064,9 +1064,6 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
               <p className={styles.bioLine}>
                 Creative Director, AI engineer, and product builder specializing in production agent systems, generative AI applications, and full-stack AI product development.
               </p>
-              <p className={styles.bioLine}>
-                Proven ability to take AI products from concept to production while collaborating with leading AI infrastructure companies and contributing to open-source tooling.
-              </p>
             </div>
           </div>
           <div className={styles.heroArt}>
