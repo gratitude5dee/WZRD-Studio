@@ -36,6 +36,7 @@ const MagicBento = dynamic(() => import("./bits/MagicBento"), { ssr: false });
 const ALL_CATEGORY = "All";
 
 const WORDMARK = "/creator-os/wzrd-wordmark-1600.png";
+const PHONE_INTRO_VIDEO = "/portfolio/air-intro.mp4";
 
 const ORDER_STORAGE_KEY = "wzrd-portfolio-order";
 const CUSTOM_STORAGE_KEY = "wzrd-portfolio-custom";
@@ -45,12 +46,12 @@ const DRAG_SLOP_PX = 8;
 
 const chapterBubbles = [
   { bg: "#8cc8ff", delay: "0ms", href: "https://air.wzrd.tech", hoverBg: "#aedaff", label: "air", rot: "-8deg" },
-  { bg: "#f0a145", delay: "70ms", href: "/about", hoverBg: "#f5c184", label: "studio", rot: "6deg" },
-  { bg: "#d8b765", delay: "140ms", href: "/#abc-volume-8", hoverBg: "#ead48e", label: "abc vol. 8", rot: "-6deg" },
-  { bg: "#f06a47", delay: "210ms", href: "https://zap.wzrd.tech", hoverBg: "#f89d80", label: "zap", rot: "8deg" },
-  { bg: "#6dc8d7", delay: "280ms", href: "https://wtr.wzrd.tech", hoverBg: "#9adde8", label: "fire+water", rot: "-4deg" },
-  { bg: "#f5c184", delay: "350ms", href: "/portfolio", hoverBg: "#ffdca6", label: "portfolio", rot: "-7deg" },
-  { bg: "#f1ebdd", delay: "420ms", href: "https://studio.wzrd.tech", hoverBg: "#ffffff", label: "enter studio", rot: "4deg" },
+  { bg: "#ffd36d", delay: "60ms", href: "https://stream.wzrd.tech", hoverBg: "#ffe19a", label: "coast", rot: "5deg" },
+  { bg: "#f5c184", delay: "120ms", href: "/portfolio", hoverBg: "#ffdca6", label: "portfolio", rot: "-7deg" },
+  { bg: "#f06a47", delay: "180ms", href: "https://zap.wzrd.tech", hoverBg: "#f89d80", label: "zap", rot: "8deg" },
+  { bg: "#6dc8d7", delay: "240ms", href: "https://wtr.wzrd.tech", hoverBg: "#9adde8", label: "fire+water", rot: "-4deg" },
+  { bg: "#d8b765", delay: "300ms", href: "/#abc-volume-8", hoverBg: "#ead48e", label: "abc vol. 8", rot: "-6deg" },
+  { bg: "#f1ebdd", delay: "360ms", href: "https://studio.wzrd.tech", hoverBg: "#ffffff", label: "enter studio", rot: "4deg" },
 ] as const;
 
 const capabilityItems = [
@@ -308,6 +309,7 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
   const [drag, setDrag] = useState<DragState | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSystemApp, setActiveSystemApp] = useState<SystemAppId | null>(null);
+  const [phoneIntroActive, setPhoneIntroActive] = useState(false);
   const [deferHeavyMedia, setDeferHeavyMedia] = useState(true);
   const hardwareWebGL = useHardwareWebGL();
   const reducedMotion = usePrefersReducedMotion();
@@ -323,6 +325,9 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
   const movedEnough = useRef(false);
 
   const closeMenu = useCallback(() => setMenuOpen(false), []);
+  const startPhoneIntro = useCallback(() => {
+    if (!reducedMotion) setPhoneIntroActive(true);
+  }, [reducedMotion]);
   const finishIntro = useCallback(() => {
     window.clearTimeout(heavyMediaTimerRef.current);
     heavyMediaTimerRef.current = window.setTimeout(() => setDeferHeavyMedia(false), 900);
@@ -680,37 +685,41 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
         role="dialog"
       >
         <nav aria-label="Chapters" className={styles.menuNav}>
-          <ul className={styles.menuList}>
-            {chapterBubbles.map((item) => (
-              <li className={styles.menuCell} key={item.label}>
-                <a
-                  aria-label={item.label}
-                  className={styles.bubbleLink}
-                  href={item.href}
-                  onClick={closeMenu}
-                  style={
-                    {
-                      "--bubble-bg": item.bg,
-                      "--bubble-delay": item.delay,
-                      "--bubble-hover-bg": item.hoverBg,
-                      "--bubble-rot": item.rot,
-                      "--bubble-scale": menuOpen ? "1" : "0",
-                    } as CSSProperties
-                  }
-                  {...(item.href.startsWith("https://") ? { rel: "noopener", target: "_top" } : {})}
-                >
-                  {item.label}
-                </a>
-              </li>
+          <div className={styles.menuRows}>
+            {[chapterBubbles.slice(0, 3), chapterBubbles.slice(3)].map((row, rowIndex) => (
+              <ul className={`${styles.menuList} ${rowIndex === 0 ? styles.menuRowTop : ""}`} key={rowIndex}>
+                {row.map((item) => (
+                  <li className={styles.menuCell} key={item.label}>
+                    <a
+                      aria-label={item.label}
+                      className={styles.bubbleLink}
+                      href={item.href}
+                      onClick={closeMenu}
+                      style={
+                        {
+                          "--bubble-bg": item.bg,
+                          "--bubble-delay": item.delay,
+                          "--bubble-hover-bg": item.hoverBg,
+                          "--bubble-rot": item.rot,
+                          "--bubble-scale": menuOpen ? "1" : "0",
+                        } as CSSProperties
+                      }
+                      {...(item.href.startsWith("https://") ? { rel: "noopener", target: "_top" } : {})}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             ))}
-          </ul>
+          </div>
         </nav>
       </div>
 
       <main className={styles.main}>
         <section aria-label="Project gallery" className={styles.gallery}>
           <div className={styles.phoneStage}>
-            <Iphone3D enabled={!deferHeavyMedia}>
+            <Iphone3D enabled={!deferHeavyMedia} onRevealStart={startPhoneIntro}>
               <div className={styles.phoneScreen}>
                 <div aria-hidden="true" className={styles.phoneStatusBar}>
                   <span>9:41</span>
@@ -909,6 +918,27 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
                 </div>
 
                 <AnimatePresence>
+                  {phoneIntroActive ? (
+                    <motion.video
+                      animate={{ opacity: 1 }}
+                      aria-hidden="true"
+                      autoPlay
+                      className={styles.phoneIntroVideo}
+                      disablePictureInPicture
+                      exit={{ opacity: 0 }}
+                      initial={{ opacity: 0 }}
+                      muted
+                      onEnded={() => setPhoneIntroActive(false)}
+                      onError={() => setPhoneIntroActive(false)}
+                      playsInline
+                      preload="auto"
+                      src={PHONE_INTRO_VIDEO}
+                      transition={{ duration: 0.85, ease: "easeOut" }}
+                    />
+                  ) : null}
+                </AnimatePresence>
+
+                <AnimatePresence>
                   {activeSystemApp ? (
                     <motion.div
                       animate={{ opacity: 1, scale: 1 }}
@@ -1096,8 +1126,9 @@ export default function PortfolioGallery({ projects }: { projects: PortfolioProj
 
         <HeroVideo video={portfolioHeroVideo} />
         <PhotoGallery photos={portfolioPhotos} />
-        <HomeClosingFooter mode={hardwareWebGL && !reducedMotion ? "full" : "off"} />
       </main>
+
+      <HomeClosingFooter mode={hardwareWebGL && !reducedMotion ? "full" : "off"} />
 
       <Dialog open={addOpen} onOpenChange={setAddOpen}>
         <DialogContent className={styles.dialogContent}>

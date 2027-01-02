@@ -186,6 +186,7 @@
   inset: 0;
   justify-content: center;
   opacity: 0;
+  overflow-x: clip;
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: clamp(5.5rem, 17vw, 6rem) clamp(1.15rem, 4.5vw, 1.7rem) 2rem;
@@ -208,14 +209,26 @@
   width: 100%;
 }
 
+.menuRows {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+
 .menuList {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
   justify-content: center;
   list-style: none;
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
+  width: 100%;
+}
+
+.menuRowTop {
+  max-width: 39rem;
 }
 
 .menuCell {
@@ -262,7 +275,7 @@
 .main {
   margin: 0 auto;
   max-width: 75rem;
-  padding: clamp(0.65rem, 2vw, 1.25rem) clamp(1.15rem, 4.5vw, 1.7rem) clamp(5rem, 10vw, 8rem);
+  padding: clamp(0.65rem, 2vw, 1.25rem) clamp(1.15rem, 4.5vw, 1.7rem) clamp(2rem, 5vw, 4rem);
   position: relative;
   z-index: 1;
 }
@@ -2065,6 +2078,17 @@
   overflow: hidden;
   position: relative;
   width: 100%;
+}
+
+.phoneIntroVideo {
+  background: #000;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  z-index: 18;
 }
 
 .phoneScreen::before {
