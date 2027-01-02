@@ -1,6 +1,7 @@
 import Spline from "@splinetool/react-spline/next";
 
 import styles from "./CreatorOSLanding.module.css";
+import SplineHeroWheelGuard from "./SplineHeroWheelGuard";
 
 const SPLINE_SCENE = "https://prod.spline.design/7n8f5YWSgL4MSvLr/scene.splinecode";
 
@@ -29,7 +30,7 @@ function PartnerSet({ hidden = false }: { hidden?: boolean }) {
 
 export default function SplinePartnerHero() {
   return (
-    <section aria-label="WZRD.tech" className={styles.splineHero} id="top">
+    <SplineHeroWheelGuard>
       <h1 className={styles.visuallyHidden}>WZRD.tech</h1>
       <div aria-hidden="true" className={styles.splineLayer}>
         <Spline renderOnDemand={false} scene={SPLINE_SCENE} />
@@ -50,6 +51,6 @@ export default function SplinePartnerHero() {
       <span aria-hidden="true" className={styles.splineScrollCue}>
         Scroll to enter
       </span>
-    </section>
+    </SplineHeroWheelGuard>
   );
 }
