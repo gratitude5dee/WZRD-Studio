@@ -1765,7 +1765,7 @@ export default function CreatorOSLanding() {
                   "font-size:clamp(1.95rem,4.4vw,4.8rem);font-weight:400;letter-spacing:-0.065em;line-height:0.92;margin:0",
                 )}
               >
-                A field guide to the Conscious Abundance Timeline.
+                A field handbook to the Creator Economy.
               </h2>
               <p
                 style={css(
@@ -1789,7 +1789,7 @@ export default function CreatorOSLanding() {
                 Volume 8 : WZRD.tech
               </span>
               <p style={css("font-size:1.3rem;line-height:1.16;margin:1.1rem 0 0")}>
-                476 pages · Published 2026 · 4.8 from 6,234 reviews
+                476 pages · Published 2026
               </p>
               <div style={css("display:flex;flex-wrap:wrap;gap:1rem 1.4rem;margin-top:1.35rem")}>
                 <a
